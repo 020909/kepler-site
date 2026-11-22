@@ -30,9 +30,7 @@ export default function Home() {
   return (
     <div className="mx-auto w-full max-w-page px-6 pt-20 pb-24 sm:px-12 md:pt-24">
       <h1 className="text-[32px] leading-[1.1] tracking-[-1.1px] font-normal text-ink md:text-[44px] md:tracking-[-1.6px] lg:text-display lg:tracking-[-2px]">
-        Stop switching between five tools.
-        <br />
-        Build robot policies in one place.
+        Robot learning deserves the same tools as software engineering.
       </h1>
 
       <div className="mt-20 max-w-content space-y-6 text-lede text-ink">

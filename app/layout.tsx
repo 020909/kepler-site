@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: 'A workspace built for robot learning engineers. Record demonstrations, train policies, and visualize trajectories without leaving the tool.',
   openGraph: {
     title: 'Kepler: Physical AI Workspace',
-    description: 'Stop switching between five tools. Build robot policies in one place.',
+    description: 'A workspace where robot learning engineers record demonstrations, train policies and trace failures in one place.',
     siteName: 'Kyros Labs',
   },
 }
