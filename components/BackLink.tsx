@@ -6,7 +6,7 @@ export default function BackLink() {
       href="/"
       className="mb-8 inline-block text-nav font-medium text-muted transition-colors hover:text-ink"
     >
-      ← Back to home
+      ← Back
     </Link>
   )
 }
