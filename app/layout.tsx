@@ -34,8 +34,8 @@ export default function RootLayout({
           baseOpacity={0.12}
           dotRadius={1.2}
           spacing={26}
-          pingEvery={3.2}
-          speed={220}
+          pingEvery={9}
+          speed={420}
           ringWidth={110}
           amplitude={1.8}
           interactive={false}
