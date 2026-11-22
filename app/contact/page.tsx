@@ -2,10 +2,10 @@
 
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
+import BackLink from '@/components/BackLink'
 
 const roleOptions = [
   { value: '', label: 'General' },
-  { value: 'technical-cofounder', label: 'Technical Co-founder' },
   { value: 'founding-engineer', label: 'Founding Engineer' },
   { value: 'robotics-ml-engineer', label: 'Robotics / ML Engineer' },
 ]
@@ -56,7 +56,8 @@ function ContactForm() {
   if (status === 'success') {
     return (
       <div className="mx-auto w-full max-w-page px-6 pt-20 pb-24 sm:px-12 md:pt-24">
-        <h1 className="max-w-content text-title font-normal text-ink">Contact</h1>
+        <BackLink />
+      <h1 className="max-w-content text-title font-normal text-ink">Contact</h1>
         <p className="mt-8 max-w-content text-lede text-ink">Got it. We'll be in touch.</p>
       </div>
     )
@@ -64,6 +65,7 @@ function ContactForm() {
 
   return (
     <div className="mx-auto w-full max-w-page px-6 pt-20 pb-24 sm:px-12 md:pt-24">
+      <BackLink />
       <h1 className="max-w-content text-title font-normal text-ink">Contact</h1>
 
       <form onSubmit={handleSubmit} className="mt-16 max-w-content space-y-5">

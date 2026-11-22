@@ -36,9 +36,9 @@ export default function Home() {
       </h1>
 
       <div className="mt-20 max-w-content space-y-6 text-lede text-ink">
-        <p>Training a robot today means bouncing between VS Code, the ROS 2 CLI, Isaac Sim, a LeRobot script, and Rerun — five windows, five contexts, one task. The gap between writing a policy and knowing why it fails costs hours every iteration.</p>
+        <p>Training a robot today means bouncing between VS Code, the ROS 2 CLI, Isaac Sim, a LeRobot script, and Rerun: five windows, five contexts, one task. The gap between writing a policy and knowing why it fails costs hours every iteration.</p>
         <p>Kepler is a workspace built for physical AI engineers. Record demonstrations, train policies, visualize trajectories, and replay episodes without leaving the tool. Every step in one context, every failure traceable.</p>
-        <p>We're building for the engineers who think robot learning should feel like writing code — fast, tight feedback loops, no ritual context-switching.</p>
+        <p>We're building for the engineers who think robot learning should feel like writing code: fast, tight feedback loops, and no ritual context switching.</p>
         <p>If that's your daily frustration, we want to hear from you.</p>
       </div>
 

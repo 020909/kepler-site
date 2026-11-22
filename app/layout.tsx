@@ -1,24 +1,19 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Archivo } from 'next/font/google'
 import './globals.css'
-import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
+import { SonarGrid } from '@/components/ui/sonar-grid'
 
-const geist = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-})
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const archivo = Archivo({
+  variable: '--font-archivo',
   subsets: ['latin'],
 })
 
 export const metadata: Metadata = {
-  title: 'Kepler — Physical AI Workspace',
-  description: 'A workspace built for robot learning engineers. Record demonstrations, train policies, visualize trajectories — without leaving the tool.',
+  title: 'Kepler: Physical AI Workspace',
+  description: 'A workspace built for robot learning engineers. Record demonstrations, train policies, and visualize trajectories without leaving the tool.',
   openGraph: {
-    title: 'Kepler — Physical AI Workspace',
+    title: 'Kepler: Physical AI Workspace',
     description: 'Stop switching between five tools. Build robot policies in one place.',
     siteName: 'Kyros Labs',
   },
@@ -30,11 +25,23 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={archivo.variable}>
       <body className="flex min-h-screen flex-col bg-bg font-sans text-ink">
-        <Nav />
-        <main>{children}</main>
-        <Footer />
+        <SonarGrid
+          className="flex min-h-dvh flex-1 flex-col"
+          color="#e6e4dd"
+          baseOpacity={0.12}
+          dotRadius={1.2}
+          spacing={26}
+          pingEvery={3.2}
+          speed={220}
+          ringWidth={110}
+          amplitude={1.8}
+          interactive={false}
+        >
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </SonarGrid>
       </body>
     </html>
   )

@@ -1,11 +1,7 @@
 import Link from 'next/link'
+import BackLink from '@/components/BackLink'
 
 const roles = [
-  {
-    slug: 'technical-cofounder',
-    title: 'Technical Co-founder',
-    description: "You ship product and think about systems. You've worked on dev tools, robotics software, or ML infrastructure. You want to own something from scratch.",
-  },
   {
     slug: 'founding-engineer',
     title: 'Founding Engineer',
@@ -21,10 +17,11 @@ const roles = [
 export default function Apply() {
   return (
     <div className="mx-auto w-full max-w-page px-6 pt-20 pb-24 sm:px-12 md:pt-24">
+      <BackLink />
       <h1 className="max-w-content text-title font-normal text-ink">Work on Kepler</h1>
 
       <p className="mt-8 max-w-content text-lede text-ink">
-        We're early. No funding, no team yet — just conviction that physical AI tooling is broken
+        We're early. No funding and no team yet. Just conviction that physical AI tooling is broken
         and fixable. If you want to build the workspace that robot learning engineers actually need,
         talk to us.
       </p>
@@ -47,8 +44,8 @@ export default function Apply() {
       </div>
 
       <p className="mt-12 max-w-content border-t border-hairline pt-8 text-caption text-muted">
-        These aren't job postings. This is an expression of interest form. No résumé needed —
-        just tell us what you've built.
+        These aren't job postings. This is an expression of interest form. No résumé needed.
+        Just tell us what you've built.
       </p>
     </div>
   )
