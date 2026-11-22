@@ -28,59 +28,50 @@ export default function Home() {
   }
 
   return (
-    <div className="max-w-content mx-auto px-12 py-20">
-      <h1 className="text-3xl font-normal text-ink leading-tight mb-12">
-        Stop switching between five tools.<br />
+    <div className="mx-auto w-full max-w-page px-6 pt-20 pb-24 sm:px-12 md:pt-24">
+      <h1 className="text-[32px] leading-[1.1] tracking-[-1.1px] font-normal text-ink md:text-[44px] md:tracking-[-1.6px] lg:text-display lg:tracking-[-2px]">
+        Stop switching between five tools.
+        <br />
         Build robot policies in one place.
       </h1>
 
-      <div className="space-y-6 text-ink text-[17px] leading-[1.75]">
-        <p>
-          Training a robot today means bouncing between VS Code, the ROS 2 CLI, Isaac Sim,
-          a LeRobot script, and Rerun — five windows, five contexts, one task. The gap between
-          writing a policy and knowing why it fails costs hours every iteration.
-        </p>
-        <p>
-          Kepler is a workspace built for physical AI engineers. Record demonstrations, train
-          policies, visualize trajectories, and replay episodes without leaving the tool. Every
-          step in one context, every failure traceable.
-        </p>
-        <p>
-          We're building for the engineers who think robot learning should feel like writing
-          code — fast, tight feedback loops, no ritual context-switching.
-        </p>
-        <p>
-          If that's your daily frustration, we want to hear from you.
-        </p>
+      <div className="mt-20 max-w-content space-y-6 text-lede text-ink">
+        <p>Training a robot today means bouncing between VS Code, the ROS 2 CLI, Isaac Sim, a LeRobot script, and Rerun — five windows, five contexts, one task. The gap between writing a policy and knowing why it fails costs hours every iteration.</p>
+        <p>Kepler is a workspace built for physical AI engineers. Record demonstrations, train policies, visualize trajectories, and replay episodes without leaving the tool. Every step in one context, every failure traceable.</p>
+        <p>We're building for the engineers who think robot learning should feel like writing code — fast, tight feedback loops, no ritual context-switching.</p>
+        <p>If that's your daily frustration, we want to hear from you.</p>
       </div>
 
-      <div className="mt-16">
+      <div className="mt-20 max-w-content">
         {status === 'success' ? (
-          <p className="text-accent text-sm">You're on the list. We'll reach out when early access opens.</p>
+          <p className="text-lede text-ink">
+            You're on the list. We'll reach out when early access opens.
+          </p>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your@email.com"
               required
-              className="flex-1 bg-transparent border border-[rgba(255,255,255,0.15)] text-ink placeholder:text-ink-dim rounded-none px-4 py-3 text-sm outline-none focus:border-[rgba(255,255,255,0.4)] transition-colors"
+              aria-label="Email address"
+              className="h-11 w-full rounded-lg border border-field bg-transparent px-4 text-nav text-ink placeholder:text-muted transition-colors focus:border-field-focus sm:flex-1"
             />
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="px-6 py-3 text-sm bg-transparent border border-[rgba(255,255,255,0.15)] text-ink hover:border-accent hover:text-accent transition-colors disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex h-11 shrink-0 items-center justify-center rounded-lg border-none bg-accent px-6 text-nav font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
             >
               {status === 'loading' ? 'Joining...' : 'Join the waitlist →'}
             </button>
           </form>
         )}
         {status === 'error' && (
-          <p className="text-red-400 text-sm mt-2">Something went wrong. Try again.</p>
+          <p className="mt-3 text-caption text-danger">Something went wrong. Try again.</p>
         )}
         {status !== 'success' && (
-          <p className="text-ink-dim text-xs mt-3">No spam. We'll reach out when early access opens.</p>
+          <p className="mt-4 text-caption text-muted">No spam. We'll reach out when early access opens.</p>
         )}
       </div>
     </div>

@@ -31,7 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
-      <body className="bg-bg text-ink font-sans min-h-screen">
+      <body className="flex min-h-screen flex-col bg-bg font-sans text-ink">
         <Nav />
         <main>{children}</main>
         <Footer />

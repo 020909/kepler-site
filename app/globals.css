@@ -1,28 +1,90 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --bg: #0a0a0a;
-  --ink: #e8e6e0;
-  --ink-dim: #6b6966;
-  --accent: #c8a97e;
+@theme {
+  --color-bg: #0c0b09;
+  --color-ink: #e6e4dd;
+  --color-muted: #6b6762;
+  --color-accent: #f54e00;
+  --color-accent-hover: #d04200;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-field: rgba(255, 255, 255, 0.12);
+  --color-field-focus: rgba(255, 255, 255, 0.32);
+  --color-danger: #cf2d56;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --container-content: 680px;
+  --container-page: 864px;
+
+  --text-display: 52px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -2px;
+
+  --text-title: 40px;
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -1.4px;
+
+  --text-heading: 18px;
+  --text-heading--line-height: 1.4;
+  --text-heading--letter-spacing: 0em;
+
+  --text-lede: 17px;
+  --text-lede--line-height: 1.75;
+  --text-lede--letter-spacing: 0em;
+
+  --text-nav: 14px;
+  --text-nav--line-height: 1.4;
+  --text-nav--letter-spacing: 0em;
+
+  --text-caption: 13px;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0em;
+
+  --text-label: 11px;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.88px;
 }
 
-html {
-  background-color: var(--bg);
-}
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  background-color: var(--bg);
-  color: var(--ink);
-  font-size: 17px;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
 
-::selection {
-  background: var(--accent);
-  color: var(--bg);
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }

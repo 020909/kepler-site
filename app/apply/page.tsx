@@ -20,31 +20,33 @@ const roles = [
 
 export default function Apply() {
   return (
-    <div className="max-w-content mx-auto px-12 py-20">
-      <h1 className="text-2xl font-normal text-ink mb-8">Work on Kepler</h1>
+    <div className="mx-auto w-full max-w-page px-6 pt-20 pb-24 sm:px-12 md:pt-24">
+      <h1 className="max-w-content text-title font-normal text-ink">Work on Kepler</h1>
 
-      <p className="text-ink leading-[1.75] mb-16">
+      <p className="mt-8 max-w-content text-lede text-ink">
         We're early. No funding, no team yet — just conviction that physical AI tooling is broken
         and fixable. If you want to build the workspace that robot learning engineers actually need,
         talk to us.
       </p>
 
-      <div className="space-y-12">
+      <div className="mt-20 max-w-content">
         {roles.map((role) => (
-          <div key={role.slug} className="border-t border-[rgba(255,255,255,0.08)] pt-8">
-            <h2 className="text-lg font-normal text-ink mb-3">{role.title}</h2>
-            <p className="text-ink leading-[1.75] mb-5">{role.description}</p>
-            <Link
-              href={`/contact?role=${role.slug}`}
-              className="text-sm text-ink-dim hover:text-accent transition-colors"
-            >
-              Express interest →
-            </Link>
+          <div key={role.slug} className="border-t border-hairline py-8">
+            <h2 className="text-heading font-semibold text-ink">{role.title}</h2>
+            <p className="mt-3 text-lede text-ink">{role.description}</p>
+            <p className="mt-5">
+              <Link
+                href={`/contact?role=${role.slug}`}
+                className="text-nav font-medium text-muted transition-colors hover:text-ink"
+              >
+                Express interest →
+              </Link>
+            </p>
           </div>
         ))}
       </div>
 
-      <p className="text-ink-dim text-sm mt-16 pt-8 border-t border-[rgba(255,255,255,0.08)]">
+      <p className="mt-12 max-w-content border-t border-hairline pt-8 text-caption text-muted">
         These aren't job postings. This is an expression of interest form. No résumé needed —
         just tell us what you've built.
       </p>

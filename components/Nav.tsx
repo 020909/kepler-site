@@ -1,22 +1,33 @@
 import Link from 'next/link'
 
+const links = [
+  { href: '/apply', label: 'Apply' },
+  { href: '/updates', label: 'Updates' },
+  { href: '/contact', label: 'Contact' },
+]
+
 export default function Nav() {
   return (
-    <nav className="sticky top-0 z-50 bg-bg border-b border-[rgba(255,255,255,0.08)]">
-      <div className="max-w-content mx-auto px-12 py-5 flex items-center justify-between flex-wrap gap-3">
-        <Link href="/" className="text-ink text-sm tracking-wide hover:text-accent transition-colors">
-          Kyros Labs
-        </Link>
-        <div className="flex items-center gap-8">
-          <Link href="/apply" className="text-ink-dim text-sm hover:text-ink transition-colors">
-            Apply
+    <nav className="sticky top-0 z-50 h-16 border-b border-hairline bg-bg">
+      <div className="mx-auto h-full w-full max-w-page px-6 sm:px-12">
+        <div className="flex h-full max-w-content items-center justify-between">
+          <Link
+            href="/"
+            className="text-nav font-medium text-accent transition-colors hover:text-accent-hover"
+          >
+            Kyros Labs
           </Link>
-          <Link href="/updates" className="text-ink-dim text-sm hover:text-ink transition-colors">
-            Updates
-          </Link>
-          <Link href="/contact" className="text-ink-dim text-sm hover:text-ink transition-colors">
-            Contact
-          </Link>
+          <div className="flex items-center gap-8">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-nav font-medium text-muted transition-colors hover:text-ink"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </nav>

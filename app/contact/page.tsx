@@ -10,6 +10,11 @@ const roleOptions = [
   { value: 'robotics-ml-engineer', label: 'Robotics / ML Engineer' },
 ]
 
+const fieldClass =
+  'w-full rounded-lg border border-field bg-transparent px-4 text-nav text-ink placeholder:text-muted outline-none transition-colors focus:border-field-focus'
+
+const labelClass = 'mb-2 block text-label font-semibold uppercase text-muted'
+
 function ContactForm() {
   const searchParams = useSearchParams()
   const [form, setForm] = useState({
@@ -48,58 +53,59 @@ function ContactForm() {
     }
   }
 
-  const inputClass = "w-full bg-transparent border border-[rgba(255,255,255,0.15)] text-ink placeholder:text-ink-dim px-4 py-3 text-sm outline-none focus:border-[rgba(255,255,255,0.4)] transition-colors rounded-none"
-
   if (status === 'success') {
     return (
-      <div className="max-w-content mx-auto px-12 py-20">
-        <h1 className="text-2xl font-normal text-ink mb-8">Contact</h1>
-        <p className="text-accent">Got it. We'll be in touch.</p>
+      <div className="mx-auto w-full max-w-page px-6 pt-20 pb-24 sm:px-12 md:pt-24">
+        <h1 className="max-w-content text-title font-normal text-ink">Contact</h1>
+        <p className="mt-8 max-w-content text-lede text-ink">Got it. We'll be in touch.</p>
       </div>
     )
   }
 
   return (
-    <div className="max-w-content mx-auto px-12 py-20">
-      <h1 className="text-2xl font-normal text-ink mb-12">Contact</h1>
+    <div className="mx-auto w-full max-w-page px-6 pt-20 pb-24 sm:px-12 md:pt-24">
+      <h1 className="max-w-content text-title font-normal text-ink">Contact</h1>
 
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={handleSubmit} className="mt-16 max-w-content space-y-5">
         <div>
-          <label className="block text-xs text-ink-dim uppercase tracking-widest mb-2">Name</label>
+          <label htmlFor="contact-name" className={labelClass}>Name</label>
           <input
+            id="contact-name"
             type="text"
             name="name"
             value={form.name}
             onChange={handleChange}
             placeholder="Your name"
             required
-            className={inputClass}
+            className={`${fieldClass} h-11`}
           />
         </div>
 
         <div>
-          <label className="block text-xs text-ink-dim uppercase tracking-widest mb-2">Email</label>
+          <label htmlFor="contact-email" className={labelClass}>Email</label>
           <input
+            id="contact-email"
             type="email"
             name="email"
             value={form.email}
             onChange={handleChange}
             placeholder="your@email.com"
             required
-            className={inputClass}
+            className={`${fieldClass} h-11`}
           />
         </div>
 
         <div>
-          <label className="block text-xs text-ink-dim uppercase tracking-widest mb-2">Subject</label>
+          <label htmlFor="contact-role" className={labelClass}>Subject</label>
           <select
+            id="contact-role"
             name="role"
             value={form.role}
             onChange={handleChange}
-            className={`${inputClass} appearance-none cursor-pointer`}
+            className={`${fieldClass} h-11 cursor-pointer appearance-none`}
           >
             {roleOptions.map((opt) => (
-              <option key={opt.value} value={opt.value} className="bg-[#1a1a1a] text-ink">
+              <option key={opt.value} value={opt.value} className="bg-bg text-ink">
                 {opt.label}
               </option>
             ))}
@@ -107,26 +113,27 @@ function ContactForm() {
         </div>
 
         <div>
-          <label className="block text-xs text-ink-dim uppercase tracking-widest mb-2">Message</label>
+          <label htmlFor="contact-message" className={labelClass}>Message</label>
           <textarea
+            id="contact-message"
             name="message"
             value={form.message}
             onChange={handleChange}
             placeholder="Tell us what you've built or what you're working on."
             required
             rows={5}
-            className={inputClass}
+            className={`${fieldClass} py-3 leading-relaxed`}
           />
         </div>
 
         {status === 'error' && (
-          <p className="text-red-400 text-sm">Something went wrong. Try again.</p>
+          <p className="text-caption text-danger">Something went wrong. Try again.</p>
         )}
 
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="px-6 py-3 text-sm bg-transparent border border-[rgba(255,255,255,0.15)] text-ink hover:border-accent hover:text-accent transition-colors disabled:opacity-50"
+          className="inline-flex h-11 items-center justify-center rounded-lg border-none bg-accent px-6 text-nav font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
         >
           {status === 'loading' ? 'Sending...' : 'Send →'}
         </button>
@@ -137,7 +144,13 @@ function ContactForm() {
 
 export default function Contact() {
   return (
-    <Suspense fallback={<div className="max-w-content mx-auto px-12 py-20"><p className="text-ink-dim">Loading...</p></div>}>
+    <Suspense
+      fallback={
+        <div className="mx-auto w-full max-w-page px-6 pt-20 pb-24 sm:px-12 md:pt-24">
+          <p className="max-w-content text-lede text-muted">Loading...</p>
+        </div>
+      }
+    >
       <ContactForm />
     </Suspense>
   )
