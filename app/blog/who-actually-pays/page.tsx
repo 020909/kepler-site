@@ -117,7 +117,7 @@ export default function Post() {
           What a judge is worth, priced against reality
         </h2>
 
-        <p>Two anchors matter, and neither of them is a competitor list price.</p>
+        <p>Two anchors matter, and neither of them is a competitor's list price.</p>
         <p>
           <strong>MATLAB</strong> is the tool robotics engineers&apos; employers have already been
           paying for, for twenty five years. A commercial seat starts at $1,050 a year. A realistic

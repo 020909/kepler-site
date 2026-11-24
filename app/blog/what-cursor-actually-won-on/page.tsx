@@ -3,7 +3,7 @@ import Link from 'next/link'
 export const metadata = {
   title: 'What Cursor Actually Won On: Kepler',
   description:
-    'Cursor did not win by forking VS Code. It won by owning the moment a human accepts the model output, and robot learning has the same moment sitting unassisted.',
+    "Cursor did not win by forking VS Code. It won by owning the moment a human accepts the model's output, and robot learning has the same moment sitting unassisted.",
 }
 
 export default function Post() {
@@ -43,7 +43,7 @@ export default function Post() {
           cannot own the diff, the apply, the jump to next edit, or the rewrite across multiple files.
         </p>
         <p>
-          That is the insight. <strong>Own the moment a human accepts the model output.</strong>
+          That is the insight. <strong>Own the moment a human accepts the model's output.</strong>
         </p>
 
         <h2 className="pt-6 text-heading font-semibold text-ink">The accept gesture</h2>
@@ -126,7 +126,7 @@ export default function Post() {
         </p>
         <p>
           <strong>The founder is not necessarily the user.</strong> Cursor&apos;s founders were the
-          customer and felt the product wrongness dozens of times a day. That is where the
+          customer and felt the product's wrongness dozens of times a day. That is where the
           design came from. In developer tools that rule matters, and it is not a rule you can
           outsource to a job description.
         </p>
@@ -175,7 +175,7 @@ export default function Post() {
 
         <p>The IDE is how you get in. The record is why you stay.</p>
         <p>
-          Cursor&apos;s editor is a surface. Its enterprise value is the organisation codebase
+          Cursor&apos;s editor is a surface. Its enterprise value is the organisation's codebase
           context and the conventions its teams argued about once and never want to argue again. The
           same split applies here, and it is worth being explicit about it early rather than
           discovering it in year three.

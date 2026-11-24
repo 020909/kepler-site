@@ -3,7 +3,7 @@ import Link from 'next/link'
 export const metadata = {
   title: 'The Measurement Problem: Kepler',
   description:
-    'A robot arm was off by 17.5 degrees at the wrist for two weeks and every tool in the toolchain reported success. Here is why, and why the field numbers are anecdotes until it is fixed.',
+    "A robot arm was off by 17.5 degrees at the wrist for two weeks and every tool in the toolchain reported success. Here is why, and why the field's numbers are anecdotes until it is fixed.",
 }
 
 export default function Post() {
@@ -70,7 +70,7 @@ export default function Post() {
         </p>
         <p>
           The feature schema confirms the absence from the other direction. The columns a LeRobot
-          dataset can carry describe the policy experience: observations, actions, rewards,
+          dataset can carry describe the policy's experience: observations, actions, rewards,
           success flags, task strings. Every one of them is about what the policy saw and did. None
           is about the instrument.
         </p>
@@ -223,7 +223,7 @@ export default function Post() {
         </h2>
 
         <p>
-          Chip design: you cannot tape out without declaring a process corner. The fab
+          Chip design: you cannot tape out without declaring a process corner. The fab's
           parameters are a file, and yield engineering is apparatus engineering.
         </p>
         <p>
@@ -267,7 +267,7 @@ export default function Post() {
           implement it.
         </p>
         <p>
-          <strong>Hash the evaluation episodes.</strong> Nobody has done this. The industry
+          <strong>Hash the evaluation episodes.</strong> Nobody has done this. The industry's
           held out set is currently a verbal claim with no artifact behind it. One hash turns a claim
           into something that can be falsified.
         </p>
