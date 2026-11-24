@@ -25,7 +25,7 @@ export default function Post() {
 
       <div className="mt-16 max-w-content space-y-6 text-lede text-ink">
         <p>
-          At PyCon 2026, Stefano Maestri described a bug that cost him two weeks. His robot&apos;s
+          At PyCon 2026, Stefano Maestri described a bug that cost him two weeks. His robot
           wrist_flex joint was off by 17.5 degrees. Every episode he recorded during that period
           taught the robot a physically wrong world, quietly and consistently. He tried three model
           architectures. He wrote software for three weeks against a ten minute recalibration.
@@ -70,7 +70,7 @@ export default function Post() {
         </p>
         <p>
           The feature schema confirms the absence from the other direction. The columns a LeRobot
-          dataset can carry describe the policy&apos;s experience: observations, actions, rewards,
+          dataset can carry describe the policy experience: observations, actions, rewards,
           success flags, task strings. Every one of them is about what the policy saw and did. None
           is about the instrument.
         </p>
@@ -113,8 +113,8 @@ export default function Post() {
         <h2 className="pt-6 text-heading font-semibold text-ink">The corpus says the same thing</h2>
 
         <p>
-          This is not a theoretical problem. A 189 dataset audit published through LeRobot issues
-          #4749 and #4784 found that{' '}
+          This is not a theoretical problem. An audit of 189 datasets, published through LeRobot issues
+          #4749 and #4784, found that{' '}
           <strong>70.6% of the public LeRobot corpus cannot tell a program what a channel means.</strong>{' '}
           Twenty five percent used semantic names, 40% used motor_N placeholders, 30.6% carried
           nothing at all.
@@ -158,7 +158,7 @@ export default function Post() {
         <p>This is the part that turns an inconvenience into a structural problem.</p>
         <p>
           To distinguish two policies you need a confidence interval narrower than the difference.
-          Using Clopper Pearson at p of approximately 0.90:
+          At 95% confidence:
         </p>
         <table className="w-full border-collapse text-left">
           <thead>
@@ -211,7 +211,7 @@ export default function Post() {
           gives you a very precise wrong answer.
         </p>
         <p>
-          DROID evaluates with 10 rollouts per cell. N SCORE (2026) states the norm flatly:
+          DROID evaluates with 10 rollouts per cell. A 2026 paper on evaluation statistics states the norm flatly:
           &quot;evaluation constraints often limit evaluation to 10-60 trials; the statistical
           validity of such comparisons is often not reported.&quot; AutoEval&apos;s single
           comprehensive evaluation of OpenVLA took 2,500 rollouts and more than 100 hours of human
@@ -223,7 +223,7 @@ export default function Post() {
         </h2>
 
         <p>
-          Chip design: you cannot tape out without declaring a process corner. The fab&apos;s
+          Chip design: you cannot tape out without declaring a process corner. The fab
           parameters are a file, and yield engineering is apparatus engineering.
         </p>
         <p>
@@ -231,12 +231,12 @@ export default function Post() {
           able to run yesterday&apos;s test against today&apos;s software without the car.
         </p>
         <p>
-          Aerospace: as designed versus <strong>as built</strong> is a legally required distinction
-          under configuration management. You cannot ship an aircraft without knowing the exact
+          Aerospace: the difference between what was designed and what was actually built
+          is a legally required distinction under configuration management. You cannot ship an aircraft without knowing the exact
           state of the thing you shipped.
         </p>
         <p>
-          Every regulated physical industry is required to record the as built state. Physical AI
+          Every regulated physical industry is required to record the exact state of the machine as it was built. Physical AI
           derives its entire product from physical behaviour and records none of it.
         </p>
 
@@ -267,7 +267,7 @@ export default function Post() {
           implement it.
         </p>
         <p>
-          <strong>Hash the evaluation episodes.</strong> Nobody has done this. The industry&apos;s
+          <strong>Hash the evaluation episodes.</strong> Nobody has done this. The industry
           held out set is currently a verbal claim with no artifact behind it. One hash turns a claim
           into something that can be falsified.
         </p>

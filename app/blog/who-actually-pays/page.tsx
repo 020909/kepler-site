@@ -59,7 +59,7 @@ export default function Post() {
         <p>
           Foxglove has 250 customers and $58M raised. Its customer list includes Amazon, Anduril,
           NVIDIA, Dexterity and Shield AI. Shield AI did not merely buy it. It{' '}
-          <strong>embedded Foxglove into its own HiveMind SDK</strong> and shipped a vendor tool
+          <strong>embedded Foxglove into its own HiveMind SDK</strong> and shipped a vendor&apos;s tool
           inside its own product to its own customers. Dexterity quantified the return at roughly 20%
           of development time and $150,000 annually.
         </p>
@@ -117,7 +117,7 @@ export default function Post() {
           What a judge is worth, priced against reality
         </h2>
 
-        <p>Two anchors matter, and neither of them is a competitor&apos;s list price.</p>
+        <p>Two anchors matter, and neither of them is a competitor list price.</p>
         <p>
           <strong>MATLAB</strong> is the tool robotics engineers&apos; employers have already been
           paying for, for twenty five years. A commercial seat starts at $1,050 a year. A realistic
@@ -194,7 +194,7 @@ export default function Post() {
         <h2 className="pt-6 text-heading font-semibold text-ink">The missing process</h2>
 
         <p>
-          Every disciplined physical industry is required to prove the as built state of the thing it
+          Every disciplined physical industry is required to prove the exact state of the thing it
           shipped. Manufacturing calls it production part approval. Aerospace calls it AS9102 first
           article inspection. Pharma calls it the batch record. Automotive calls it hardware in the
           loop.

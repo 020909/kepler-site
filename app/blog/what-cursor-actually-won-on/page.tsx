@@ -33,17 +33,17 @@ export default function Post() {
           Cursor launched in March 2023 as a CodeMirror application, not a fork. It migrated onto a
           VSCodium base on 6 April 2023, weeks after launch. The reason is specific and it is not
           that forks are good. Aman Sanger explained it in August 2023: Copilot needed Microsoft to
-          change the VS Code source to enable multi line ghost text, and &quot;there&apos;s this
+          change the VS Code source to enable ghost text that spans multiple lines, and &quot;there&apos;s this
           fundamental platform risk where you&apos;re competing with the incumbent that owns the
           platform you&apos;re building on.&quot;
         </p>
         <p>
           So the fork was not the insight. It was the price of admission to a belief: that model
           capability would outrun any extension API. An extension can render a suggestion. It
-          cannot own the diff, the apply, the jump to next edit, or the multi file rewrite.
+          cannot own the diff, the apply, the jump to next edit, or the rewrite across multiple files.
         </p>
         <p>
-          That is the insight. <strong>Own the moment a human accepts the model&apos;s output.</strong>
+          That is the insight. <strong>Own the moment a human accepts the model output.</strong>
         </p>
 
         <h2 className="pt-6 text-heading font-semibold text-ink">The accept gesture</h2>
@@ -110,7 +110,7 @@ export default function Post() {
           view. The product has to reduce time to a decision, not keystrokes.
         </p>
         <p>
-          <strong>The artifact is not text.</strong> Code is diffable, mergeable and git shaped. A
+          <strong>The artifact is not text.</strong> Code is diffable, mergeable and shaped like git. A
           policy is a checkpoint whose behaviour you can only characterise statistically. There is
           no git diff for &quot;the robot got better.&quot; That absence is the opportunity, but it
           also means the category is closer to a lab notebook and an evaluation harness than to an
@@ -120,13 +120,13 @@ export default function Post() {
           <strong>The platform risk premise does not transfer.</strong> Microsoft owned the platform
           and shipped a competing product. Nothing equivalent exists in robotics. Hugging Face is
           not shipping an IDE, NVIDIA benefits from more people using Isaac, and ROS 2 is a neutral
-          standard. So the justification for the most expensive decision in Cursor history does not
+          standard. So the justification for the most expensive decision in Cursor&apos;s history does not
           apply here. That is good news for build cost and bad news for defensibility, because the
           thing that made Cursor hard to attack was owning something nobody else could easily own.
         </p>
         <p>
           <strong>The founder is not necessarily the user.</strong> Cursor&apos;s founders were the
-          customer and felt the product&apos;s wrongness dozens of times a day. That is where the
+          customer and felt the product wrongness dozens of times a day. That is where the
           design came from. In developer tools that rule matters, and it is not a rule you can
           outsource to a job description.
         </p>
@@ -175,7 +175,7 @@ export default function Post() {
 
         <p>The IDE is how you get in. The record is why you stay.</p>
         <p>
-          Cursor&apos;s editor is a surface. Its enterprise value is the organisation&apos;s codebase
+          Cursor&apos;s editor is a surface. Its enterprise value is the organisation codebase
           context and the conventions its teams argued about once and never want to argue again. The
           same split applies here, and it is worth being explicit about it early rather than
           discovering it in year three.
