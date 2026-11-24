@@ -38,14 +38,14 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-bg font-sans text-ink">
         <SonarGrid
           className="flex min-h-dvh flex-1 flex-col"
-          color="#e6e4dd"
-          baseOpacity={0.12}
+          color="#6b6762"
+          baseOpacity={0.16}
           dotRadius={1.2}
           spacing={26}
           pingEvery={9}
           speed={420}
           ringWidth={110}
-          amplitude={1.8}
+          amplitude={1.6}
           interactive={false}
         >
           <SiteHeader />
