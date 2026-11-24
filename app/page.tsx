@@ -30,14 +30,14 @@ export default function Home() {
   return (
     <div className="mx-auto w-full max-w-page px-6 pt-20 pb-24 sm:px-12 md:pt-24">
       <h1 className="text-[32px] leading-[1.1] tracking-[-1.1px] font-normal text-ink md:text-[44px] md:tracking-[-1.6px] lg:text-display lg:tracking-[-2px]">
-        Robot learning deserves the same tools as software engineering.
+        The IDE for physical AI.
       </h1>
 
       <div className="mt-20 max-w-content space-y-6 text-lede text-ink">
-        <p>Training a robot today means bouncing between VS Code, the ROS 2 CLI, Isaac Sim, a LeRobot script, and Rerun: five windows, five contexts, one task. The gap between writing a policy and knowing why it fails costs hours every iteration.</p>
-        <p>Kepler is a workspace built for physical AI engineers. Record demonstrations, train policies, visualize trajectories, and replay episodes without leaving the tool. Every step in one context, every failure traceable.</p>
-        <p>We're building for the engineers who think robot learning should feel like writing code: fast, tight feedback loops, and no ritual context switching.</p>
-        <p>If that's your daily frustration, we want to hear from you.</p>
+        <p>Software engineers live in Cursor. Engineers building physical systems do not have their equivalent. The work is spread across an editor, a simulator, a data pipeline, a training script and a viewer, and none of those tools knows what the others are doing. The engineer is the integration layer, and every hour spent on that seam is an hour not spent on the robot.</p>
+        <p>Kepler is one environment for the whole loop. Record demonstrations, train policies, evaluate them on real rollouts, and deploy, with every result attached to the machine that produced it. Not a replacement for Isaac, MuJoCo or ROS 2. The layer above them that remembers.</p>
+        <p>Robotics companies, drone teams, aerospace, defence, and every lab building systems where software controls something in the real world. If your work ends with a physical thing moving, Kepler is being built for you.</p>
+        <p>We are opening early access to a small number of teams. Join the waitlist and we will reach out.</p>
       </div>
 
       <div className="mt-20 max-w-content">

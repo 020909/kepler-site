@@ -185,6 +185,20 @@ export default function Post() {
           on which machine, against which policy, is the thing that becomes expensive to leave.
         </p>
       </div>
+
+      <div className="mt-16 max-w-content border-t border-hairline pt-8">
+        <p className="text-lede text-muted">
+          Kepler is the IDE for physical AI: one environment for the whole loop, with every result
+          attached to the machine that produced it. Early access is opening to a small number of
+          teams.{' '}
+          <Link
+            href="/"
+            className="text-ink underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            Join the waitlist
+          </Link>
+        </p>
+      </div>
     </div>
   )
 }

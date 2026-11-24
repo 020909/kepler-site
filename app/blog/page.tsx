@@ -10,7 +10,7 @@ const posts = [
     slug: 'what-cursor-actually-won-on',
     date: 'November 2026',
     title: 'What Cursor Actually Won On',
-    excerpt: 'Cursor did not win by forking VS Code. It won by owning the moment a human accepts the model output.',
+    excerpt: "Cursor did not win by forking VS Code. It won by owning the moment a human accepts the model's output.",
   },
   {
     slug: 'the-measurement-problem',
