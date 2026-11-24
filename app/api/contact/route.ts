@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { readFileSync, writeFileSync } from 'fs'
-import { join } from 'path'
-
-const CONTACT_FILE = join(process.cwd(), 'data', 'contact.json')
+import { createClient } from '@supabase/supabase-js'
 
 export async function POST(req: NextRequest) {
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  )
   try {
     const { name, email, role, message } = await req.json()
 
@@ -12,11 +13,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
-    const contacts: { name: string; email: string; role: string; message: string; timestamp: string }[] =
-      JSON.parse(readFileSync(CONTACT_FILE, 'utf-8'))
+    const { error } = await supabase
+      .from('Contact')
+      .insert([{ name, email, subject: role ?? '', message }])
 
-    contacts.push({ name, email, role: role ?? '', message, timestamp: new Date().toISOString() })
-    writeFileSync(CONTACT_FILE, JSON.stringify(contacts, null, 2))
+    if (error) {
+      console.error('Supabase error:', error)
+      return NextResponse.json({ error: 'Server error' }, { status: 500 })
+    }
 
     return NextResponse.json({ message: 'Contact saved' }, { status: 200 })
   } catch (err) {

@@ -11,13 +11,21 @@ const archivo = Archivo({
 })
 
 export const metadata: Metadata = {
-  title: 'Kepler: Physical AI Workspace',
+  title: 'Kyros Labs',
   description: 'A workspace built for robot learning engineers. Record demonstrations, train policies, and visualize trajectories without leaving the tool.',
   openGraph: {
-    title: 'Kepler: Physical AI Workspace',
+    title: 'Kyros Labs',
     description: 'A workspace where robot learning engineers record demonstrations, train policies and trace failures in one place.',
     siteName: 'Kyros Labs',
+    url: 'https://kyroslabs.tech',
+    type: 'website',
   },
+  twitter: {
+    card: 'summary',
+    title: 'Kyros Labs',
+    description: 'A workspace built for robot learning engineers. Record demonstrations, train policies, and visualize trajectories without leaving the tool.',
+  },
+  metadataBase: new URL('https://kyroslabs.tech'),
 }
 
 export default function RootLayout({

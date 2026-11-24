@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { readFileSync, writeFileSync } from 'fs'
-import { join } from 'path'
-
-const WAITLIST_FILE = join(process.cwd(), 'data', 'waitlist.json')
+import { createClient } from '@supabase/supabase-js'
 
 export async function POST(req: NextRequest) {
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  )
   try {
     const { email } = await req.json()
 
@@ -12,16 +13,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid email' }, { status: 400 })
     }
 
-    const list: { email: string; timestamp: string }[] = JSON.parse(
-      readFileSync(WAITLIST_FILE, 'utf-8')
-    )
+    const { error } = await supabase
+      .from('Waitlist')
+      .insert([{ email }])
 
-    if (list.some((entry) => entry.email === email)) {
-      return NextResponse.json({ message: 'Already on the list' }, { status: 200 })
+    if (error) {
+      if (error.code === '23505') {
+        return NextResponse.json({ message: 'Already on the list' }, { status: 200 })
+      }
+      console.error('Supabase error:', error)
+      return NextResponse.json({ error: 'Server error' }, { status: 500 })
     }
-
-    list.push({ email, timestamp: new Date().toISOString() })
-    writeFileSync(WAITLIST_FILE, JSON.stringify(list, null, 2))
 
     return NextResponse.json({ message: 'Added to waitlist' }, { status: 200 })
   } catch (err) {
