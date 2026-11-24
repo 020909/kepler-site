@@ -11,19 +11,19 @@ const archivo = Archivo({
 })
 
 export const metadata: Metadata = {
-  title: 'Kyros Labs',
-  description: 'A workspace built for robot learning engineers. Record demonstrations, train policies, and visualize trajectories without leaving the tool.',
+  title: 'Kepler: The IDE for Physical AI',
+  description: 'The IDE for physical AI. One environment for the whole loop: record demonstrations, train policies, evaluate on real rollouts, and deploy, with every result attached to the machine that produced it.',
   openGraph: {
-    title: 'Kyros Labs',
-    description: 'A workspace where robot learning engineers record demonstrations, train policies and trace failures in one place.',
+    title: 'Kepler: The IDE for Physical AI',
+    description: 'The IDE for physical AI. One environment for the whole loop: record demonstrations, train policies, evaluate on real rollouts, and deploy, with every result attached to the machine that produced it.',
     siteName: 'Kyros Labs',
     url: 'https://kyroslabs.tech',
     type: 'website',
   },
   twitter: {
-    card: 'summary',
-    title: 'Kyros Labs',
-    description: 'A workspace built for robot learning engineers. Record demonstrations, train policies, and visualize trajectories without leaving the tool.',
+    card: 'summary_large_image',
+    title: 'Kepler: The IDE for Physical AI',
+    description: 'The IDE for physical AI. One environment for the whole loop: record demonstrations, train policies, evaluate on real rollouts, and deploy, with every result attached to the machine that produced it.',
   },
   metadataBase: new URL('https://kyroslabs.tech'),
 }
