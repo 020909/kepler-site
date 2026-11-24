@@ -15,6 +15,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: 'https://kyroslabs.tech/blog/what-cursor-actually-won-on',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: 'https://kyroslabs.tech/blog/the-measurement-problem',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: 'https://kyroslabs.tech/blog/who-actually-pays',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: 'https://kyroslabs.tech/blog/why-five-tools',
       lastModified: new Date(),
       changeFrequency: 'monthly',

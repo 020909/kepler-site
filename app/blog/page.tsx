@@ -7,6 +7,24 @@ export const metadata = {
 
 const posts = [
   {
+    slug: 'what-cursor-actually-won-on',
+    date: 'November 2026',
+    title: 'What Cursor Actually Won On',
+    excerpt: 'Cursor did not win by forking VS Code. It won by owning the moment a human accepts the model output.',
+  },
+  {
+    slug: 'the-measurement-problem',
+    date: 'November 2026',
+    title: 'The Measurement Problem',
+    excerpt: 'A robot arm was off by 17.5 degrees at the wrist for two weeks and every tool in the toolchain reported success.',
+  },
+  {
+    slug: 'who-actually-pays',
+    date: 'November 2026',
+    title: 'Who Actually Pays',
+    excerpt: 'The engineer feels the pain and the QA lead signs the contract. Every tool in this category is built for the wrong person.',
+  },
+  {
     slug: 'what-lerobot-got-right',
     date: 'November 2026',
     title: 'What LeRobot got right',
