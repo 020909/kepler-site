@@ -7,22 +7,24 @@ export const metadata = {
 
 const posts = [
   {
-    slug: 'what-cursor-actually-won-on',
+    slug: 'where-physical-ai-actually-works',
     date: 'November 2026',
-    title: 'What Cursor Actually Won On',
-    excerpt: "Cursor did not win by forking VS Code. It won by owning the moment a human accepts the model's output.",
+    title: 'Where Physical AI Actually Works',
+    excerpt:
+      'Physical AI works where the physics is low dimensional, the domain is narrow, and success is measured over millions of real trials. It fails everywhere else. That line explains almost every result in the field.',
+  },
+  {
+    slug: 'a-robot-beats-a-worker-at-68-hours-a-week',
+    date: 'November 2026',
+    title: 'A Robot Beats a Worker at 68 Hours a Week',
+    excerpt:
+      "A robot's cost per hour is its annual charge divided by the hours it runs. That ratio, not capability, decides which industries convert, and it explains the deployment record better than any demo.",
   },
   {
     slug: 'the-measurement-problem',
     date: 'November 2026',
     title: 'The Measurement Problem',
     excerpt: 'A robot arm was off by 17.5 degrees at the wrist for two weeks and every tool in the toolchain reported success.',
-  },
-  {
-    slug: 'who-actually-pays',
-    date: 'November 2026',
-    title: 'Who Actually Pays',
-    excerpt: 'The engineer feels the pain and the QA lead signs the contract. Every tool in this category is built for the wrong person.',
   },
   {
     slug: 'what-lerobot-got-right',

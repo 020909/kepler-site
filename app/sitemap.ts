@@ -15,7 +15,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: 'https://kyroslabs.tech/blog/what-cursor-actually-won-on',
+      url: 'https://kyroslabs.tech/blog/where-physical-ai-actually-works',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: 'https://kyroslabs.tech/blog/a-robot-beats-a-worker-at-68-hours-a-week',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
@@ -27,13 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: 'https://kyroslabs.tech/blog/who-actually-pays',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://kyroslabs.tech/blog/why-five-tools',
+      url: 'https://kyroslabs.tech/blog/what-lerobot-got-right',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: 'https://kyroslabs.tech/blog/what-lerobot-got-right',
+      url: 'https://kyroslabs.tech/blog/why-five-tools',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
