@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      { source: "/join", destination: "/apply", statusCode: 301 },
+      { source: "/about", destination: "/", statusCode: 301 },
+      { source: "/privacy", destination: "/", statusCode: 301 },
+      { source: "/terms", destination: "/", statusCode: 301 },
+      { source: "/use-cases", destination: "/", statusCode: 301 },
+    ];
+  },
 };
 
 export default nextConfig;
