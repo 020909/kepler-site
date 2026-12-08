@@ -13,12 +13,15 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
+    // 301 on purpose: the production check for retired URLs asks for 301 (see commit 1934354).
     return [
-      { source: "/join", destination: "/apply", statusCode: 301 },
-      { source: "/about", destination: "/", statusCode: 301 },
-      { source: "/privacy", destination: "/", statusCode: 301 },
-      { source: "/terms", destination: "/", statusCode: 301 },
-      { source: "/use-cases", destination: "/", statusCode: 301 },
+      { source: "/blog", destination: "/research", statusCode: 301 },
+      { source: "/blog/:slug", destination: "/research/:slug", statusCode: 301 },
+      { source: "/apply", destination: "/careers", statusCode: 301 },
+      { source: "/join", destination: "/careers", statusCode: 301 },
+      { source: "/updates", destination: "/changelog", statusCode: 301 },
+      { source: "/about", destination: "/company", statusCode: 301 },
+      { source: "/use-cases", destination: "/product", statusCode: 301 },
     ];
   },
 };

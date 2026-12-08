@@ -286,3 +286,23 @@
 .prose-doc td { border-bottom: 1px solid var(--color-hairline); padding: 10px 14px 10px 0; vertical-align: top; }
 .prose-doc blockquote { border-left: 1px solid var(--color-hairline-strong); padding-left: 1em; color: var(--color-mute); }
 .prose-doc hr { border: 0; border-top: 1px solid var(--color-hairline); margin: 2.4em 0; }
+
+/* Research posts on the light sheet: Geist 18/30, 680px measure. */
+.prose-post { color: #2a2b31; font-size: 18px; line-height: 30px; }
+.prose-post > * { max-width: 680px; }
+.prose-post > * + * { margin-top: 1.15em; }
+.prose-post h2 { margin-top: 2.2em; color: var(--color-sheet-ink); font-size: 24px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 500; }
+.prose-post h2 + * { margin-top: 0.6em; }
+.prose-post strong { color: var(--color-sheet-ink); font-weight: 500; }
+.prose-post a { color: var(--color-sheet-ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.prose-post ul { list-style: disc; padding-left: 1.2em; }
+.prose-post ol { list-style: decimal; padding-left: 1.2em; }
+.prose-post li + li { margin-top: 0.4em; }
+.prose-post blockquote { border-left: 1px solid var(--color-sheet-rule); padding-left: 1em; color: var(--color-sheet-mute); }
+.prose-post pre { overflow-x: auto; border-left: 1px solid var(--color-sheet-rule); padding-left: 1em; font-family: var(--font-mono); font-size: 14px; line-height: 1.6; color: var(--color-sheet-ink); }
+.prose-post code { font-family: var(--font-mono); font-size: 0.85em; }
+.prose-post table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 15px; line-height: 1.5; text-align: left; }
+.prose-post thead td, .prose-post th { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-sheet-mute); font-weight: 500; }
+.prose-post tr { border-top: 1px solid var(--color-sheet-rule); }
+.prose-post tr:last-child { border-bottom: 1px solid var(--color-sheet-rule); }
+.prose-post td, .prose-post th { padding: 12px 16px 12px 0; vertical-align: top; }
