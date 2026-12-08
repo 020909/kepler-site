@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Container, PageHeader, Section, Shot, SpecTable } from '@/components/site/primitives'
+import { Container, PageHeader, Section, SpecTable } from '@/components/site/primitives'
 import { ProductNav } from '@/components/site/ProductNav'
 import { PRODUCT } from '@/content/product'
 import { release } from '@/lib/releases'
@@ -19,14 +19,13 @@ export default function ProductPage() {
         <Section key={s.id} id={s.id} tone={i % 2 ? 'void' : 'canvas'} className="scroll-mt-28">
           <Container>
             <div className="grid gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-5">
                 <h2 className=" text-[30px] leading-[1.12] tracking-[-0.02em] md:text-section">{s.title}</h2>
                 <ul className="mt-8 space-y-4">
                   {s.bullets.map((b) => <li key={b} className="border-t border-hairline pt-4 text-[15px] text-body">{b}</li>)}
                 </ul>
               </div>
-              <div className="space-y-8 lg:col-span-8">
-                {s.still && <Shot still={s.still} sizes="(min-width: 1024px) 760px, 100vw" />}
+              <div className="lg:col-span-7 lg:col-start-6 lg:pt-2">
                 <SpecTable caption={`${s.name} specifications`} rows={s.specs} />
               </div>
             </div>

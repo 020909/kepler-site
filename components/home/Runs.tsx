@@ -17,12 +17,12 @@ export function Runs() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 max-w-3xl text-[14px] text-mute">{RUNTIME_CAVEAT}</p>
+        <p className="mt-8 max-w-3xl text-[15px] leading-relaxed text-body">{RUNTIME_CAVEAT}</p>
 
         <ul className="mt-16 grid gap-px overflow-hidden rounded-[6px] border border-hairline bg-hairline md:grid-cols-2">
           {fit.map((t) => (
             <li key={t.name} className="bg-canvas p-6">
-              <h3 className="font-mono text-[11px] tracking-[0.08em] text-mute uppercase">{t.name === 'CI gate' ? 'Your CI' : 'Your agent'}</h3>
+              <h3 className="text-[15px] text-mute">{t.name === 'CI gate' ? 'Your CI' : 'Your agent'}</h3>
               <p className="mt-3 text-[16px] text-ink">{t.detail}</p>
             </li>
           ))}

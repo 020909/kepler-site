@@ -1,12 +1,10 @@
 import { Hero } from '@/components/home/Hero'
 import { Reads } from '@/components/home/Reads'
-import { FigCompare } from '@/components/home/FigCompare'
-import { FigDataset } from '@/components/home/FigDataset'
-import { FigSigned } from '@/components/home/FigSigned'
-import { Mosaic } from '@/components/home/Mosaic'
+import { Demo } from '@/components/home/Demo'
+import { Interlude } from '@/components/home/Interlude'
+import { Capabilities } from '@/components/home/Capabilities'
 import { Runs } from '@/components/home/Runs'
 import { Limits } from '@/components/home/Limits'
-import { ChangelogStrip, ResearchStrip } from '@/components/home/Strips'
 import { Close } from '@/components/home/Close'
 
 export default function Home() {
@@ -14,14 +12,11 @@ export default function Home() {
     <>
       <Hero />
       <Reads />
-      <FigCompare />
-      <FigDataset />
-      <FigSigned />
-      <Mosaic />
+      <Demo />
+      <Interlude />
+      <Capabilities />
       <Runs />
       <Limits />
-      <ChangelogStrip />
-      <ResearchStrip />
       <Close />
     </>
   )
