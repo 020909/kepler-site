@@ -12,7 +12,7 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-void via-void/20 to-void/10" />
       <div className="mx-auto flex w-full max-w-bleed flex-1 flex-col justify-end px-6 pb-14 pt-28 md:px-12 md:pb-20 xl:px-16">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <h1 className="display max-w-[14ch] text-[44px] text-ink sm:text-[64px] lg:text-[88px]">Test robot models fairly</h1>
+          <h1 className="display max-w-[14ch] text-[44px] text-ink sm:text-[64px] lg:text-[88px]">Test physical AI fairly</h1>
           <div className="max-w-[380px] lg:pb-3">
             <p className="text-[18px] leading-relaxed text-body">Catch the bad episodes. Prove what changed. A Mac app, free during beta.</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">

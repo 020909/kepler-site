@@ -8,6 +8,7 @@ const ROBOTS: { name: RobotName; label: string }[] = [
   { name: 'panda', label: 'Franka Emika Panda' },
   { name: 'cf2', label: 'Bitcraze Crazyflie 2' },
   { name: 'g1', label: 'Unitree G1' },
+  { name: 'drone', label: 'Ducted quadcopter' },
 ]
 
 function hasWebGL() {
@@ -28,7 +29,7 @@ export function HeroRobot({ className, fixed, failing, onPick }: { className?: s
   const [mode, setMode] = useState<'pending' | 'live' | 'still'>('pending')
 
   useEffect(() => {
-    const pick = fixed ? ROBOTS.find((r) => r.name === fixed)! : ROBOTS[Math.floor(Math.random() * ROBOTS.length)]
+    const pick = fixed ? ROBOTS.find((r) => r.name === fixed)! : ROBOTS[Math.floor(Math.random() * 3)]
     // The robot is picked per visit on the client, so server and client markup agree.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setRobot(pick)

@@ -93,10 +93,7 @@ export function PageHeader({ title, lede, children, className }: { title: string
 export function SectionHead({ label, title, body, className, align = 'left' }: { label: string; title: React.ReactNode; body?: string; className?: string; align?: 'left' | 'center' }) {
   return (
     <div className={cn(align === 'center' && 'mx-auto text-center', className)}>
-      <p className={cn('flex items-center gap-3 text-[13px] text-mute', align === 'center' && 'justify-center')}>
-        <span aria-hidden className="h-px w-6 bg-hairline-strong" />
-        {label}
-      </p>
+      <p className="text-[13px] font-medium tracking-[0.06em] text-mute uppercase">{label}</p>
       <h2 className="display mt-5 max-w-[16ch] text-[34px] text-ink md:text-[52px]" style={align === 'center' ? { marginInline: 'auto' } : undefined}>{title}</h2>
       {body && <p className={cn('mt-5 max-w-[520px] text-[17px] leading-relaxed text-mute', align === 'center' && 'mx-auto')}>{body}</p>}
     </div>

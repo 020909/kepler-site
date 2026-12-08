@@ -301,6 +301,12 @@
 .prose-doc code { font-family: var(--font-mono); font-size: 0.88em; color: var(--color-charcoal); background: var(--color-surface); border: 1px solid var(--color-hairline); border-radius: 4px; padding: 0.08em 0.35em; }
 .prose-doc pre { background: var(--color-void); border: 1px solid var(--color-hairline-strong); border-radius: 6px; padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
 .prose-doc pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.prose-doc .code-block { position: relative; margin: 1.25em 0; }
+.prose-doc .code-block pre { margin: 0; padding-right: 72px; }
+.prose-doc .code-copy { position: absolute; top: 10px; right: 10px; height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--color-hairline-strong); background: var(--color-elevated); color: var(--color-body); font-size: 12px; opacity: 0; transition: opacity 140ms ease, color 140ms ease; }
+.prose-doc .code-block:hover .code-copy, .prose-doc .code-copy:focus-visible { opacity: 1; }
+.prose-doc .code-copy:hover { color: var(--color-ink); }
+@media (hover: none) { .prose-doc .code-copy { opacity: 1; } }
 .prose-doc table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
 .prose-doc th { text-align: left; font-weight: 500; color: var(--color-ink); border-bottom: 1px solid var(--color-hairline-strong); padding: 8px 14px 8px 0; vertical-align: bottom; }
 .prose-doc td { border-bottom: 1px solid var(--color-hairline); padding: 10px 14px 10px 0; vertical-align: top; }

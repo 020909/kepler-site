@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react'
-import { DOCS, docHref, readDoc, renderDoc } from '@/lib/docs'
+import { DOCS, docHref, renderDocFile } from '@/lib/docs'
 import { release } from '@/lib/releases'
+import { DocCodeCopy } from '@/components/docs/DocCodeCopy'
 
 type Props = { params: Promise<{ slug?: string[] }> }
 
@@ -29,7 +30,7 @@ export const instant = false
 export default async function DocPage({ params }: Props) {
   const doc = find((await params).slug)
   if (!doc) notFound()
-  const { html, headings } = renderDoc(readDoc(doc.file))
+  const { html, headings } = await renderDocFile(doc.file)
   const i = DOCS.indexOf(doc)
   const prev = DOCS[i - 1]
   const next = DOCS[i + 1]
@@ -39,6 +40,7 @@ export default async function DocPage({ params }: Props) {
       <article className="min-w-0 pb-24">
         <h1 className=" text-[34px] leading-[1.1] tracking-[-0.025em] md:text-[40px]">{doc.title}</h1>
         <div className="prose-doc mt-8" dangerouslySetInnerHTML={{ __html: html }} />
+        <DocCodeCopy />
         <nav aria-label="Previous and next" className="mt-16 grid gap-3 border-t border-hairline pt-8 sm:grid-cols-2">
           {prev ? (
             <Link href={docHref(prev)} className="group rounded-[6px] border border-hairline-strong p-4 transition-colors duration-[140ms] hover:border-white/20">

@@ -2,7 +2,7 @@
 // converges out of noise, then turns slowly. Loaded lazily, after the page is interactive.
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Group, PerspectiveCamera, Points, Scene, ShaderMaterial, WebGLRenderer } from 'three'
 
-export type RobotName = 'panda' | 'cf2' | 'g1'
+export type RobotName = 'panda' | 'cf2' | 'g1' | 'drone'
 
 const VERT = /* glsl */ `
   uniform float uProgress;
@@ -56,6 +56,7 @@ const POSE: Record<RobotName, { scale: number; y: number; tiltX: number; yaw: nu
   panda: { scale: 0.92, y: 0.02, tiltX: 0, yaw: -0.6 },
   cf2: { scale: 0.62, y: 0.12, tiltX: 0.45, yaw: -0.5 },
   g1: { scale: 0.95, y: 0, tiltX: 0, yaw: -0.5 },
+  drone: { scale: 0.95, y: 0.05, tiltX: 0.42, yaw: -0.7 },
 }
 
 export function createScene(canvas: HTMLCanvasElement, points: Float32Array, opts: { animate: boolean; robot: RobotName; failing?: boolean }) {

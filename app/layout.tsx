@@ -9,15 +9,16 @@ import { Toaster } from '@/components/ui/sonner'
 import { SITE_URL } from '@/lib/site'
 
 const description =
-  'Kepler is a Mac app for robot learning. Test a robot model fairly, catch the bad episodes, and prove what changed. Free during beta, simulation only.'
+  'Kepler is a Mac app for physical AI. Test robot policies fairly, catch the bad episodes in a dataset, and prove what changed. Free during beta, simulation only.'
 
 const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Kepler: test robot models fairly', template: '%s · Kepler' },
+  title: { default: 'Kepler: test physical AI fairly', template: '%s · Kepler' },
   description,
   applicationName: 'Kepler',
+  keywords: ['physical AI', 'robot policy evaluation', 'robot learning', 'LeRobot dataset quality', 'MuJoCo', 'openpi', 'GR00T', 'robot dataset curation', 'sim evaluation', 'Mac app for robotics'],
   openGraph: { siteName: 'Kepler by Kyros Labs', type: 'website', url: SITE_URL, description },
   twitter: { card: 'summary_large_image', description },
   alternates: { canonical: '/' },

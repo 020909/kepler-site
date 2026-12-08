@@ -1,12 +1,23 @@
 export const SITE_URL = 'https://kyroslabs.tech'
 
-export const NAV = [
+export type NavItem = { href: string; label: string; children?: readonly { href: string; label: string }[] }
+
+export const NAV: readonly NavItem[] = [
   { href: '/product', label: 'Product' },
   { href: '/docs', label: 'Docs' },
-  { href: '/changelog', label: 'Changelog' },
+  { href: '/pricing', label: 'Pricing' },
   { href: '/research', label: 'Research' },
-  { href: '/company', label: 'Company' },
-] as const
+  {
+    href: '/company',
+    label: 'Company',
+    children: [
+      { href: '/company#why', label: 'Why it exists' },
+      { href: '/company#how', label: 'How we build it' },
+      { href: '/careers', label: 'Careers' },
+      { href: '/contact', label: 'Talk to us' },
+    ],
+  },
+]
 
 export const FOOTER = [
   { title: 'Product', links: [
@@ -31,6 +42,12 @@ export const FOOTER = [
     { href: '/company', label: 'About' },
     { href: '/careers', label: 'Careers' },
     { href: '/contact', label: 'Contact' },
+  ] },
+  { title: 'Compare', links: [
+    { href: '/compare/mujoco', label: 'Kepler and MuJoCo' },
+    { href: '/compare/isaac-lab', label: 'Kepler and Isaac Lab' },
+    { href: '/compare/lerobot', label: 'Kepler and LeRobot' },
+    { href: '/compare/foxglove', label: 'Kepler and Foxglove' },
   ] },
   { title: 'Legal', links: [
     { href: '/privacy', label: 'Privacy' },

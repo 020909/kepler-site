@@ -1,60 +1,149 @@
 import type { Metadata } from 'next'
-import { Container, PageHeader, SectionHead } from '@/components/site/primitives'
-import { ProductNav } from '@/components/site/ProductNav'
-import { Verdict } from '@/components/home/Verdict'
-import { Lanes } from '@/components/home/Lanes'
+import Link from 'next/link'
+import { ArrowRightIcon, BotIcon, GitBranchIcon, HardDriveIcon, ShieldCheckIcon, UsersIcon, WorkflowIcon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Container } from '@/components/site/primitives'
+import { AppFrame } from '@/components/site/AppFrame'
+import { DownloadButton } from '@/components/site/DownloadButton'
 import { Models } from '@/components/home/Models'
-import { PRODUCT, type Station } from '@/content/product'
+import { Close } from '@/components/home/Close'
+import { FORMATS, RUNTIMES, RUNTIME_CAVEAT } from '@/content/facts'
 import { release } from '@/lib/releases'
-import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'Product',
-  description: 'Data, Evaluate, Train, Replay, Code, Agents and Teams: what each part of Kepler does.',
+  description: 'Kepler reads robot datasets as they are, tests two models on the same starts, replays the moment a run fails, and gates CI on a real difference. A Mac app for physical AI.',
   alternates: { canonical: '/product' },
 }
 
-function StationBlock({ s, tone }: { s: Station; tone: 'canvas' | 'void' }) {
-  return (
-    <section id={s.id} className={cn('scroll-mt-32 py-24 md:py-32', tone === 'void' ? 'bg-void' : 'bg-canvas')}>
-      <Container className="grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <SectionHead label={s.name} title={s.title} />
-          <ul className="mt-10 space-y-4">
-            {s.bullets.map((b) => <li key={b} className="border-t border-hairline pt-4 text-[16px] leading-relaxed text-body">{b}</li>)}
-          </ul>
-        </div>
-        <div className="lg:col-span-7">
-          <div className="overflow-hidden rounded-[12px] border border-hairline-strong bg-[#0b0b0e]">
-            <p className="border-b border-hairline px-6 py-4 text-[15px] font-medium text-ink">{s.name}</p>
-            <dl>
-              {s.specs.map((r) => (
-                <div key={r.label} className="grid gap-1 border-b border-hairline px-6 py-4 last:border-0 sm:grid-cols-[180px_1fr]">
-                  <dt className="text-[14px] text-mute">{r.label}</dt>
-                  <dd className="text-[15px] text-ink">{r.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-      </Container>
-    </section>
-  )
-}
+// Copy restates content/product.ts and content/facts.ts (kepler-app docs/kepler-for-robotics-teams.md).
+// Screens are real captures from kepler-app docs/captures at HEAD.
+const STATIONS = [
+  {
+    id: 'data',
+    title: 'Your dataset, worst first',
+    body: 'Open a folder as it is. Kepler ranks every episode for idle time, frozen joints, jerky or shaky motion, dropped frames and clipped commands.',
+    src: '/media/app/data.webp',
+    alt: 'Kepler Data: 14 of 206 PushT episodes need a look, ranked worst quality first, each with the flag and the second it happens.',
+    facts: [FORMATS.map((f) => f.name).join(', '), 'No conversion step', 'Leave flagged episodes out of a new version'],
+  },
+  {
+    id: 'evaluate',
+    title: 'Two models, the same starts',
+    body: 'Compared pair by pair, stopping as soon as the answer is clear. Success rates carry a 95% interval, clustered by task.',
+    src: '/media/app/evaluate.webp',
+    crop: 440,
+    alt: 'Kepler Evaluate: pi05_libero_finetuned_v044 is better than smolvla_libero on LIBERO Spatial, 90% against 70%, +20 points, 13 to 29, p < 0.001, 100 pairs.',
+    facts: ['openpi, GR00T, LeRobot, Hub checkpoints', 'MuJoCo, ManiSkill, gym-aloha', 'Bad resets reported apart from the model'],
+  },
+  {
+    id: 'replay',
+    title: 'The second it goes wrong',
+    body: 'A suspect episode beside its closest clean demonstration, on one timeline, with the most different joint shaded.',
+    src: '/media/app/replay.webp',
+    alt: 'Kepler side by side: suspect episode 5 against episode 6, joint paths overlaid, the most different dimension shaded.',
+    facts: ['Camera frames and joint traces together', 'Failure modes recorded per episode', 'Reports show which modes a checkpoint fixed'],
+  },
+  {
+    id: 'agents',
+    title: 'Four lanes, one question',
+    body: 'The agent splits a question across a data curator, a simulation auditor, an evaluation judge and a patch architect, two at a time.',
+    src: '/media/app/lanes.webp',
+    alt: 'Kepler Home: four lanes answering "Compare the episode failures with the clean demonstrations".',
+    facts: ['Each lane keeps its own record', 'Asks before it spends GPU time', 'MCP server for Claude Code and Cursor'],
+  },
+] as const
+
+const TEAM = [
+  { icon: GitBranchIcon, title: 'CI gate', body: 'kepler-gate fails a build only when a checkpoint is shown to be worse.' },
+  { icon: WorkflowIcon, title: 'MCP server', body: 'Data quality, model tests, imports and reports for your coding agent.' },
+  { icon: ShieldCheckIcon, title: 'Signed results', body: 'Verify a result offline with kepler-verify.' },
+  { icon: UsersIcon, title: 'Team results', body: 'Share a finished test into a folder your team already syncs.' },
+  { icon: BotIcon, title: 'Organisation policy', body: 'Which models, which providers, and who may arm hardware.' },
+  { icon: HardDriveIcon, title: 'Local-first', body: 'Nothing leaves the machine unless you send it.' },
+]
 
 export default function ProductPage() {
-  const by = Object.fromEntries(PRODUCT.map((s) => [s.id, s]))
   return (
     <>
-      <PageHeader title="The workbench for physical AI" lede="Reads the data you record, tests the models you serve, and tells you whether a change made the robot better." />
-      <ProductNav stations={PRODUCT.map(({ id, name }) => ({ id, name }))} assets={release.assets} />
-      <StationBlock s={by.data} tone="void" />
-      <div><StationBlock s={by.evaluate} tone="canvas" /><Verdict /></div>
-      <StationBlock s={by.train} tone="canvas" />
-      <StationBlock s={by.replay} tone="void" />
-      <StationBlock s={by.code} tone="canvas" />
-      <div id="agents" className="scroll-mt-32"><Lanes /><Models /></div>
-      <StationBlock s={by.teams} tone="canvas" />
+      <section className="relative isolate flex min-h-[86svh] items-end overflow-hidden bg-void">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/media/stage/macro.jpg" alt="" aria-hidden className="absolute inset-0 -z-20 size-full object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-void via-void/40 to-void/20" />
+        <Container className="pb-16 pt-32 md:pb-24">
+          <h1 className="display max-w-[14ch] text-[44px] text-ink sm:text-[64px] lg:text-[88px]">The workbench for physical AI</h1>
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <DownloadButton assets={release.assets} />
+            <Button asChild variant="outline" size="lg"><Link href="/docs">Docs <ArrowRightIcon aria-hidden /></Link></Button>
+          </div>
+        </Container>
+      </section>
+
+      {STATIONS.map((s, i) => (
+        <section key={s.id} id={s.id} className={i % 2 ? 'scroll-mt-20 bg-canvas py-24 md:py-36' : 'scroll-mt-20 bg-void py-24 md:py-36'}>
+          <Container>
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+              <h2 className="display text-[34px] text-ink md:text-[56px] lg:col-span-7">{s.title}</h2>
+              <p className="max-w-[460px] text-[17px] leading-relaxed text-mute lg:col-span-5 lg:justify-self-end">{s.body}</p>
+            </div>
+            <AppFrame src={s.src} alt={s.alt} crop={'crop' in s ? s.crop : undefined} className="mt-12 md:mt-16" priority={i === 0} />
+            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+              {s.facts.map((f) => <li key={f} className="border-t border-hairline pt-4 text-[15px] text-body">{f}</li>)}
+            </ul>
+          </Container>
+        </section>
+      ))}
+
+      <section className="relative isolate flex min-h-[70svh] items-center overflow-hidden bg-void">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/media/stage/cf2.jpg" alt="" aria-hidden className="absolute inset-0 -z-10 size-full object-cover" />
+        <Container>
+          <h2 className="display max-w-[16ch] text-[34px] text-ink md:text-[56px]">Runs where you work</h2>
+          <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {RUNTIMES.map((r) => (
+              <li key={r.name} className="border-t border-hairline-strong pt-4">
+                <p className="text-[17px] font-medium text-ink">{r.name}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-mute">{r.detail}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 max-w-[720px] text-[14px] leading-relaxed text-mute">{RUNTIME_CAVEAT}</p>
+        </Container>
+      </section>
+
+      <section id="teams" className="scroll-mt-20 bg-canvas py-24 md:py-36">
+        <Container>
+          <h2 className="display max-w-[16ch] text-[34px] text-ink md:text-[56px]">Fits how teams ship</h2>
+          <div className="mt-14 grid gap-5 lg:grid-cols-12">
+            <div className="flex flex-col overflow-hidden rounded-[14px] border border-hairline-strong bg-void lg:col-span-7">
+              <p className="border-b border-hairline px-5 py-3 font-mono text-[12px] text-mute">.github/workflows/eval.yml</p>
+              <pre className="flex-1 overflow-x-auto p-6 font-mono text-[14px] leading-[1.8]"><code>
+                <span className="text-[#ff7b72]">- name</span><span className="text-body">: </span><span className="text-[#a5d6ff]">Kepler gate</span>{'\n'}
+                <span className="text-[#ff7b72]">  run</span><span className="text-body">: </span><span className="text-[#ff7b72]">|</span>{'\n'}
+                <span className="text-[#a5d6ff]">    node --experimental-strip-types kepler/bin/kepler-gate.mjs \</span>{'\n'}
+                <span className="text-[#a5d6ff]">      results/baseline results/candidate --non-inferior 3</span>
+              </code></pre>
+              <div className="grid grid-cols-3 border-t border-hairline text-[14px]">
+                <p className="px-5 py-4"><span className="font-mono text-pass">0</span> <span className="text-mute">passed</span></p>
+                <p className="border-l border-hairline px-5 py-4"><span className="font-mono text-fail">1</span> <span className="text-mute">worse</span></p>
+                <p className="border-l border-hairline px-5 py-4"><span className="font-mono text-warn">3</span> <span className="text-mute">not comparable</span></p>
+              </div>
+            </div>
+            <ul className="grid gap-px overflow-hidden rounded-[14px] border border-hairline-strong bg-hairline sm:grid-cols-2 lg:col-span-5">
+              {TEAM.map(({ icon: Icon, title, body }) => (
+                <li key={title} className="bg-canvas p-5">
+                  <Icon aria-hidden className="size-5 text-body" />
+                  <p className="mt-4 text-[15px] font-medium text-ink">{title}</p>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-mute">{body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <Models />
+      <Close />
     </>
   )
 }

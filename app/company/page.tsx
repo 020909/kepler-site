@@ -7,7 +7,7 @@ import { release } from '@/lib/releases'
 
 export const metadata: Metadata = {
   title: 'Company',
-  description: 'Kyros Labs builds Kepler, a Mac app that tests robot models fairly and proves what changed.',
+  description: 'Kyros Labs builds Kepler, a Mac app that tests physical AI fairly and proves what changed.',
   alternates: { canonical: '/company' },
 }
 
@@ -21,11 +21,11 @@ const PRINCIPLES = [
 export default function CompanyPage() {
   return (
     <>
-      <PageHeader title="Kyros Labs builds the instrument for robot learning." lede="Kepler, our first product, is a Mac app that tests robot models fairly, catches the bad episodes in a dataset, and proves what changed." />
+      <PageHeader title="Kyros Labs builds the instrument for robot learning." lede="Kepler, our first product, is a Mac app that tests physical AI fairly, catches the bad episodes in a dataset, and proves what changed." />
 
       <Section>
         <Container className="grid gap-12 lg:grid-cols-12">
-          <h2 className="text-[28px] leading-tight tracking-[-0.02em] lg:col-span-4">Why it exists</h2>
+          <h2 id="why" className="scroll-mt-24 text-[28px] leading-tight tracking-[-0.02em] lg:col-span-4">Why it exists</h2>
           <div className="space-y-5 text-[17px] leading-relaxed text-body lg:col-span-8 lg:max-w-[68ch]">
             <p>
               Software engineers live in one editor. Engineers building physical systems do not have their equivalent. The work is spread across an editor, a simulator, a data pipeline, a training script and a viewer, and none of those tools knows what the others are doing. The engineer is the integration layer.
@@ -42,7 +42,7 @@ export default function CompanyPage() {
 
       <Section tone="void">
         <Container className="grid gap-12 lg:grid-cols-12">
-          <h2 className="text-[28px] leading-tight tracking-[-0.02em] lg:col-span-4">How we build it</h2>
+          <h2 id="how" className="scroll-mt-24 text-[28px] leading-tight tracking-[-0.02em] lg:col-span-4">How we build it</h2>
           <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
             {PRINCIPLES.map((p) => (
               <li key={p.title} className="border-t border-hairline py-6">
@@ -69,7 +69,7 @@ export default function CompanyPage() {
               ]}
             />
             <p className="mt-8 text-[14px] text-mute">
-              The robot models on this site are sampled from{' '}
+              The robots on this site are sampled from{' '}
               <a href="https://github.com/google-deepmind/mujoco_menagerie" className="text-body underline decoration-hairline-strong underline-offset-4 hover:text-ink">MuJoCo Menagerie</a>
               : the Franka Emika Panda (Apache-2.0), the Bitcraze Crazyflie 2 (MIT) and the Unitree G1 (BSD-3-Clause), the same copies Kepler uses for its conformance tests. Full notices are in the{' '}
               <a href="/media/CREDITS.md" className="text-body underline decoration-hairline-strong underline-offset-4 hover:text-ink">media credits</a>.

@@ -25,7 +25,7 @@ export function PostLayout({ post, children }: { post: Post; children: React.Rea
         <div className="prose-post mx-auto max-w-[760px] px-6 md:px-12 xl:px-16">{children}</div>
         <aside className="mx-auto mt-20 max-w-[760px] px-6 md:px-12 xl:px-16">
           <div className="rounded-[6px] bg-canvas p-8 md:p-10">
-            <p className="text-[22px] leading-snug tracking-[-0.015em] text-ink">Kepler tests robot models fairly, catches the bad episodes and proves what changed.</p>
+            <p className="text-[22px] leading-snug tracking-[-0.015em] text-ink">Kepler tests physical AI fairly, catches the bad episodes and proves what changed.</p>
             <p className="mt-3 text-[15px] text-body">A Mac app, free during beta. Simulation only.</p>
             <DownloadButton assets={release.assets} className="mt-8" />
           </div>

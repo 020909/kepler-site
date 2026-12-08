@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import release from '../content/releases.json'
 
-const ROUTES = ['/', '/product', '/download', '/changelog', '/docs', '/docs/your-eval', '/docs/ci-gate', '/docs/datasets', '/docs/claims', '/docs/adapters', '/docs/deployment-limits',
+const ROUTES = ['/', '/product', '/compare', '/compare/mujoco', '/compare/isaac-lab', '/compare/lerobot', '/compare/foxglove', '/download', '/changelog', '/docs', '/docs/your-eval', '/docs/ci-gate', '/docs/datasets', '/docs/claims', '/docs/adapters', '/docs/deployment-limits',
   '/research', '/research/the-measurement-problem', '/research/why-five-tools', '/pricing', '/company', '/careers', '/contact', '/privacy', '/terms', '/security', '/signin']
 
 for (const route of ROUTES) {
@@ -52,7 +52,7 @@ test.describe('reduced motion', () => {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })
     page.on('pageerror', (e) => errors.push(e.message))
     await page.goto('/', { waitUntil: 'networkidle' })
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Test robot models fairly')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Test physical AI fairly')
     await expect(page.locator('canvas')).toHaveCount(0)
     await expect(page.locator('video')).toHaveCount(0)
     await expect(page.locator('img[src="/media/video/reel-poster.jpg"]')).toBeAttached()

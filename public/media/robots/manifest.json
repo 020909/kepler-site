@@ -10,5 +10,9 @@
   "g1": {
     "count": 60000,
     "source": "mujoco_menagerie/unitree_g1/g1.xml"
+  },
+  "drone": {
+    "count": 42000,
+    "source": "scripts/bake-drone.py (procedural)"
   }
 }

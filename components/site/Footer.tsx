@@ -3,17 +3,19 @@ import { FOOTER } from '@/lib/site'
 import { release } from '@/lib/releases'
 import { UpdatesForm } from '@/components/site/UpdatesForm'
 import { Logo } from '@/components/site/Logo'
+import { HeroRobot } from '@/components/hero/HeroRobot'
 
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-hairline bg-void">
-      <div className="mx-auto max-w-content px-5 pt-20 md:px-10">
+      <HeroRobot fixed="drone" className="pointer-events-none mx-auto -mb-10 h-[280px] w-full max-w-[900px] md:h-[420px]" />
+      <div className="mx-auto max-w-content px-6 pt-10 md:px-12 xl:px-16">
         <div className="grid gap-14 lg:grid-cols-[1fr_2fr]">
           <div>
             <Logo />
             <UpdatesForm className="mt-8" />
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
             {FOOTER.map((col) => (
               <div key={col.title}>
                 <h2 className="text-[13px] font-medium text-ink">{col.title}</h2>
