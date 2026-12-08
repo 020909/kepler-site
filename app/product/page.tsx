@@ -73,7 +73,9 @@ export default function ProductPage() {
     <>
       <section className="relative isolate flex min-h-[86svh] items-end overflow-hidden bg-void">
         <BackgroundVideo name="reel" className="-z-20" label="MuJoCo renders: a Franka Panda arm grasps a cube, a Crazyflie drone drifts, a humanoid raises an arm" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-void via-void/40 to-void/20" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-void via-void/50 to-transparent" />
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-44 bg-linear-to-b from-void/80 to-transparent" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-void/75 via-void/30 to-transparent" />
         <Container className="pb-16 pt-32 md:pb-24">
           <h1 className="display max-w-[14ch] text-[44px] text-ink sm:text-[64px] lg:text-[88px]">The workbench for physical AI</h1>
           <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -100,7 +102,8 @@ export default function ProductPage() {
 
       <section className="relative isolate flex min-h-[70svh] items-center overflow-hidden bg-void">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/stage/cf2.jpg" alt="" aria-hidden className="absolute inset-0 -z-10 size-full object-cover" />
+        <img src="/media/stage/cf2.jpg" alt="" aria-hidden className="absolute inset-0 -z-20 size-full object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-void/90 via-void/60 to-void/30" />
         <Container>
           <h2 className="display max-w-[16ch] text-[34px] text-ink md:text-[56px]">Runs where you work</h2>
           <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

@@ -64,7 +64,8 @@ export function HomeDemo({ className }: { className?: string }) {
   const frame = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(1)
   const [i, setI] = useState(0)
-  const [t, setT] = useState(0) // ms since this scene started
+  // Starts on the finished frame, so before it scrolls into view (and for crawlers and screenshots) it shows the answer.
+  const [t, setT] = useState(1e9) // ms since this scene started
   const [auto, setAuto] = useState(true)
   const [visible, setVisible] = useState(false)
   const scene = SCENES[i]
