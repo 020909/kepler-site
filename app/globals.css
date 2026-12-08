@@ -1,67 +1,149 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Instrument black. Values come from the Kepler app's own tokens
+   (kepler-app/src/renderer/src/design/tokens.generated.css). One theme: dark. */
 
 @theme {
-  --color-bg: #0c0b09;
-  --color-ink: #e6e4dd;
-  --color-muted: #6b6762;
-  --color-accent: #f54e00;
-  --color-accent-hover: #d04200;
-  --color-hairline: rgba(255, 255, 255, 0.08);
-  --color-field: rgba(255, 255, 255, 0.12);
-  --color-field-focus: rgba(255, 255, 255, 0.32);
-  --color-danger: #cf2d56;
+  --color-void: #000000;
+  --color-canvas: #070709;
+  --color-well: #050507;
+  --color-surface: #111114;
+  --color-elevated: #15151a;
+  --color-raised: #1e1e24;
+  --color-hairline: rgba(255, 255, 255, 0.06);
+  --color-hairline-strong: rgba(255, 255, 255, 0.12);
+  --color-ink: #f5f5f7;
+  --color-ink-hover: #e6e6ea;
+  --color-charcoal: #d6d7de;
+  --color-body: #bcbdc6;
+  --color-mute: #87888f;
+  --color-ash: #636470;
+  --color-stone: #4b4c55;
+  --color-focus: #3b82f6;
+  --color-pass: #59d499;
+  --color-warn: #ffc533;
+  --color-fail: #ff6161;
+  --color-sheet: #f2f2f0;
+  --color-sheet-ink: #0b0b0d;
+  --color-sheet-mute: #55565e;
+  --color-sheet-rule: rgba(7, 7, 9, 0.12);
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --container-content: 680px;
-  --container-page: 864px;
+  --container-content: 1200px;
+  --container-bleed: 1440px;
+  --container-prose: 680px;
 
-  --text-display: 52px;
-  --text-display--line-height: 1.1;
-  --text-display--letter-spacing: -2px;
-
-  --text-title: 40px;
-  --text-title--line-height: 1.15;
-  --text-title--letter-spacing: -1.4px;
-
-  --text-heading: 18px;
-  --text-heading--line-height: 1.4;
-  --text-heading--letter-spacing: 0em;
-
-  --text-lede: 17px;
-  --text-lede--line-height: 1.75;
-  --text-lede--letter-spacing: 0em;
-
-  --text-nav: 14px;
-  --text-nav--line-height: 1.4;
-  --text-nav--letter-spacing: 0em;
-
-  --text-caption: 13px;
-  --text-caption--line-height: 1.5;
-  --text-caption--letter-spacing: 0em;
-
+  --text-hero: 56px;
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.035em;
+  --text-section: 40px;
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.02em;
+  --text-title: 28px;
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.015em;
+  --text-lede: 18px;
+  --text-lede--line-height: 1.6;
+  --text-body: 16px;
+  --text-body--line-height: 1.625;
+  --text-small: 14px;
+  --text-small--line-height: 1.5;
   --text-label: 11px;
   --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.88px;
+  --text-label--letter-spacing: 0.08em;
+
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-snap: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+}
+
+/* shadcn semantic variables, mapped onto the instrument palette */
+:root {
+  --background: #070709;
+  --foreground: #f5f5f7;
+  --card: #111114;
+  --card-foreground: #f5f5f7;
+  --popover: #15151a;
+  --popover-foreground: #f5f5f7;
+  --primary: #f5f5f7;
+  --primary-foreground: #070709;
+  --secondary: #15151a;
+  --secondary-foreground: #f5f5f7;
+  --muted: #111114;
+  --muted-foreground: #87888f;
+  --accent: #1e1e24;
+  --accent-foreground: #f5f5f7;
+  --destructive: #ff6161;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #3b82f6;
+  --radius: 8px;
 }
 
 @layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
+
   html {
-    background-color: var(--color-bg);
+    background-color: var(--color-canvas);
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-stone) var(--color-canvas);
   }
 
   body {
-    background-color: var(--color-bg);
-    color: var(--color-ink);
-    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.75;
+    background-color: var(--color-canvas);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.625;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01" 1;
+    caret-color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--color-ink);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   input,
@@ -72,19 +154,68 @@
     color: inherit;
   }
 
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
-    outline: none;
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-mute);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
   }
 
   ::selection {
-    background: var(--color-accent);
-    color: #ffffff;
+    background: var(--color-ink);
+    color: var(--color-canvas);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
+
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@utility hairline-x {
+  border-top: 1px solid var(--color-hairline);
+}
+
+/* The light research sheet keeps its own selection colours. */
+.sheet ::selection {
+  background: var(--color-sheet-ink);
+  color: var(--color-sheet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* First paint: header items fade in with a 40ms stagger (set inline). */
+@keyframes nav-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.nav-in {
+  animation: nav-in 400ms var(--ease-out-expo) both;
 }

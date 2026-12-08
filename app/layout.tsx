@@ -1,57 +1,38 @@
-import type { Metadata } from 'next'
-import { Archivo } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { GeistSans } from 'geist/font/sans'
+import { GeistMono } from 'geist/font/mono'
 import './globals.css'
-import SiteHeader from '@/components/SiteHeader'
-import Footer from '@/components/Footer'
-import { SonarGrid } from '@/components/ui/sonar-grid'
+import { Header } from '@/components/site/Header'
+import { Footer } from '@/components/site/Footer'
+import { Toaster } from '@/components/ui/sonner'
+import { SITE_URL } from '@/lib/site'
 
-const archivo = Archivo({
-  variable: '--font-archivo',
-  subsets: ['latin'],
-})
+const description =
+  'Kepler is a Mac app for robot learning. Test a robot model fairly, catch the bad episodes, and prove what changed. Free during beta, simulation only.'
 
 export const metadata: Metadata = {
-  title: 'Kepler: The IDE for Physical AI',
-  description: 'The IDE for physical AI. One environment for the whole loop: record demonstrations, train policies, evaluate on real rollouts, and deploy, with every result attached to the machine that produced it.',
-  openGraph: {
-    title: 'Kepler: The IDE for Physical AI',
-    description: 'The IDE for physical AI. One environment for the whole loop: record demonstrations, train policies, evaluate on real rollouts, and deploy, with every result attached to the machine that produced it.',
-    siteName: 'Kyros Labs',
-    url: 'https://kyroslabs.tech',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Kepler: The IDE for Physical AI',
-    description: 'The IDE for physical AI. One environment for the whole loop: record demonstrations, train policies, evaluate on real rollouts, and deploy, with every result attached to the machine that produced it.',
-  },
-  metadataBase: new URL('https://kyroslabs.tech'),
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'Kepler: test robot models fairly', template: '%s · Kepler' },
+  description,
+  applicationName: 'Kepler',
+  openGraph: { siteName: 'Kepler by Kyros Labs', type: 'website', url: SITE_URL, description },
+  twitter: { card: 'summary_large_image', description },
+  alternates: { canonical: '/' },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = { themeColor: '#070709', colorScheme: 'dark' }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable}>
-      <body className="flex min-h-screen flex-col bg-bg font-sans text-ink">
-        <SonarGrid
-          className="flex min-h-dvh flex-1 flex-col"
-          color="#6b6762"
-          baseOpacity={0.16}
-          dotRadius={1.2}
-          spacing={26}
-          pingEvery={9}
-          speed={420}
-          ringWidth={110}
-          amplitude={1.6}
-          interactive={false}
-        >
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </SonarGrid>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className="flex min-h-dvh flex-col bg-canvas font-sans text-body">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-canvas">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main" className="flex-1">{children}</main>
+        <Footer />
+        <Toaster position="bottom-center" />
       </body>
     </html>
   )
