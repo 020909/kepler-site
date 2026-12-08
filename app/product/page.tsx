@@ -57,20 +57,6 @@ const STATIONS = [
   },
 ] as const
 
-// public/media/CREDITS.md: archive films are public domain (Prelinger Archives); Mars footage NASA/JPL-Caltech.
-const THEN_NOW = [
-  { at: 0, label: '1941 · The Machine: Master or Slave?' },
-  { at: 2.0, label: '1939 · Elektro, New York World’s Fair' },
-  { at: 4.2, label: '1944 · Hands' },
-  { at: 6.0, label: '1941 · The Machine: Master or Slave?' },
-  { at: 7.8, label: '1939 · Elektro, New York World’s Fair' },
-  { at: 10.2, label: '1941 · The Machine: Master or Slave?' },
-  { at: 12.0, label: '1944 · Hands' },
-  { at: 13.8, label: '1941' },
-  { at: 15.0, label: '2021 · Perseverance, Mars · NASA/JPL-Caltech' },
-  { at: 20.6, label: '2026 · Kepler, MuJoCo simulation' },
-]
-
 const TEAM = [
   { icon: GitBranchIcon, title: 'CI gate', body: 'kepler-gate fails a build only when a checkpoint is shown to be worse.' },
   { icon: WorkflowIcon, title: 'MCP server', body: 'Data quality, model tests, imports and reports for your coding agent.' },
@@ -84,8 +70,7 @@ export default function ProductPage() {
   return (
     <>
       <section className="relative isolate flex min-h-[86svh] items-end overflow-hidden bg-void">
-        <BackgroundVideo name="thennow" className="-z-20" chapters={THEN_NOW}
-          label="Robots then and now: a 1941 factory, the Elektro robot at the 1939 World's Fair, 1944 assembly lines, NASA's Perseverance rover on Mars in 2021, and Kepler's MuJoCo simulations" />
+        <BackgroundVideo name="reel" className="-z-20" label="MuJoCo renders: a Franka Panda arm grasps a cube, a Crazyflie drone drifts, a humanoid raises an arm" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-void via-void/40 to-void/20" />
         <Container className="pb-16 pt-32 md:pb-24">
           <h1 className="display max-w-[14ch] text-[44px] text-ink sm:text-[64px] lg:text-[88px]">The workbench for physical AI</h1>

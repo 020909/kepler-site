@@ -55,7 +55,7 @@ test.describe('reduced motion', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Test physical AI fairly')
     await expect(page.locator('canvas')).toHaveCount(0)
     await expect(page.locator('video')).toHaveCount(0)
-    await expect(page.locator('img[src="/media/video/reel-poster.jpg"]')).toBeAttached()
+    await expect(page.locator('img[src="/media/video/thennow-poster.jpg"]')).toBeAttached()
     await expect(page.getByText('No clear difference yet').first()).toBeVisible()
     expect(errors).toEqual([])
   })

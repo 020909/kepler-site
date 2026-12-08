@@ -4,11 +4,13 @@ import { Button } from '@/components/ui/button'
 import { DownloadButton } from '@/components/site/DownloadButton'
 import { BackgroundVideo } from '@/components/site/BackgroundVideo'
 import { release } from '@/lib/releases'
+import { THEN_NOW } from '@/content/then-now'
 
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-void">
-      <BackgroundVideo name="reel" label="MuJoCo renders: a Franka Panda arm grasps a cube, a Crazyflie drone drifts, a humanoid raises an arm" className="-z-20" />
+      <BackgroundVideo name="thennow" className="-z-20" chapters={THEN_NOW}
+        label="Robots then and now: a 1941 factory, the Elektro robot at the 1939 World's Fair, 1944 assembly lines, NASA's Perseverance rover on Mars in 2021, and Kepler's MuJoCo simulations" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-void via-void/20 to-void/10" />
       <div className="mx-auto flex w-full max-w-bleed flex-1 flex-col justify-end px-6 pb-14 pt-28 md:px-12 md:pb-20 xl:px-16">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
