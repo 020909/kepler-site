@@ -81,7 +81,7 @@ export function PageHeader({ title, lede, children, className }: { title: string
   return (
     <header className={cn('pb-12 pt-36 md:pb-16 md:pt-44', className)}>
       <Container>
-        <h1 className="display max-w-[18ch] text-[40px] text-ink md:text-[72px]">{title}</h1>
+        <h1 className="display max-w-[18ch] text-[40px] text-ink md:text-[72px]">{title.replace(/\.$/, "")}</h1>
         {lede && <p className="mt-5 max-w-2xl text-lede text-body">{lede}</p>}
         {children}
       </Container>
@@ -94,7 +94,7 @@ export function SectionHead({ label, title, body, className, align = 'left' }: {
   return (
     <div className={cn(align === 'center' && 'mx-auto text-center', className)}>
       <p className="text-[13px] font-medium tracking-[0.06em] text-mute uppercase">{label}</p>
-      <h2 className="display mt-5 max-w-[16ch] text-[34px] text-ink md:text-[52px]" style={align === 'center' ? { marginInline: 'auto' } : undefined}>{title}</h2>
+      <h2 className="display mt-5 max-w-[16ch] text-[34px] text-ink md:text-[52px]" style={align === 'center' ? { marginInline: 'auto' } : undefined}>{typeof title === 'string' ? title.replace(/\.$/, '') : title}</h2>
       {body && <p className={cn('mt-5 max-w-[520px] text-[17px] leading-relaxed text-mute', align === 'center' && 'mx-auto')}>{body}</p>}
     </div>
   )

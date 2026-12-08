@@ -249,3 +249,15 @@ Shown to name the tools and formats Kepler reads or connects to; no endorsement 
 ## Video (`public/media/video/`)
 
 Rendered by Kyros Labs in MuJoCo from the Menagerie models above (scripts/render-cine.py), graded to black and white with ffmpeg.
+
+## Then and now (`public/media/video/thennow.*`, product page)
+
+Edited by Kyros Labs from:
+
+- *The Middleton Family at the New York World's Fair* (1939), Elektro sequence. Prelinger Archives, marked Public Domain. https://archive.org/details/middleton_family_worlds_fair_1939
+- *Hands* (1944), US War Department. Prelinger Archives, Public Domain. https://archive.org/details/Hands1944
+- *The Machine: Master or Slave?* (1941). Prelinger Archives; not shown in the Catalog of Copyright Entries 1940–49, so in the US public domain. https://archive.org/details/The_Machine_Master_Or_Slave
+- *Taking a Selfie on Mars* (2021), NASA/JPL-Caltech/MSSS. Public domain (NASA). https://commons.wikimedia.org/wiki/File:TakingASelfieOnMars-3840.webm
+- Kepler's own MuJoCo renders (above).
+
+NASA does not endorse Kepler or Kyros Labs.

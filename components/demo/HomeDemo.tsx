@@ -58,14 +58,6 @@ const SCENES: Scene[] = [
     ],
     length: 7000,
   },
-  {
-    key: 'replay',
-    label: 'Replay side by side',
-    src: '/media/app/replay.webp',
-    alt: 'Kepler side by side replay: suspect episode 5 against its closest demonstration, episode 6, with their joint paths overlaid and the most different dimension shaded.',
-    masks: [{ x: 199, y: 439, w: 1043, h: 274, at: 600, bg: '#050507', wipe: true }],
-    length: 7000,
-  },
 ]
 
 export function HomeDemo({ className }: { className?: string }) {

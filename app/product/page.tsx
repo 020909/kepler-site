@@ -4,8 +4,10 @@ import { ArrowRightIcon, BotIcon, GitBranchIcon, HardDriveIcon, ShieldCheckIcon,
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/site/primitives'
 import { AppFrame } from '@/components/site/AppFrame'
+import { PushtReplay } from '@/components/product/PushtReplay'
 import { DownloadButton } from '@/components/site/DownloadButton'
 import { Models } from '@/components/home/Models'
+import { BackgroundVideo } from '@/components/site/BackgroundVideo'
 import { Close } from '@/components/home/Close'
 import { FORMATS, RUNTIMES, RUNTIME_CAVEAT } from '@/content/facts'
 import { release } from '@/lib/releases'
@@ -39,10 +41,11 @@ const STATIONS = [
   {
     id: 'replay',
     title: 'The second it goes wrong',
-    body: 'A suspect episode beside its closest clean demonstration, on one timeline, with the most different joint shaded.',
-    src: '/media/app/replay.webp',
-    alt: 'Kepler side by side: suspect episode 5 against episode 6, joint paths overlaid, the most different dimension shaded.',
-    facts: ['Camera frames and joint traces together', 'Failure modes recorded per episode', 'Reports show which modes a checkpoint fixed'],
+    body: 'Two models, one start, replayed from the test’s own log. diffusion_pusht pushes the T almost home; vqbet_pusht never touches it.',
+    replay: true,
+    src: '',
+    alt: '',
+    facts: ['Agent, block and contact at every step', 'Both models on the same seed', 'From a real model test on a free Kaggle T4'],
   },
   {
     id: 'agents',
@@ -53,6 +56,20 @@ const STATIONS = [
     facts: ['Each lane keeps its own record', 'Asks before it spends GPU time', 'MCP server for Claude Code and Cursor'],
   },
 ] as const
+
+// public/media/CREDITS.md: archive films are public domain (Prelinger Archives); Mars footage NASA/JPL-Caltech.
+const THEN_NOW = [
+  { at: 0, label: '1941 · The Machine: Master or Slave?' },
+  { at: 2.0, label: '1939 · Elektro, New York World’s Fair' },
+  { at: 4.2, label: '1944 · Hands' },
+  { at: 6.0, label: '1941 · The Machine: Master or Slave?' },
+  { at: 7.8, label: '1939 · Elektro, New York World’s Fair' },
+  { at: 10.2, label: '1941 · The Machine: Master or Slave?' },
+  { at: 12.0, label: '1944 · Hands' },
+  { at: 13.8, label: '1941' },
+  { at: 15.0, label: '2021 · Perseverance, Mars · NASA/JPL-Caltech' },
+  { at: 20.6, label: '2026 · Kepler, MuJoCo simulation' },
+]
 
 const TEAM = [
   { icon: GitBranchIcon, title: 'CI gate', body: 'kepler-gate fails a build only when a checkpoint is shown to be worse.' },
@@ -67,8 +84,8 @@ export default function ProductPage() {
   return (
     <>
       <section className="relative isolate flex min-h-[86svh] items-end overflow-hidden bg-void">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/stage/macro.jpg" alt="" aria-hidden className="absolute inset-0 -z-20 size-full object-cover" />
+        <BackgroundVideo name="thennow" className="-z-20" chapters={THEN_NOW}
+          label="Robots then and now: a 1941 factory, the Elektro robot at the 1939 World's Fair, 1944 assembly lines, NASA's Perseverance rover on Mars in 2021, and Kepler's MuJoCo simulations" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-void via-void/40 to-void/20" />
         <Container className="pb-16 pt-32 md:pb-24">
           <h1 className="display max-w-[14ch] text-[44px] text-ink sm:text-[64px] lg:text-[88px]">The workbench for physical AI</h1>
@@ -86,7 +103,7 @@ export default function ProductPage() {
               <h2 className="display text-[34px] text-ink md:text-[56px] lg:col-span-7">{s.title}</h2>
               <p className="max-w-[460px] text-[17px] leading-relaxed text-mute lg:col-span-5 lg:justify-self-end">{s.body}</p>
             </div>
-            <AppFrame src={s.src} alt={s.alt} crop={'crop' in s ? s.crop : undefined} className="mt-12 md:mt-16" priority={i === 0} />
+            {'replay' in s ? <PushtReplay className="mt-12 md:mt-16" /> : <AppFrame src={s.src} alt={s.alt} crop={'crop' in s ? s.crop : undefined} className="mt-12 md:mt-16" priority={i === 0} />}
             <ul className="mt-8 grid gap-4 sm:grid-cols-3">
               {s.facts.map((f) => <li key={f} className="border-t border-hairline pt-4 text-[15px] text-body">{f}</li>)}
             </ul>
