@@ -100,3 +100,12 @@ export const HARDENING = [
   'Every permission request is refused (camera, microphone, location and the rest) except writing sanitised text to the clipboard.',
   'Embedded <webview> elements are blocked, and only the app’s own windows may open new ones.',
 ] as const
+
+/** docs/uninstall.md */
+export const UNINSTALL = [
+  { what: 'The application', where: '/Applications/Kepler.app' },
+  { what: 'The profile', where: '~/Library/Application Support/Kepler/' },
+  { what: 'The cache', where: '~/Library/Caches/Kepler/' },
+  { what: 'Secrets', where: 'Login keychain: kepler-kaggle and any model key entry' },
+] as const
+export const UNINSTALL_NOTE = 'A project’s own folder is not touched. .kepler/ inside a project holds the overlay and the audit log; keep it with the repository or delete it yourself.'

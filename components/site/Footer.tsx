@@ -39,8 +39,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div aria-hidden className="pointer-events-none select-none px-3 md:px-6">
-        <p className="-mb-[0.19em] text-center text-[23.5vw] font-semibold leading-[0.8] tracking-[-0.065em] text-ink/[0.06]">
+      <div aria-hidden className="pointer-events-none select-none px-3 pb-3 md:px-6 md:pb-6">
+        <p className="text-center text-[23vw] font-semibold leading-none tracking-[-0.065em] text-ink/[0.06] [text-box:trim-both_cap_alphabetic]">
           KEPLER
         </p>
       </div>
