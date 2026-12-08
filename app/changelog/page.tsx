@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
+import { UpdatesStatus } from '@/components/site/UpdatesStatus'
 import Link from 'next/link'
 import changelog from '@/content/changelog.json'
 import { Container, PageHeader, Section } from '@/components/site/primitives'
@@ -14,6 +16,9 @@ export default function ChangelogPage() {
   return (
     <>
       <PageHeader title="Changelog" lede="What changed in each release, the commit it was built from, and the date.">
+        <Suspense fallback={null}>
+          <UpdatesStatus />
+        </Suspense>
         <p className="mt-6 text-[14px] text-mute">
           <Link href="/changelog/rss.xml" className="underline decoration-hairline-strong underline-offset-4 hover:text-ink">RSS</Link>
         </p>
