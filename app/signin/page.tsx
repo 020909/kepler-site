@@ -11,6 +11,9 @@
  */
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
+
+/** Bump when the Terms change materially; new accounts store the version they accepted. */
+const TERMS_VERSION = '2026-12-08'
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js'
 
 const STORAGE_KEY = 'kepler-signin'
@@ -89,6 +92,7 @@ function SignIn() {
   const [providers, setProviders] = useState<Providers>({ github: false, google: false })
   const [step, setStep] = useState<Step>({ kind: 'choose' })
   const [email, setEmail] = useState('')
+  const [agreed, setAgreed] = useState(false)
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -144,13 +148,14 @@ function SignIn() {
 
   const back = typeof window === 'undefined' ? '' : `${window.location.origin}/signin?${new URLSearchParams({ state: state ?? '', port: port ?? '' }).toString()}`
 
+  // Clickwrap: nothing is sent until the box is ticked. New accounts record which Terms version they accepted.
   async function sendCode(address: string) {
     if (supabase === null) return
     setBusy(true)
     setError(null)
     const { error: failure } = await supabase.auth.signInWithOtp({
       email: address,
-      options: { shouldCreateUser: true, emailRedirectTo: back },
+      options: { shouldCreateUser: true, emailRedirectTo: back, data: { terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString() } },
     })
     setBusy(false)
     if (failure) {
@@ -244,13 +249,20 @@ function SignIn() {
   } else {
     body = (
       <div className="space-y-4">
+        <label className="flex items-start gap-3 text-[13px] leading-snug text-mute">
+          <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-[#F5F5F7]" />
+          <span>
+            I agree to the <a href="/terms" target="_blank" className="text-ink underline underline-offset-2">Terms</a> and the{' '}
+            <a href="/privacy" target="_blank" className="text-ink underline underline-offset-2">Privacy Policy</a>.
+          </span>
+        </label>
         {providers.google ? (
-          <button type="button" disabled={busy} onClick={() => void provider('google')} className={providerClass}>
+          <button type="button" disabled={busy || !agreed} onClick={() => void provider('google')} className={providerClass}>
             <GoogleMark /> Continue with Google
           </button>
         ) : null}
         {providers.github ? (
-          <button type="button" disabled={busy} onClick={() => void provider('github')} className={providerClass}>
+          <button type="button" disabled={busy || !agreed} onClick={() => void provider('github')} className={providerClass}>
             <GitHubMark /> Continue with GitHub
           </button>
         ) : null}
@@ -277,7 +289,7 @@ function SignIn() {
             required
             className={fieldClass}
           />
-          <button type="submit" disabled={busy || !/^\S+@\S+\.\S+$/.test(email.trim())} className={primaryClass}>
+          <button type="submit" disabled={busy || !agreed || !/^\S+@\S+\.\S+$/.test(email.trim())} className={primaryClass}>
             {busy ? 'Sending…' : 'Continue with email'}
           </button>
         </form>

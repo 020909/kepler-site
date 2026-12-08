@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { checkBotId } from 'botid/server'
 import { formSchema, isBot } from '@/lib/forms'
 import { emailEnabled, sendEmail } from '@/lib/email'
 import { buildEmails } from '@/lib/form-emails'
@@ -12,7 +13,19 @@ function ipHash(req: Request) {
   return createHash('sha256').update(`${process.env.FORMS_IP_SALT ?? 'kyroslabs-forms'}:${ip}`).digest('hex')
 }
 
+/** Vercel's invisible bot check. Only runs on Vercel; if the check itself fails, the database limits still hold. */
+async function looksLikeBot() {
+  if (!process.env.VERCEL) return false
+  try {
+    return (await checkBotId()).isBot
+  } catch (err) {
+    console.error('forms: bot check failed', (err as Error).message)
+    return false
+  }
+}
+
 export async function POST(req: Request) {
+  if (await looksLikeBot()) return json({ error: 'That looked automated. Try again from a browser.' }, 403)
   if (Number(req.headers.get('content-length') ?? 0) > 20_000) return json({ error: 'That message is too long.' }, 413)
   const raw = await req.json().catch(() => null)
   if (raw === null) return json({ error: 'Send the form as JSON.' }, 400)
@@ -36,7 +49,8 @@ export async function POST(req: Request) {
     p_message: f.kind === 'updates' ? null : f.message,
   })
   if (error) {
-    if (error.message.includes('rate_limited')) return json({ error: 'Too many messages from this connection. Try again in a minute.' }, 429)
+    if (error.message.includes('rate_limited')) return json({ error: 'Too many messages from this connection or address. Try again later.' }, 429)
+    if (error.message.includes('busy')) return json({ error: 'We are getting a lot of messages right now. Try again in an hour.' }, 503)
     console.error('forms: submit failed', error.message)
     return json({ error: 'That did not go through on our side. Try again in a minute.' }, 500)
   }
@@ -46,6 +60,8 @@ export async function POST(req: Request) {
     if (f.kind === 'updates') {
       const result = String(data)
       if (result === 'already_subscribed') return json({ ok: true, emailed: false, message: 'That address is already on the list.' })
+      // A confirmation went to this address within the hour (or three today): send nothing more.
+      if (result === 'pending') return json({ ok: true, emailed: false, message: 'We already sent a confirmation. Check your inbox and spam folder.' })
       await sendEmail({
         to: f.email,
         subject: 'Confirm Kepler release notes',
@@ -56,7 +72,8 @@ export async function POST(req: Request) {
     const { notify, autoReply } = buildEmails(f, SITE_URL)
     const to = process.env.NOTIFY_EMAIL
     if (to) await sendEmail({ ...notify, to })
-    await sendEmail(autoReply)
+    // 'ok_quiet': this address already had three auto-replies today, so it gets no more.
+    if (String(data) !== 'ok_quiet') await sendEmail(autoReply)
   } catch (err) {
     // The submission is stored; a failed email must not lose it or fail the form.
     console.error('forms: email failed', (err as Error).message)

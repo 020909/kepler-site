@@ -104,7 +104,7 @@ export default function DownloadPage() {
       <Section>
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="text-[28px] tracking-[-0.02em]">Uninstall</h2>
+            <h2 id="uninstall" className="scroll-mt-24 text-[28px] tracking-[-0.02em]">Uninstall</h2>
             <p className="mt-3 text-body">Kepler leaves things in four places. Remove them deliberately.</p>
           </div>
           <div className="lg:col-span-8">
