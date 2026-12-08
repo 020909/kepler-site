@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Container, PageHeader, Section } from '@/components/site/primitives'
 import { DownloadButton } from '@/components/site/DownloadButton'
+import { MagicCard } from '@/components/ui/magic-card'
+import { CheckIcon } from 'lucide-react'
 import { release } from '@/lib/releases'
 
 export const metadata: Metadata = {
@@ -16,7 +18,6 @@ const INCLUDED = [
   'All data formats: LeRobot, ROS 2 MCAP, HDF5, RLDS, Zarr',
   'Signed results and the offline verifier',
   'The MCP server and the CI gate',
-  'Apple Silicon and Intel builds',
 ]
 
 const FAQ = [
@@ -33,17 +34,31 @@ export default function PricingPage() {
       <PageHeader title="Free during beta." lede="Local-first: your data never leaves the Mac unless you send it." />
       <Section className="pt-0 md:pt-0">
         <Container className="grid gap-10 lg:grid-cols-12">
-          <div className="rounded-[6px] border border-hairline-strong bg-surface p-8 lg:col-span-5">
-            <p className="font-mono text-[11px] tracking-[0.08em] text-mute uppercase">Kepler {release.version}</p>
-            <p className="mt-6 text-[56px] leading-none tracking-[-0.04em] text-ink">$0</p>
-            <p className="mt-2 text-body">During the beta.</p>
-            <ul className="mt-8 space-y-3 border-t border-hairline pt-6">
-              {INCLUDED.map((i) => <li key={i} className="text-[15px] text-body">{i}</li>)}
-            </ul>
-            <DownloadButton assets={release.assets} className="mt-10" />
-          </div>
+          <MagicCard className="rounded-[20px] lg:col-span-5" gradientSize={320} gradientColor="rgba(255,255,255,0.06)" gradientFrom="rgba(245,245,247,0.55)" gradientTo="rgba(59,130,246,0.35)">
+            <div className="bg-linear-to-b from-white/[0.035] to-transparent p-8 md:p-10">
+              <div className="flex items-center justify-between">
+                <p className="text-[15px] font-medium text-ink">Kepler</p>
+                <span className="rounded-full border border-hairline-strong px-2.5 py-0.5 font-mono text-[11px] tracking-[0.06em] text-body uppercase">v{release.version}</span>
+              </div>
+              <p className="mt-8 flex items-baseline gap-2">
+                <span className="display text-[72px] leading-none text-ink">$0</span>
+                <span className="text-[15px] text-mute">during the beta</span>
+              </p>
+              <DownloadButton assets={release.assets} className="mt-8 w-full" />
+              <p className="mt-8 text-[12.5px] font-medium tracking-[0.06em] text-mute uppercase">Everything included</p>
+              <ul className="mt-4 space-y-3.5">
+                {INCLUDED.map((i) => (
+                  <li key={i} className="flex items-start gap-3 text-[15px] text-body">
+                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-white/[0.06]"><CheckIcon aria-hidden className="size-3 text-ink" strokeWidth={2.5} /></span>
+                    {i}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-10 border-t border-hairline pt-5 text-[13px] text-mute">macOS {release.minMacOS.replace(/\.0$/, '')} or newer · Apple Silicon and Intel · no account</p>
+            </div>
+          </MagicCard>
           <div className="lg:col-span-6 lg:col-start-7">
-            <h2 className="text-[28px] tracking-[-0.02em]">Questions</h2>
+            <h2 className="display text-[30px] text-ink md:text-[40px]">Questions</h2>
             <Accordion type="single" collapsible className="mt-6 border-t border-hairline">
               {FAQ.map((f) => (
                 <AccordionItem key={f.q} value={f.q} className="border-b border-hairline">

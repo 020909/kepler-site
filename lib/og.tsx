@@ -28,7 +28,7 @@ export async function ogImage({ title, subtitle, label }: { title: string; subti
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`data:image/png;base64,${mark.toString('base64')}`} width={40} height={40} alt="" />
-            <span style={{ fontSize: 30, letterSpacing: '-0.01em' }}>Kepler</span>
+            <span style={{ fontSize: 30, letterSpacing: '-0.01em' }}>Kyros Labs</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 720 }}>
             <div style={{ fontSize: 60, lineHeight: 1.06, letterSpacing: '-0.035em' }}>{title}</div>

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const c = COMPARE.find((x) => x.slug === slug)
   if (!c) return {}
-  return { title: c.title, description: c.description, keywords: c.keywords, alternates: { canonical: `/compare/${c.slug}` } }
+  return { title: c.seoTitle ?? c.title, description: c.description, keywords: c.keywords, alternates: { canonical: `/compare/${c.slug}` } }
 }
 
 export default async function ComparePage({ params }: Props) {

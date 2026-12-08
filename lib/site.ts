@@ -1,6 +1,7 @@
 export const SITE_URL = 'https://kyroslabs.tech'
 
-export type NavItem = { href: string; label: string; children?: readonly { href: string; label: string }[] }
+export type NavChild = { href: string; label: string; detail: string; icon: 'why' | 'how' | 'careers' | 'contact' }
+export type NavItem = { href: string; label: string; children?: readonly NavChild[] }
 
 export const NAV: readonly NavItem[] = [
   { href: '/product', label: 'Product' },
@@ -11,10 +12,10 @@ export const NAV: readonly NavItem[] = [
     href: '/company',
     label: 'Company',
     children: [
-      { href: '/company#why', label: 'Why it exists' },
-      { href: '/company#how', label: 'How we build it' },
-      { href: '/careers', label: 'Careers' },
-      { href: '/contact', label: 'Talk to us' },
+      { href: '/company#why', label: 'Why it exists', detail: 'Robot learning has a measurement problem', icon: 'why' },
+      { href: '/company#how', label: 'How we build it', detail: 'Local-first, limits written down, results signed', icon: 'how' },
+      { href: '/careers', label: 'Careers', detail: 'Two roles open, both founding', icon: 'careers' },
+      { href: '/contact', label: 'Talk to us', detail: 'Beta, research, press or privacy', icon: 'contact' },
     ],
   },
 ]

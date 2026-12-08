@@ -1,3 +1,5 @@
+import { ArrowRightIcon } from 'lucide-react'
+import Link from 'next/link'
 import Image from 'next/image'
 import type { Still } from '@/content/stills'
 import { Reveal } from '@/components/site/Reveal'
@@ -90,12 +92,18 @@ export function PageHeader({ title, lede, children, className }: { title: string
 }
 
 /** Grok-style section head: a short rule and label, a caps heading, one line of support. */
-export function SectionHead({ label, title, body, className, align = 'left' }: { label: string; title: React.ReactNode; body?: string; className?: string; align?: 'left' | 'center' }) {
+export function SectionHead({ label, title, body, className, align = 'left', link }: { label: string; title: React.ReactNode; body?: string; className?: string; align?: 'left' | 'center'; link?: { href: string; label: string } }) {
   return (
     <div className={cn(align === 'center' && 'mx-auto text-center', className)}>
       <p className="text-[13px] font-medium tracking-[0.06em] text-mute uppercase">{label}</p>
       <h2 className="display mt-5 max-w-[16ch] text-[34px] text-ink md:text-[52px]" style={align === 'center' ? { marginInline: 'auto' } : undefined}>{typeof title === 'string' ? title.replace(/\.$/, '') : title}</h2>
       {body && <p className={cn('mt-5 max-w-[520px] text-[17px] leading-relaxed text-mute', align === 'center' && 'mx-auto')}>{body}</p>}
+      {link && (
+        <Link href={link.href} className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-ink">
+          {link.label}
+          <ArrowRightIcon aria-hidden className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
+        </Link>
+      )}
     </div>
   )
 }

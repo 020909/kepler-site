@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { ChevronDownIcon, MenuIcon } from 'lucide-react'
+import { MenuIcon } from 'lucide-react'
+import { DesktopNav } from '@/components/site/CompanyMenu'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Logo } from '@/components/site/Logo'
@@ -40,37 +41,7 @@ export function Header() {
         <Logo className="nav-in" />
 
         <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
-          <ul className="flex items-center gap-1">
-            {NAV.map((item, i) => (
-              <li key={item.href} className="nav-in group relative" style={{ animationDelay: `${(i + 1) * 40}ms` }}>
-                <Link
-                  href={item.href}
-                  aria-current={active(item.href) ? 'page' : undefined}
-                  aria-haspopup={item.children ? 'true' : undefined}
-                  className={cn(
-                    'flex items-center gap-1 rounded-full px-3 py-1.5 text-[12.5px] font-medium tracking-[0.06em] uppercase transition-colors duration-[140ms] ease-snap hover:text-ink',
-                    active(item.href) ? 'text-ink' : 'text-body',
-                  )}
-                >
-                  {item.label}
-                  {item.children && <ChevronDownIcon aria-hidden className="size-3 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />}
-                </Link>
-                {item.children && (
-                  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                    <ul className="w-56 rounded-[10px] border border-hairline-strong bg-elevated/95 p-1.5 backdrop-blur-xl">
-                      {item.children.map((c) => (
-                        <li key={c.href}>
-                          <Link href={c.href} className="block rounded-[6px] px-3 py-2.5 text-[14px] text-body transition-colors duration-[140ms] hover:bg-white/[0.06] hover:text-ink">
-                            {c.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+          <DesktopNav items={NAV} active={active} />
         </nav>
 
         <div className="flex items-center gap-2">

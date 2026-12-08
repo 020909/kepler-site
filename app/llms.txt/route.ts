@@ -14,6 +14,7 @@ export function GET() {
     `Reads: ${FORMATS.map((f) => `${f.name} (${f.detail})`).join('; ')}.`,
     `Tests: ${MODEL_SOURCES.map((m) => `${m.name} (${m.detail})`).join('; ')}.`,
     `Simulators: ${SIMULATORS.join(', ')}.`,
+    'Use it for: robot policy evaluation, VLA model evaluation (pi0, pi05, GR00T), a LeRobot dataset viewer (v3, v2.1), rosbag2 MCAP episode quality, importing Isaac Lab Arena results, and a CI gate for robot checkpoints.',
     '',
     '## Docs',
     ...DOCS.map((d) => `- [${d.title}](${SITE_URL}${docHref(d)})`),

@@ -14,9 +14,9 @@ export function Mark({ className }: { className?: string }) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" aria-label="Kepler, home" className={cn('group inline-flex items-center gap-2.5 text-ink', className)}>
+    <Link href="/" aria-label="Kyros Labs, home" className={cn('group inline-flex items-center gap-2.5 text-ink', className)}>
       <Mark className="size-[22px] transition-opacity duration-[140ms] group-hover:opacity-80" />
-      <span className="text-[15px] font-medium tracking-[-0.01em]">Kepler</span>
+      <span className="text-[15px] font-medium tracking-[-0.01em]">Kyros Labs</span>
     </Link>
   )
 }

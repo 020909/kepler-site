@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { ArrowRightIcon } from 'lucide-react'
 import { LIMITS } from '@/content/facts'
 import { Container, Section } from '@/components/site/primitives'
 
@@ -8,9 +10,12 @@ export function Limits() {
       <Container>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="flex items-center gap-3 text-[13px]"><span aria-hidden className="h-px w-6 bg-sheet-rule" />Honest limits</p>
+            <p className="text-[13px] font-medium tracking-[0.06em] uppercase">Honest limits</p>
             <h2 className="display mt-5 text-[34px] md:text-[52px]">What it does not do yet</h2>
-            <p className="mt-5 text-[16px]">These are limits, not bugs to find later. They are the same list the app shows, and the reason every screen on this page says simulation only.</p>
+            <p className="mt-5 text-[16px]">The same list the app shows.</p>
+            <Link href="/docs/deployment-limits" className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium">
+              Read the limits in full <ArrowRightIcon aria-hidden className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
           </div>
           <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
             {LIMITS.map((l) => (

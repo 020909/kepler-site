@@ -9,17 +9,17 @@ import { Toaster } from '@/components/ui/sonner'
 import { SITE_URL } from '@/lib/site'
 
 const description =
-  'Kepler is a Mac app for physical AI. Test robot policies fairly, catch the bad episodes in a dataset, and prove what changed. Free during beta, simulation only.'
+  'Kepler is a Mac app for physical AI: robot policy evaluation for VLA models like pi0 and GR00T, a LeRobot and ROS 2 MCAP dataset viewer that ranks bad episodes, and signed results. Free during beta.'
 
 const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Kepler: test physical AI fairly', template: '%s · Kepler' },
+  title: { default: 'Kepler: robot policy evaluation and dataset quality for physical AI · Kyros Labs', template: '%s · Kepler by Kyros Labs' },
   description,
   applicationName: 'Kepler',
-  keywords: ['physical AI', 'robot policy evaluation', 'robot learning', 'LeRobot dataset quality', 'MuJoCo', 'openpi', 'GR00T', 'robot dataset curation', 'sim evaluation', 'Mac app for robotics'],
-  openGraph: { siteName: 'Kepler by Kyros Labs', type: 'website', url: SITE_URL, description },
+  keywords: ['physical AI tools', 'robot policy evaluation', 'VLA model evaluation', 'LeRobot dataset viewer', 'LeRobot dataset visualizer', 'LeRobot dataset v3', 'rosbag2 MCAP', 'robot dataset quality', 'pi0 evaluation', 'GR00T evaluation', 'Isaac Lab Arena results', 'MuJoCo', 'sim to real gap', 'robot learning'],
+  openGraph: { siteName: 'Kyros Labs', type: 'website', url: SITE_URL, description },
   twitter: { card: 'summary_large_image', description },
   alternates: { canonical: '/' },
 }

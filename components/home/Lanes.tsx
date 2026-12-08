@@ -6,7 +6,7 @@ export function Lanes() {
   return (
     <section className="bg-canvas py-24 md:py-36">
       <Container>
-        <SectionHead label="Agents" title="Four lanes. One question." body="Ask once. A coordinator splits the work across four lanes with separate jobs and one shared budget." />
+        <SectionHead label="Agents" title="Four lanes. One question." body="Ask once. A coordinator splits the work across four lanes with separate jobs and one shared budget." link={{ href: '/product#agents', label: 'How the agent works' }} />
         <div className="mt-14 overflow-hidden rounded-[12px] border border-hairline-strong">
           <div className="grid grid-cols-1 border-b border-hairline md:grid-cols-[180px_1fr]">
             <p className="px-6 py-5 text-[13px] text-mute">Question</p>

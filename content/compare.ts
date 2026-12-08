@@ -6,6 +6,7 @@ export type Compare = {
   slug: string
   name: string
   title: string
+  seoTitle?: string
   description: string
   keywords: string[]
   summary: string
@@ -20,8 +21,9 @@ export const COMPARE: Compare[] = [
     slug: 'mujoco',
     name: 'MuJoCo',
     title: 'Kepler and MuJoCo',
+    seoTitle: 'MuJoCo alternatives: Kepler and MuJoCo compared',
     description: 'Looking for a MuJoCo alternative for robot evaluation? Kepler runs on MuJoCo and adds fair paired model tests, dataset quality ranking and signed results.',
-    keywords: ['MuJoCo alternative', 'MuJoCo vs Kepler', 'MuJoCo policy evaluation', 'MuJoCo robot evaluation tool'],
+    keywords: ['MuJoCo alternative', 'MuJoCo alternatives', 'MuJoCo vs Isaac Sim', 'MuJoCo policy evaluation', 'MuJoCo Menagerie'],
     summary: 'Kepler is not a MuJoCo alternative. It runs on MuJoCo, and adds what a physics engine leaves to you: a fair test of two models, a dataset ranked worst first, and a result you can hand over.',
     rows: [
       { topic: 'What it is', them: 'A physics engine you call from code.', kepler: 'A Mac app for physical AI that uses MuJoCo for physics.' },
@@ -41,8 +43,9 @@ export const COMPARE: Compare[] = [
     slug: 'isaac-lab',
     name: 'Isaac Lab',
     title: 'Kepler and Isaac Lab',
+    seoTitle: 'Kepler and Isaac Lab: import Isaac Lab Arena results on a Mac',
     description: 'Isaac Lab trains robot policies on NVIDIA GPUs. Kepler imports Isaac Lab-Arena results and tells you, with an interval, whether a checkpoint is better. Runs on a Mac.',
-    keywords: ['Isaac Lab alternative', 'Isaac Lab vs Kepler', 'Isaac Lab Mac', 'Isaac Lab-Arena results', 'robot policy evaluation on Mac'],
+    keywords: ['Isaac Lab alternative', 'Isaac Lab Arena', 'Isaac Lab Mac', 'Isaac Lab vs Isaac Sim', 'robot policy evaluation on Mac'],
     summary: 'Isaac Lab is a GPU-accelerated framework for training robot policies. Kepler is where you check what training produced: it imports Isaac Lab-Arena results and compares checkpoints episode by episode.',
     rows: [
       { topic: 'What it is', them: 'An open-source, GPU-accelerated framework for reinforcement learning, imitation learning and post-training.', kepler: 'A Mac app that tests models, ranks datasets and proves what changed.' },
@@ -62,8 +65,9 @@ export const COMPARE: Compare[] = [
     slug: 'lerobot',
     name: 'LeRobot',
     title: 'Kepler and LeRobot',
+    seoTitle: 'Kepler and LeRobot: a LeRobot dataset viewer and policy evaluation',
     description: 'LeRobot gives you the dataset format, policies and robot interface. Kepler reads LeRobot v2 and v3 datasets, ranks episodes worst first and tests LeRobot checkpoints fairly.',
-    keywords: ['LeRobot dataset viewer', 'LeRobot dataset quality', 'LeRobot evaluation', 'LeRobot checkpoint comparison', 'LeRobot alternative'],
+    keywords: ['LeRobot dataset viewer', 'LeRobot dataset visualizer', 'LeRobot dataset v3', 'LeRobot dataset format', 'LeRobot dataset tools', 'LeRobot evaluation', 'LeRobot checkpoint comparison'],
     summary: 'LeRobot is the dataset format, the policies and the robot interface. Kepler reads LeRobot datasets as they are and tells you which episodes to cut and whether a checkpoint is better.',
     rows: [
       { topic: 'Datasets', them: 'LeRobotDataset: Parquet plus MP4 or images, hosted on the Hugging Face Hub.', kepler: 'Reads v3 natively and v2.0 and v2.1, from a folder or the Hub. Ranks every episode worst first.' },
@@ -82,8 +86,9 @@ export const COMPARE: Compare[] = [
     slug: 'foxglove',
     name: 'Foxglove',
     title: 'Kepler and Foxglove',
+    seoTitle: 'Kepler and Foxglove: rosbag2 MCAP episode quality',
     description: 'Foxglove plays back and visualises robot logs. Kepler ranks the episodes in a dataset worst first and compares two models with a paired interval. A Mac app for physical AI.',
-    keywords: ['Foxglove alternative', 'Foxglove vs Kepler', 'MCAP episode quality', 'ROS 2 bag analysis', 'robot data quality tool'],
+    keywords: ['Foxglove alternative', 'rosbag2 MCAP', 'MCAP file viewer', 'ROS 2 bag analysis', 'robot data quality tool'],
     summary: 'Foxglove is for playback, log inspection and fleet telemetry. Kepler is for judgement: which episodes are bad, and whether a model change made the robot better.',
     rows: [
       { topic: 'Playback', them: 'A 3D panel with markers, meshes, cameras, point clouds and URDF models in one scene.', kepler: 'Probes MCAP metadata and hands playback off. It does not build a viewer.' },

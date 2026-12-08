@@ -4,6 +4,7 @@ import { ArrowRightIcon, BotIcon, GitBranchIcon, HardDriveIcon, ShieldCheckIcon,
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/site/primitives'
 import { AppFrame } from '@/components/site/AppFrame'
+import { MagicCard } from '@/components/ui/magic-card'
 import { PushtReplay } from '@/components/product/PushtReplay'
 import { DownloadButton } from '@/components/site/DownloadButton'
 import { Models } from '@/components/home/Models'
@@ -15,6 +16,7 @@ import { release } from '@/lib/releases'
 export const metadata: Metadata = {
   title: 'Product',
   description: 'Kepler reads robot datasets as they are, tests two models on the same starts, replays the moment a run fails, and gates CI on a real difference. A Mac app for physical AI.',
+  keywords: ['robot policy evaluation', 'VLA model evaluation', 'LeRobot dataset viewer', 'robot dataset quality', 'robot policy CI', 'physical AI tools'],
   alternates: { canonical: '/product' },
 }
 
@@ -131,12 +133,16 @@ export default function ProductPage() {
                 <p className="border-l border-hairline px-5 py-4"><span className="font-mono text-warn">3</span> <span className="text-mute">not comparable</span></p>
               </div>
             </div>
-            <ul className="grid gap-px overflow-hidden rounded-[14px] border border-hairline-strong bg-hairline sm:grid-cols-2 lg:col-span-5">
+            <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-5">
               {TEAM.map(({ icon: Icon, title, body }) => (
-                <li key={title} className="bg-canvas p-5">
-                  <Icon aria-hidden className="size-5 text-body" />
-                  <p className="mt-4 text-[15px] font-medium text-ink">{title}</p>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-mute">{body}</p>
+                <li key={title}>
+                  <MagicCard className="h-full rounded-[14px]" gradientSize={220} gradientColor="rgba(255,255,255,0.05)" gradientFrom="rgba(245,245,247,0.45)" gradientTo="rgba(59,130,246,0.3)">
+                    <div className="p-5">
+                      <span className="flex size-9 items-center justify-center rounded-[9px] border border-white/[0.08] bg-white/[0.03]"><Icon aria-hidden className="size-4 text-body" strokeWidth={1.6} /></span>
+                      <p className="mt-4 text-[15px] font-medium text-ink">{title}</p>
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-mute">{body}</p>
+                    </div>
+                  </MagicCard>
                 </li>
               ))}
             </ul>

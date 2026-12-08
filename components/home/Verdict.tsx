@@ -11,7 +11,7 @@ export function Verdict() {
     <section className="bg-void py-24 md:py-36">
       <Container className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionHead label="Evaluate" title="A verdict, not a guess." body="Same starts for both. When the interval crosses zero, Kepler names no winner." />
+          <SectionHead label="Evaluate" title="A verdict, not a guess." body="Same starts for both. When the interval crosses zero, Kepler names no winner." link={{ href: '/product#evaluate', label: 'How Kepler compares models' }} />
         </div>
         <div className="lg:col-span-7">
           <div className="overflow-hidden rounded-[12px] border border-hairline-strong bg-[#0b0b0e]">

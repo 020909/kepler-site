@@ -250,14 +250,14 @@ Shown to name the tools and formats Kepler reads or connects to; no endorsement 
 
 Rendered by Kyros Labs in MuJoCo from the Menagerie models above (scripts/render-cine.py), graded to black and white with ffmpeg.
 
-## Then and now (`public/media/video/thennow.*`, product page)
+## Then and now (`public/media/video/thennow.*`, home page; cut with `scripts/cut-thennow.sh`)
 
 Edited by Kyros Labs from:
 
 - *The Middleton Family at the New York World's Fair* (1939), Elektro sequence. Prelinger Archives, marked Public Domain. https://archive.org/details/middleton_family_worlds_fair_1939
 - *Hands* (1944), US War Department. Prelinger Archives, Public Domain. https://archive.org/details/Hands1944
 - *The Machine: Master or Slave?* (1941). Prelinger Archives; not shown in the Catalog of Copyright Entries 1940–49, so in the US public domain. https://archive.org/details/The_Machine_Master_Or_Slave
-- *Taking a Selfie on Mars* (2021), NASA/JPL-Caltech/MSSS. Public domain (NASA). https://commons.wikimedia.org/wiki/File:TakingASelfieOnMars-3840.webm
+- US Department of Defense footage from DVIDS, each marked Public Domain: Perdix Swarm Demo (504622), Skydio X2D training (1023602), Joint FPV Drone LFX (1017744), Four-Legged Robot Runs with Marine Infantry (424249), Sand Hound (974187), Navy robotic quadrupeds (900815), Marines drone demonstration (1031850). https://www.dvidshub.net/video/<id>
 - Kepler's own MuJoCo renders (above).
 
-NASA does not endorse Kepler or Kyros Labs.
+The appearance of US Department of Defense visual information does not imply or constitute DoD endorsement. Robots shown belong to their makers; no endorsement of Kepler or Kyros Labs is implied.

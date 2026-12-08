@@ -20,7 +20,7 @@ function find(slug?: string[]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const doc = find((await params).slug)
   if (!doc) return {}
-  return { title: `${doc.title} · Docs`, description: `Kepler docs: ${doc.title}.`, alternates: { canonical: docHref(doc) } }
+  return { title: doc.seo, description: doc.description, alternates: { canonical: docHref(doc) } }
 }
 
 // Every slug is prebuilt by generateStaticParams, so the page renders blocking with its full
