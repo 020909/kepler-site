@@ -22,7 +22,7 @@ function hasWebGL() {
  * One MuJoCo Menagerie robot per visit, drawn as a point cloud that assembles out of noise.
  * three.js loads only after the page is idle; reduced motion or no WebGL shows a still render.
  */
-export function HeroRobot({ className, fixed, onPick }: { className?: string; fixed?: RobotName; onPick?: (label: string) => void }) {
+export function HeroRobot({ className, fixed, failing, onPick }: { className?: string; fixed?: RobotName; failing?: boolean; onPick?: (label: string) => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [robot, setRobot] = useState<(typeof ROBOTS)[number] | null>(null)
   const [mode, setMode] = useState<'pending' | 'live' | 'still'>('pending')
@@ -49,7 +49,7 @@ export function HeroRobot({ className, fixed, onPick }: { className?: string; fi
       const mod = await import('@/components/hero/robot-scene')
       const points = await mod.loadPoints(robot.name)
       if (cancelled) return
-      scene = mod.createScene(canvas, points, { animate: true, robot: robot.name })
+      scene = mod.createScene(canvas, points, { animate: true, robot: robot.name, failing })
       io = new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? scene?.play() : scene?.pause()), { threshold: 0.01 })
       io.observe(canvas)
       document.addEventListener('visibilitychange', onVisibility)
@@ -66,7 +66,7 @@ export function HeroRobot({ className, fixed, onPick }: { className?: string; fi
       document.removeEventListener('visibilitychange', onVisibility)
       scene?.dispose()
     }
-  }, [mode, robot])
+  }, [mode, robot, failing])
 
   return (
     <div className={cn('relative', className)} aria-hidden>

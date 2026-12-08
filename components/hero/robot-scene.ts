@@ -58,7 +58,7 @@ const POSE: Record<RobotName, { scale: number; y: number; tiltX: number; yaw: nu
   g1: { scale: 0.95, y: 0, tiltX: 0, yaw: -0.5 },
 }
 
-export function createScene(canvas: HTMLCanvasElement, points: Float32Array, opts: { animate: boolean; robot: RobotName }) {
+export function createScene(canvas: HTMLCanvasElement, points: Float32Array, opts: { animate: boolean; robot: RobotName; failing?: boolean }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'low-power' })
   const dpr = Math.min(window.devicePixelRatio, 2)
   renderer.setPixelRatio(dpr)
@@ -129,7 +129,9 @@ export function createScene(canvas: HTMLCanvasElement, points: Float32Array, opt
     if (opts.animate) {
       // Convergence runs on wall-clock time so a slow GPU still finishes in 2.2s.
       if (!startedAt) startedAt = now
-      uniforms.uProgress.value = Math.min((now - startedAt) / 2200, 1)
+      const t = (now - startedAt) / 1000
+      // The 404 robot almost assembles, then loses its grip, on a two-second loop.
+      uniforms.uProgress.value = opts.failing ? 0.42 + 0.3 * (0.5 - 0.5 * Math.cos(t * Math.PI)) : Math.min(t / 2.2, 1)
       group.rotation.y += 0.03 * dt
       // Mouse drift, at most 3% of a turn's worth of tilt, eased toward the pointer.
       drift.x += (target.x - drift.x) * 0.04

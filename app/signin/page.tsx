@@ -24,12 +24,12 @@ type Step =
   | { kind: 'done' }
 
 const fieldClass =
-  'h-11 w-full rounded-lg border border-field bg-transparent px-4 text-nav text-ink placeholder:text-muted outline-none transition-colors focus:border-field-focus'
+  'h-11 w-full rounded-[6px] border border-hairline-strong bg-transparent px-4 text-[14px] text-ink placeholder:text-mute outline-none transition-colors focus:border-white/30'
 const primaryClass =
-  'inline-flex h-11 w-full items-center justify-center rounded-lg border-none bg-accent px-6 text-nav font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-60'
+  'inline-flex h-11 w-full items-center justify-center rounded-full border-none bg-ink px-6 text-[14px] font-medium text-canvas transition-colors hover:bg-ink-hover disabled:opacity-60'
 const providerClass =
-  'inline-flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-field bg-transparent px-6 text-nav font-medium text-ink transition-colors hover:border-field-focus disabled:opacity-60'
-const quietClass = 'text-label text-muted transition-colors hover:text-ink disabled:hover:text-muted'
+  'inline-flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-hairline-strong bg-transparent px-6 text-[14px] font-medium text-ink transition-colors hover:border-white/25 disabled:opacity-60'
+const quietClass = 'text-[12px] text-mute transition-colors hover:text-ink disabled:hover:text-mute'
 
 function client(): SupabaseClient {
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
@@ -190,13 +190,13 @@ function SignIn() {
   let body: React.ReactNode
   if (!fromApp) {
     body = (
-      <p className="text-lede text-muted">
+      <p className="text-[17px] text-mute">
         Open Kepler on your Mac and click <span className="text-ink">Sign in</span>. It brings you here and back.
       </p>
     )
   } else if (step.kind === 'handing' || step.kind === 'done') {
     body = (
-      <p className="text-lede text-muted">
+      <p className="text-[17px] text-mute">
         {step.kind === 'handing' ? 'Signing you in to Kepler…' : 'You are signed in. Go back to Kepler; you can close this tab.'}
       </p>
     )
@@ -210,7 +210,7 @@ function SignIn() {
           void verify(address)
         }}
       >
-        <p className="text-nav text-muted">
+        <p className="text-[14px] text-mute">
           We sent a 6-digit code to <span className="text-ink">{address}</span>.
         </p>
         <input
@@ -232,7 +232,7 @@ function SignIn() {
             ← Different email
           </button>
           {resendIn > 0 ? (
-            <span className="text-label text-muted">Send a new code in {resendIn}s</span>
+            <span className="text-[12px] text-mute">Send a new code in {resendIn}s</span>
           ) : (
             <button type="button" className={quietClass} disabled={busy} onClick={() => void sendCode(address)}>
               Send a new code
@@ -255,7 +255,7 @@ function SignIn() {
           </button>
         ) : null}
         {providers.google || providers.github ? (
-          <div className="flex items-center gap-3 py-1 text-label text-muted">
+          <div className="flex items-center gap-3 py-1 text-[12px] text-mute">
             <span className="h-px flex-1 bg-hairline" /> or <span className="h-px flex-1 bg-hairline" />
           </div>
         ) : null}
@@ -286,17 +286,17 @@ function SignIn() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-page flex-1 items-start justify-center px-6 pt-20 pb-24 sm:px-12 md:pt-28">
-      <div className="w-full max-w-[380px] rounded-2xl border border-hairline bg-bg/80 p-8 backdrop-blur">
+    <div className="mx-auto flex w-full max-w-content flex-1 items-start justify-center px-6 pt-32 pb-24 sm:px-12 md:pt-40">
+      <div className="w-full max-w-[380px] rounded-[6px] border border-hairline bg-surface p-8">
         <h1 className="text-[26px] leading-tight font-normal text-ink">Sign in to Kepler</h1>
-        <p className="mt-2 mb-8 text-nav text-muted">With your Kyros Labs account.</p>
+        <p className="mt-2 mb-8 text-[14px] text-mute">With your Kyros Labs account.</p>
         {body}
         {error ? (
-          <p role="alert" className="mt-4 text-nav text-danger">
+          <p role="alert" className="mt-4 text-[14px] text-fail">
             {error}
           </p>
         ) : null}
-        <p className="mt-8 text-label text-muted">Your data, runs and keys stay on your Mac.</p>
+        <p className="mt-8 text-[12px] text-mute">Your data, runs and keys stay on your Mac.</p>
       </div>
     </div>
   )

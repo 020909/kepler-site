@@ -1,72 +1,16 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { POSTS } from '@/content/posts'
+import { DOCS, docHref } from '@/lib/docs-meta'
+import { SITE_URL } from '@/lib/site'
+
+// Fixed dates (the rebuild and each post's first publish), so the sitemap stays static.
+const REBUILD = new Date('2026-12-07T12:00:00Z')
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const pages = ['', '/product', '/download', '/changelog', '/pricing', '/company', '/careers', '/contact', '/research', '/privacy', '/terms', '/security']
   return [
-    {
-      url: 'https://kyroslabs.tech',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: 'https://kyroslabs.tech/blog',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://kyroslabs.tech/blog/where-physical-ai-actually-works',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://kyroslabs.tech/blog/a-robot-beats-a-worker-at-68-hours-a-week',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://kyroslabs.tech/blog/the-measurement-problem',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://kyroslabs.tech/blog/what-lerobot-got-right',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://kyroslabs.tech/blog/sim-to-real-is-a-data-problem',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://kyroslabs.tech/blog/why-five-tools',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://kyroslabs.tech/apply',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: 'https://kyroslabs.tech/updates',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: 'https://kyroslabs.tech/contact',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
+    ...pages.map((p) => ({ url: `${SITE_URL}${p}`, lastModified: REBUILD, priority: p === '' ? 1 : 0.7 })),
+    ...DOCS.map((d) => ({ url: `${SITE_URL}${docHref(d)}`, lastModified: REBUILD, priority: 0.6 })),
+    ...POSTS.map((p) => ({ url: `${SITE_URL}/research/${p.slug}`, lastModified: new Date(`${p.published}T12:00:00Z`), priority: 0.6 })),
   ]
 }
