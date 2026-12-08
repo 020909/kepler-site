@@ -25,9 +25,11 @@ export function Reveal({ children, className, as: Tag = 'div', media = false }: 
       },
       { threshold: 0.2 },
     )
-    io.observe(el)
+    // A clip-path inset of 100% makes Chrome report the element itself as never intersecting,
+    // so masked media is observed through its parent.
+    io.observe(media && el.parentElement ? el.parentElement : el)
     return () => io.disconnect()
-  }, [])
+  }, [media])
 
   return (
     <Tag ref={ref} className={cn(media ? 'reveal-media' : 'reveal-text', className)}>
