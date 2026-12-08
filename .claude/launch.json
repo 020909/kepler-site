@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "kepler-site", "runtimeExecutable": "npx", "runtimeArgs": ["next", "dev", "--port", "3100"], "port": 3100 }
+  ]
+}

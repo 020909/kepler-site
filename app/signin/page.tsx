@@ -126,6 +126,8 @@ function SignIn() {
   useEffect(() => {
     if (supabase === null) return
     const errorText = params.get('error_description')
+    // Reads the provider's error from the return URL once; not derivable during render without a reload loop.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (errorText) setError(errorText)
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session) handOff(session)

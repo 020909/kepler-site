@@ -45,3 +45,9 @@ next-env.d.ts
 
 # capy staging
 /.capy-incoming/
+
+# local scratch
+/.scratch
+/.superpowers
+/test-results
+/playwright-report
