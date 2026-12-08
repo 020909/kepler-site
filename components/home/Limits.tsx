@@ -8,7 +8,8 @@ export function Limits() {
       <Container>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="text-[30px] leading-[1.12] tracking-[-0.02em] md:text-section">What it does not do yet.</h2>
+            <p className="flex items-center gap-3 text-[13px]"><span aria-hidden className="h-px w-6 bg-sheet-rule" />Honest limits</p>
+            <h2 className="display mt-5 text-[34px] md:text-[52px]">What it does not do yet.</h2>
             <p className="mt-5 text-[16px]">These are limits, not bugs to find later. They are the same list the app shows, and the reason every screen on this page says simulation only.</p>
           </div>
           <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">

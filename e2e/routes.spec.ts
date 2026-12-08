@@ -47,21 +47,23 @@ test('download links point at the published dmgs with the right size', async ({ 
 
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' })
-  test('home shows the headline, a still robot and the terminal text without animation', async ({ page }) => {
+  test('home shows stills instead of video and the verdict without animation', async ({ page }) => {
     const errors: string[] = []
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })
     page.on('pageerror', (e) => errors.push(e.message))
     await page.goto('/', { waitUntil: 'networkidle' })
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Test robot models fairly.')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Test robot models fairly')
     await expect(page.locator('canvas')).toHaveCount(0)
-    await expect(page.locator('img[src^="/media/robots/"]').first()).toBeAttached()
-    await expect(page.getByText('verdict  ok')).toBeVisible()
+    await expect(page.locator('video')).toHaveCount(0)
+    await expect(page.locator('img[src="/media/video/reel-poster.jpg"]')).toBeAttached()
+    await expect(page.getByText('No clear difference yet').first()).toBeVisible()
     expect(errors).toEqual([])
   })
 
-  test('the verify terminal is in the server HTML for readers without JavaScript', async ({ request }) => {
+  test('the verdict and lanes are in the server HTML for readers without JavaScript', async ({ request }) => {
     const html = await (await request.get('/')).text()
-    expect(html).toContain('verdict  ok')
+    expect(html).toContain('No clear difference yet')
+    expect(html).toContain('Four lanes')
   })
 })
 

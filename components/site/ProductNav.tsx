@@ -18,7 +18,7 @@ export function ProductNav({ stations, assets }: { stations: { id: string; name:
 
   return (
     <div className="sticky top-16 z-40 border-y border-hairline bg-canvas/85 backdrop-blur-[20px]">
-      <div className="mx-auto flex h-14 max-w-content items-center justify-between gap-4 px-5 md:px-10">
+      <div className="mx-auto flex h-14 max-w-content items-center justify-between gap-4 px-6 md:px-12 xl:px-16">
         <nav aria-label="Stations" className="-mx-1 flex min-w-0 overflow-x-auto [scrollbar-width:none]">
           {stations.map((s) => (
             <a key={s.id} href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined}

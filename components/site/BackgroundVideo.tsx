@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
  * Muted, looping background clip (our own MuJoCo renders). Plays only while on screen,
  * and shows the poster frame instead under prefers-reduced-motion.
  */
-export function BackgroundVideo({ name, className, label }: { name: 'panda' | 'g1'; className?: string; label: string }) {
+export function BackgroundVideo({ name, className, label }: { name: 'reel' | 'close'; className?: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [still, setStill] = useState(false)
 

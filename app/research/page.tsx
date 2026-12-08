@@ -18,7 +18,7 @@ export default function ResearchIndex() {
         </p>
       </PageHeader>
       <section className="sheet bg-sheet py-10 md:py-16">
-        <ol className="mx-auto max-w-content px-5 md:px-10">
+        <ol className="mx-auto max-w-content px-6 md:px-12 xl:px-16">
           {POSTS.map((p) => (
             <li key={p.slug} className="border-t border-sheet-rule last:border-b">
               <Link href={`/research/${p.slug}`} className="group grid gap-3 py-8 md:grid-cols-12 md:gap-8">

@@ -7,6 +7,5 @@ test('home still works without WebGL', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/', { waitUntil: 'networkidle' })
   await expect(page.getByRole('link', { name: /Download for Mac/ }).first()).toBeVisible()
-  await expect(page.locator('img[src^="/media/robots/"]').first()).toBeAttached()
   expect(errors).toEqual([])
 })

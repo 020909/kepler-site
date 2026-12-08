@@ -30,7 +30,7 @@ export function Header() {
         scrolled ? 'border-hairline bg-elevated/80 backdrop-blur-[20px]' : 'border-transparent bg-transparent',
       )}
     >
-      <div className="mx-auto flex h-full max-w-bleed items-center justify-between px-5 md:px-10">
+      <div className="mx-auto flex h-full max-w-bleed items-center justify-between px-6 md:px-12 xl:px-16">
         <Logo className="nav-in" />
 
         <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
@@ -41,7 +41,7 @@ export function Header() {
                   href={item.href}
                   aria-current={active(item.href) ? 'page' : undefined}
                   className={cn(
-                    'rounded-full px-3 py-1.5 text-[14px] transition-colors duration-[140ms] ease-snap hover:text-ink',
+                    'rounded-full px-3 py-1.5 text-[12.5px] font-medium tracking-[0.06em] uppercase transition-colors duration-[140ms] ease-snap hover:text-ink',
                     active(item.href) ? 'text-ink' : 'text-mute',
                   )}
                 >

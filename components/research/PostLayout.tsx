@@ -10,7 +10,7 @@ export function PostLayout({ post, children }: { post: Post; children: React.Rea
   return (
     <article>
       <header className="bg-canvas pb-14 pt-32 md:pb-20 md:pt-40">
-        <div className="mx-auto max-w-[760px] px-5 md:px-10">
+        <div className="mx-auto max-w-[760px] px-6 md:px-12 xl:px-16">
           <Link href="/research" className="inline-flex items-center gap-1.5 text-[13px] text-mute transition-colors duration-[140ms] hover:text-ink">
             <ArrowLeftIcon className="size-3.5" aria-hidden /> Research
           </Link>
@@ -22,8 +22,8 @@ export function PostLayout({ post, children }: { post: Post; children: React.Rea
         </div>
       </header>
       <div className="sheet bg-sheet py-16 md:py-24">
-        <div className="prose-post mx-auto max-w-[760px] px-5 md:px-10">{children}</div>
-        <aside className="mx-auto mt-20 max-w-[760px] px-5 md:px-10">
+        <div className="prose-post mx-auto max-w-[760px] px-6 md:px-12 xl:px-16">{children}</div>
+        <aside className="mx-auto mt-20 max-w-[760px] px-6 md:px-12 xl:px-16">
           <div className="rounded-[6px] bg-canvas p-8 md:p-10">
             <p className="text-[22px] leading-snug tracking-[-0.015em] text-ink">Kepler tests robot models fairly, catches the bad episodes and proves what changed.</p>
             <p className="mt-3 text-[15px] text-body">A Mac app, free during beta. Simulation only.</p>

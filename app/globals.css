@@ -34,8 +34,8 @@
 
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --container-content: 1200px;
-  --container-bleed: 1440px;
+  --container-content: 1680px;
+  --container-bleed: 1920px;
   --container-prose: 680px;
 
   --text-hero: 56px;
@@ -63,7 +63,7 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-montserrat), var(--font-sans);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -326,3 +326,11 @@
 .prose-post tr { border-top: 1px solid var(--color-sheet-rule); }
 .prose-post tr:last-child { border-bottom: 1px solid var(--color-sheet-rule); }
 .prose-post td, .prose-post th { padding: 12px 16px 12px 0; vertical-align: top; }
+/* Display type: Montserrat in caps for marketing headings (Figure-style). */
+@utility display {
+  font-family: var(--font-montserrat), var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}

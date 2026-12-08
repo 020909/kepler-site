@@ -238,3 +238,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ## Joint trace
 
 The hero trace is the agent x position from a real PushT episode in Kepler's Diffusion Policy vs VQ-BeT model test (`content/trace-pusht.json`).
+
+## Logos (`public/media/logos/`)
+
+Shown to name the tools and formats Kepler reads or connects to; no endorsement implied. Trademarks belong to their owners.
+
+- Simple Icons (CC0-1.0, https://simpleicons.org), drawn in each brand's published colour (white where that colour is black): Hugging Face, ROS, NVIDIA, Kaggle, Weights & Biases, TensorFlow, PyTorch, Ollama, LM Studio, Anthropic, Claude, Cursor, GitHub, Google Gemini, OpenRouter.
+- From each project's own repository: MuJoCo (`google-deepmind/mujoco` doc/images/banner.svg), ManiSkill (`haosulab/ManiSkill` docs/source/_static/logo_white.svg), Zarr (`zarr-developers/zarr-python` docs/_static/logo_horizontal.svg), HDF Group (`HDFGroup/hdf5` docs/doxygen/img/HDFG-logo.png).
+
+## Video (`public/media/video/`)
+
+Rendered by Kyros Labs in MuJoCo from the Menagerie models above (scripts/render-cine.py), graded to black and white with ffmpeg.

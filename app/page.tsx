@@ -1,10 +1,13 @@
 import { Hero } from '@/components/home/Hero'
 import { Reads } from '@/components/home/Reads'
 import { Demo } from '@/components/home/Demo'
-import { Interlude } from '@/components/home/Interlude'
-import { Capabilities } from '@/components/home/Capabilities'
-import { Runs } from '@/components/home/Runs'
+import { Models } from '@/components/home/Models'
+import { Lanes } from '@/components/home/Lanes'
+import { Verdict } from '@/components/home/Verdict'
+import { Six } from '@/components/home/Six'
+import { Integrations } from '@/components/home/Integrations'
 import { Limits } from '@/components/home/Limits'
+import { Updates } from '@/components/home/Updates'
 import { Close } from '@/components/home/Close'
 
 export default function Home() {
@@ -13,10 +16,13 @@ export default function Home() {
       <Hero />
       <Reads />
       <Demo />
-      <Interlude />
-      <Capabilities />
-      <Runs />
+      <Models />
+      <Lanes />
+      <Verdict />
+      <Six />
+      <Integrations />
       <Limits />
+      <Updates />
       <Close />
     </>
   )
