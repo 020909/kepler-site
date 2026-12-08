@@ -10,7 +10,7 @@ import { release } from '@/lib/releases'
 export function Hero() {
   return (
     <section className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-void">
-      <HeroRobot className="absolute inset-0 -z-10 opacity-60 md:left-[42%] md:bottom-[12%] md:top-[8%] md:opacity-100" />
+      <HeroRobot className="absolute inset-x-0 top-16 -z-10 h-[22svh] opacity-90 md:inset-y-auto md:bottom-[12%] md:left-[42%] md:right-0 md:top-[8%] md:h-auto md:opacity-100" />
       {/* Soft floor so the text column always reads over the cloud on narrow screens. */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-void via-void/80 to-transparent md:h-1/2 md:via-void/40" />
 

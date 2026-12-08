@@ -1,14 +1,12 @@
 import { RUNTIMES, RUNTIME_CAVEAT, TEAM_FIT } from '@/content/facts'
 import { Container, Section, Statement } from '@/components/site/primitives'
+import { GridGuides } from '@/components/site/GridGuides'
 
 export function Runs() {
   const fit = TEAM_FIT.filter((t) => t.name === 'MCP server' || t.name === 'CI gate')
   return (
     <Section tone="canvas" className="md:py-32">
-      {/* Engineering-drawing column guides, visible on this section only. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 mx-auto hidden max-w-content grid-cols-4 px-10 lg:grid">
-        {[0, 1, 2, 3].map((i) => <div key={i} className="border-l border-hairline last:border-r" />)}
-      </div>
+      <GridGuides />
       <Container className="relative">
         <Statement lead="Runs where you already work." rest="Jobs go where you choose." className="max-w-3xl" />
         <ul className="mt-14 grid border-t border-hairline sm:grid-cols-2 lg:grid-cols-4">

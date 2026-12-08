@@ -40,10 +40,7 @@ export function FigDataset() {
           <div className="lg:col-span-4">
             {STEPS.map((s, i) => (
               <div key={s.title} data-step={i} ref={(el) => { refs.current[i] = el }} className="flex min-h-[46vh] flex-col justify-center border-t border-hairline py-8 lg:min-h-[62vh]">
-                <p className={cn('font-mono text-[11px] tracking-[0.08em] uppercase tabular transition-colors duration-300', active === i ? 'text-ink' : 'text-mute')}>
-                  Fig. 02.{i + 1}
-                </p>
-                <h3 className={cn('mt-3 text-title transition-colors duration-300', active === i ? 'text-ink' : 'text-mute')}>{s.title}</h3>
+                <h3 className={cn('text-title transition-colors duration-300', active === i ? 'text-ink' : 'text-mute')}>{s.title}</h3>
                 <p className="mt-3 text-body">{s.body}</p>
                 {/* On small screens the frame is not pinned: show each still in the flow. */}
                 <figure className="mt-6 lg:hidden">
@@ -51,7 +48,7 @@ export function FigDataset() {
                     <Image src={s.still.src} alt={s.still.alt} width={s.still.width} height={s.still.height} sizes="100vw" className="h-auto w-full" />
                     <SimBadge className="absolute bottom-3 right-3" />
                   </div>
-                  <figcaption className="mt-3 text-[13px] text-mute">{s.still.caption}</figcaption>
+                  <figcaption className="mt-3 text-[13px] text-mute"><span className="mr-3 font-mono text-[11px] tracking-[0.06em] uppercase tabular">Fig. 02.{i + 1}</span>{s.still.caption}</figcaption>
                 </figure>
               </div>
             ))}
@@ -66,7 +63,7 @@ export function FigDataset() {
                 ))}
                 <SimBadge className="absolute bottom-3 right-3" />
               </div>
-              <figcaption className="mt-4 text-[13px] text-mute" aria-live="polite">{STEPS[active].still.caption}</figcaption>
+              <figcaption className="mt-4 text-[13px] text-mute" aria-live="polite"><span className="mr-3 font-mono text-[11px] tracking-[0.06em] uppercase tabular">Fig. 02.{active + 1}</span>{STEPS[active].still.caption}</figcaption>
             </figure>
           </div>
         </div>
