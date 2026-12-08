@@ -79,14 +79,11 @@ const STILLS = {
   'visualise.png': 'site/stills/visualise.png',
   'home.png': 'site/stills/home.png',
   'watch-chart.png': 'docs/design/sota-frames/kepler/launch/launch-watch-chart-1440x900.png',
-  'evaluate-result.png': 'docs/design/sota-frames/kepler/beta-after/beta-evaluate-result-full-1440x900-dark.png',
-  'data-mcap.png': 'docs/design/sota-frames/kepler/beta-after/beta-data-mcap-full-1440x900-dark.png',
   'data-zarr.png': 'docs/design/sota-frames/kepler/beta-after/beta-data-zarr-full-1440x900-dark.png',
   'visualise-mcap.png': 'docs/design/sota-frames/kepler/beta-after/beta-visualise-mcap-full-1440x900-dark.png',
   'train-project.png': 'docs/design/sota-frames/kepler/beta-after/beta-train-project-full-1440x900-dark.png',
   'agent.png': 'docs/design/sota-frames/kepler/beta-after/beta-agent-full-1440x900-dark.png',
   'code.png': 'docs/design/sota-frames/kepler/beta-after/beta-code-empty-1440x900-dark.png',
-  'replay.png': 'docs/design/sota-frames/kepler/beta-after/beta-replay-empty-1440x900-dark.png',
 }
 for (const [name, src] of Object.entries(STILLS)) copyFileSync(app(src), out('public/media/stills', name))
 

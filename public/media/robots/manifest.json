@@ -1,0 +1,14 @@
+{
+  "panda": {
+    "count": 45000,
+    "source": "mujoco_menagerie/franka_emika_panda/panda.xml"
+  },
+  "cf2": {
+    "count": 26000,
+    "source": "mujoco_menagerie/bitcraze_crazyflie_2/cf2.xml"
+  },
+  "g1": {
+    "count": 60000,
+    "source": "mujoco_menagerie/unitree_g1/g1.xml"
+  }
+}
