@@ -27,7 +27,7 @@ export function DocsNav() {
     <nav aria-label="Docs" className="mt-8 hidden lg:block">
       {groups.map((g) => (
         <div key={g} className="mb-7">
-          <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-ash uppercase">{g}</h2>
+          <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-mute uppercase">{g}</h2>
           <ul className="mt-3 space-y-1">
             {DOCS.filter((d) => d.group === g).map((d) => {
               const href = docHref(d)

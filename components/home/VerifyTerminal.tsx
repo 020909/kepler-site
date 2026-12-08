@@ -9,11 +9,11 @@ const LINES: { text: string; tone: string; typed?: boolean; gap?: boolean }[] = 
   { text: 'files    N of N match the manifest', tone: 'text-mute' },
   { text: 'claim    <id> · complete · 7 of 7 pins', tone: 'text-mute' },
   { text: 'verdict  ok', tone: 'text-ink' },
-  { text: 'exit 0', tone: 'text-ash' },
-  { text: '# change one byte in any file it lists', tone: 'text-ash', gap: true },
+  { text: 'exit 0', tone: 'text-mute' },
+  { text: '# change one byte in any file it lists', tone: 'text-mute', gap: true },
   { text: '$ kepler-verify ./result', tone: 'text-ink', typed: true },
   { text: 'verdict  refused: <the file> hashes …, and the manifest says …', tone: 'text-fail' },
-  { text: 'exit 1', tone: 'text-ash' },
+  { text: 'exit 1', tone: 'text-mute' },
 ]
 
 export function VerifyTerminal({ className }: { className?: string }) {

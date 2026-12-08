@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react'
@@ -23,17 +22,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${doc.title} · Docs`, description: `Kepler docs: ${doc.title}.`, alternates: { canonical: docHref(doc) } }
 }
 
-// The doc depends on URL params; the Suspense boundary gives client navigations an instant shell.
-// Every slug is prerendered by generateStaticParams, so page loads get the full HTML.
-export default function DocPage({ params }: Props) {
-  return (
-    <Suspense fallback={<article className="min-h-[60vh] min-w-0" aria-busy="true" />}>
-      <Doc params={params} />
-    </Suspense>
-  )
-}
+// Every slug is prebuilt by generateStaticParams, so the page renders blocking with its full
+// content in the HTML rather than streaming behind a fallback (which delayed LCP and shifted the footer).
+export const instant = false
 
-async function Doc({ params }: Props) {
+export default async function DocPage({ params }: Props) {
   const doc = find((await params).slug)
   if (!doc) notFound()
   const { html, headings } = renderDoc(readDoc(doc.file))
@@ -44,7 +37,7 @@ async function Doc({ params }: Props) {
   return (
     <>
       <article className="min-w-0 pb-24">
-        <p className="font-mono text-[11px] tracking-[0.08em] text-ash uppercase">{doc.group}</p>
+        <p className="font-mono text-[11px] tracking-[0.08em] text-mute uppercase">{doc.group}</p>
         <h1 className="mt-3 text-[34px] leading-[1.1] tracking-[-0.025em] md:text-[40px]">{doc.title}</h1>
         <div className="prose-doc mt-8" dangerouslySetInnerHTML={{ __html: html }} />
         <nav aria-label="Previous and next" className="mt-16 grid gap-3 border-t border-hairline pt-8 sm:grid-cols-2">
@@ -65,7 +58,7 @@ async function Doc({ params }: Props) {
       </article>
       <aside className="hidden xl:block">
         <div className="sticky top-24">
-          <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-ash uppercase">On this page</h2>
+          <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-mute uppercase">On this page</h2>
           <ul className="mt-3 space-y-2 border-l border-hairline">
             {headings.map((h) => (
               <li key={h.id} className={h.depth === 3 ? 'pl-6' : 'pl-3'}>

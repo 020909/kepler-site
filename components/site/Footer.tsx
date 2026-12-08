@@ -39,11 +39,12 @@ export function Footer() {
         </div>
       </div>
 
-      <div aria-hidden className="pointer-events-none select-none px-3 pb-3 md:px-6 md:pb-6">
-        <p className="text-center text-[23vw] font-semibold leading-none tracking-[-0.065em] text-ink/[0.06] [text-box:trim-both_cap_alphabetic]">
+      {/* The wordmark is drawn as SVG: decorative, sized to the full width, outside the text contrast rules. */}
+      <svg aria-hidden viewBox="0 0 1000 205" className="pointer-events-none mx-auto block w-full max-w-bleed select-none px-3 pb-3 md:px-6 md:pb-6">
+        <text x="500" y="200" textAnchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" className="fill-ink/[0.06] font-sans" style={{ fontSize: 268, fontWeight: 600, letterSpacing: '-0.06em' }}>
           KEPLER
-        </p>
-      </div>
+        </text>
+      </svg>
     </footer>
   )
 }

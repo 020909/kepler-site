@@ -53,7 +53,7 @@ export function Shot({ still, fig, priority, className, sizes = '(min-width: 120
         <SimBadge className={cn('absolute right-3', badge === 'top-right' ? 'top-3' : 'bottom-3')} />
       </Reveal>
       <figcaption className="mt-4 flex gap-4 text-[13px] leading-relaxed text-mute">
-        {fig && <span className="shrink-0 font-mono text-[11px] tracking-[0.06em] uppercase tabular text-ash pt-px">{fig}</span>}
+        {fig && <span className="shrink-0 font-mono text-[11px] tracking-[0.06em] uppercase tabular text-mute pt-px">{fig}</span>}
         <span>{still.caption}</span>
       </figcaption>
     </figure>

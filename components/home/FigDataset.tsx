@@ -40,7 +40,7 @@ export function FigDataset() {
           <div className="lg:col-span-4">
             {STEPS.map((s, i) => (
               <div key={s.title} data-step={i} ref={(el) => { refs.current[i] = el }} className="flex min-h-[46vh] flex-col justify-center border-t border-hairline py-8 lg:min-h-[62vh]">
-                <p className={cn('font-mono text-[11px] tracking-[0.08em] uppercase tabular transition-colors duration-300', active === i ? 'text-ink' : 'text-ash')}>
+                <p className={cn('font-mono text-[11px] tracking-[0.08em] uppercase tabular transition-colors duration-300', active === i ? 'text-ink' : 'text-mute')}>
                   Fig. 02.{i + 1}
                 </p>
                 <h3 className={cn('mt-3 text-title transition-colors duration-300', active === i ? 'text-ink' : 'text-mute')}>{s.title}</h3>

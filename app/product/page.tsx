@@ -20,7 +20,7 @@ export default function ProductPage() {
           <Container>
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <p className="font-mono text-[11px] tracking-[0.08em] text-ash uppercase">{s.name}</p>
+                <p className="font-mono text-[11px] tracking-[0.08em] text-mute uppercase">{s.name}</p>
                 <h2 className="mt-3 text-[30px] leading-[1.12] tracking-[-0.02em] md:text-section">{s.title}</h2>
                 <ul className="mt-8 space-y-4">
                   {s.bullets.map((b) => <li key={b} className="border-t border-hairline pt-4 text-[15px] text-body">{b}</li>)}

@@ -38,7 +38,7 @@ export function DocsSearch() {
       <button type="button" onClick={() => setOpen(true)} className="flex h-9 w-full items-center gap-2 rounded-full border border-hairline-strong px-3.5 text-[13px] text-mute transition-colors duration-[140ms] hover:text-ink">
         <SearchIcon className="size-3.5" aria-hidden />
         Search docs
-        <kbd className="ml-auto font-mono text-[11px] text-ash">⌘K</kbd>
+        <kbd className="ml-auto font-mono text-[11px] text-mute">⌘K</kbd>
       </button>
       <CommandDialog open={open} onOpenChange={setOpen} title="Search docs" description="Search the Kepler docs">
         <CommandInput placeholder="Search the docs" />

@@ -56,10 +56,15 @@ export function HeroRobot({ className, fixed, failing, onPick }: { className?: s
     }
     const run = () => void start().catch(() => setMode('still'))
     const w = window as Window & typeof globalThis
-    const idle = typeof w.requestIdleCallback === 'function' ? w.requestIdleCallback(run, { timeout: 1200 }) : w.setTimeout(run, 300)
+    // three.js is ~0.5 MB: fetch it only after the page has loaded and the main thread is idle.
+    let idle = 0
+    const schedule = () => { idle = typeof w.requestIdleCallback === 'function' ? w.requestIdleCallback(run, { timeout: 3000 }) : w.setTimeout(run, 600) }
+    if (document.readyState === 'complete') schedule()
+    else w.addEventListener('load', schedule, { once: true })
 
     return () => {
       cancelled = true
+      w.removeEventListener('load', schedule)
       if (typeof w.cancelIdleCallback === 'function') w.cancelIdleCallback(idle)
       else clearTimeout(idle)
       io?.disconnect()

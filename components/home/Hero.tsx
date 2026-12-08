@@ -18,7 +18,7 @@ export function Hero() {
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,640px)_1fr]">
           <div>
             <h1 className="text-[38px] font-medium leading-[1.06] tracking-[-0.035em] sm:text-[46px] md:text-hero">
-              <HyperText duration={900}>Test robot models fairly.</HyperText>{' '}
+              Test robot models fairly.{' '}
               <span className="text-mute">Catch the bad episodes. Prove what changed.</span>
             </h1>
             <p className="mt-6 max-w-[460px] text-[17px] leading-relaxed text-body">
@@ -33,7 +33,8 @@ export function Hero() {
               </Button>
             </div>
             <p className="mt-8 font-mono text-[11px] tracking-[0.08em] text-mute uppercase tabular">
-              Kepler {release.version} · Free during beta · macOS {release.minMacOS.replace(/\.0$/, '')}+ · Simulation only
+              {/* The one decode on the page: a machine label, so the headline paints once and stays the LCP. */}
+              <HyperText duration={900} delay={200}>{`Kepler ${release.version} · Free during beta · macOS ${release.minMacOS.replace(/\.0$/, '')}+ · Simulation only`}</HyperText>
             </p>
           </div>
           <Trace className="hidden w-full max-w-[520px] justify-self-end lg:block" />

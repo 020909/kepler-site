@@ -6,7 +6,6 @@
 // prefers-reduced-motion.
 
 import { useEffect, useRef, useState } from "react"
-import { useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -24,13 +23,12 @@ interface HyperTextProps {
 }
 
 export function HyperText({ children, className, duration = 900, delay = 0, scrambledClassName = "opacity-40" }: HyperTextProps) {
-  const reduce = useReducedMotion()
   // Each scrambled glyph is drawn over the real letter, which keeps its width: no layout shift.
   const [letters, setLetters] = useState<{ ch: string; glyph: string | null }[] | null>(null)
   const frame = useRef<number | null>(null)
 
   useEffect(() => {
-    if (reduce) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const text = children
     const start = performance.now() + delay
     const tick = (now: number) => {
@@ -48,7 +46,7 @@ export function HyperText({ children, className, duration = 900, delay = 0, scra
     return () => {
       if (frame.current !== null) cancelAnimationFrame(frame.current)
     }
-  }, [children, delay, duration, reduce])
+  }, [children, delay, duration])
 
   if (!letters) return <span className={className}>{children}</span>
 

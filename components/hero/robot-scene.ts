@@ -1,6 +1,6 @@
 // Plain three.js scene for the hero: one Menagerie robot as a white point cloud that
 // converges out of noise, then turns slowly. Loaded lazily, after the page is interactive.
-import * as THREE from 'three'
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Group, PerspectiveCamera, Points, Scene, ShaderMaterial, WebGLRenderer } from 'three'
 
 export type RobotName = 'panda' | 'cf2' | 'g1'
 
@@ -59,11 +59,11 @@ const POSE: Record<RobotName, { scale: number; y: number; tiltX: number; yaw: nu
 }
 
 export function createScene(canvas: HTMLCanvasElement, points: Float32Array, opts: { animate: boolean; robot: RobotName; failing?: boolean }) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'low-power' })
+  const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'low-power' })
   const dpr = Math.min(window.devicePixelRatio, 2)
   renderer.setPixelRatio(dpr)
-  const scene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50)
+  const scene = new Scene()
+  const camera = new PerspectiveCamera(28, 1, 0.1, 50)
   camera.position.set(0, 0.15, 4.6)
 
   const n = points.length / 3
@@ -80,10 +80,10 @@ export function createScene(canvas: HTMLCanvasElement, points: Float32Array, opt
     start[i * 3 + 2] = r * s * Math.sin(th)
     seed[i] = Math.random()
   }
-  const geo = new THREE.BufferGeometry()
-  geo.setAttribute('position', new THREE.BufferAttribute(points, 3))
-  geo.setAttribute('aStart', new THREE.BufferAttribute(start, 3))
-  geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1))
+  const geo = new BufferGeometry()
+  geo.setAttribute('position', new BufferAttribute(points, 3))
+  geo.setAttribute('aStart', new BufferAttribute(start, 3))
+  geo.setAttribute('aSeed', new BufferAttribute(seed, 1))
 
   const uniforms = {
     uProgress: { value: opts.animate ? 0 : 1 },
@@ -91,13 +91,13 @@ export function createScene(canvas: HTMLCanvasElement, points: Float32Array, opt
     uSize: { value: n > 50000 ? 5.2 : 6.2 },
     uPixelRatio: { value: dpr },
   }
-  const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
-  const cloud = new THREE.Points(geo, mat)
+  const mat = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: true, depthWrite: false, blending: AdditiveBlending })
+  const cloud = new Points(geo, mat)
   const pose = POSE[opts.robot]
-  const tilt = new THREE.Group()
+  const tilt = new Group()
   tilt.rotation.x = pose.tiltX
   tilt.add(cloud)
-  const group = new THREE.Group()
+  const group = new Group()
   group.rotation.y = pose.yaw
   group.position.y = pose.y
   group.scale.setScalar(pose.scale)
