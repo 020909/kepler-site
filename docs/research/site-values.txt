@@ -1,0 +1,396 @@
+## 1x  (https://www.1x.tech/)  pages: home about careers
+title: 1X | Home Robots
+h1: 'NEO\nHome Robot'
+h1 style: ABCDiatypeMedium, sans-serif | 44px w500 lh 44px ls -1.32px none rgba(0, 0, 0, 0.72)
+body p:  None wNone lh None None
+lede: ''
+h2s: Careers 121 Open roles
+bg: rgb(255, 255, 255) / rgba(0, 0, 0, 0); top bgs: ['rgb(79, 71, 73)', 'rgb(34, 34, 34)', 'rgb(247, 247, 247)', 'rgba(0, 0, 0, 0.72)']; text: ['rgba(79, 71, 73, 0.6)', 'rgba(0, 0, 0, 0.72)', 'rgb(247, 247, 247)', 'rgba(247, 247, 247, 0.6)']
+cta: [('Order', 'rgba(0, 0, 0, 0.72)', 'rgb(255, 255, 255)', '9999px', 44)]
+nav: ['NEO', 'AI', 'FACTORY', 'STORIES', 'CAREERS', 'ABOUT', 'ORDER']
+footer links: 20  cols: []
+libs: ['next', 'webflow']  counts: {'video': 1, 'canvas': 0, 'svg': 2, 'img': 7, 'sections': 1, 'animations': 0}  blur els: 0  header pos: ['fixed', 'absolute']  pageH: 3013  hero-moving: 0.0%
+fonts: ['ABCDiatype 400', 'ABCDiatypeMedium normal']
+grads: []
+
+## anduril  (https://www.anduril.com/)  pages: home 
+title: Transforming U.S. Defense Capabilities with Advanced Technology | Anduril
+h1: '@[shortTitle]'
+h1 style: HelveticaNowDisplay, Helvetica, Arial, sans-serif | 12px w500 lh 12.6px ls 0.48px uppercase rgb(255, 255, 255)
+body p: HelveticaNowDisplay, Helvetica, Arial, s 15.008px w400 lh 18.0096px rgb(1, 1, 1)
+lede: "Anduril, U.S. Navy Invest $6.6 Billion to Expand America's Submarine Industrial Base"
+h2s: @[title] | Arsenal-2 | Steelfin | Barracuda | Lattice | Roadrunner | Fury
+bg: rgb(0, 0, 0) / rgb(0, 0, 0); top bgs: ['rgb(0, 0, 0)', 'rgb(241, 240, 234)', 'rgb(1, 1, 1)', 'rgb(142, 146, 145)']; text: ['rgb(255, 255, 255)', 'rgb(1, 1, 1)']
+cta: []
+nav: ['Subterranean', 'Space', 'Arsenal', 'Seapower', 'Dive-LD', 'Dive-XL', 'Copperhead', 'Seabed Sentry', 'Counter Intrusion', 'Air Defense', 'Connected Warfare', 'Sentry', 'Pulsar', 'Wisp']
+footer links: 8  cols: ['COMPANY', 'COMPANY', 'WORK WITH US', 'WORK WITH US', 'SOCIAL', 'SOCIAL', 'CONTACT']
+libs: ['lenis']  counts: {'video': 2, 'canvas': 1, 'svg': 23, 'img': 6, 'sections': 0, 'animations': 22}  blur els: 3  header pos: ['fixed', 'fixed', 'static']  pageH: 3880  hero-moving: 3.0%
+fonts: ['HelveticaNowDisplay 700', 'HelveticaNowDisplay 500', 'HelveticaNowDisplay 400']
+grads: ['linear-gradient(rgba(1, 1, 1, 0) 0%, rgba(1, 1, 1, 0.004) 1.8%, rgba(1, 1, 1, 0.008) 4.8%, rgba(1, 1, 1, 0.02) 9%, rgba(1, 1, 1, 0.043) 13.9', 'linear-gradient(rgba(1, 1, 1, 0) 0%, rgba(1, 1, 1, 0.004) 1.8%, rgba(1, 1, 1, 0.008) 4.8%, rgba(1, 1, 1, 0.02) 9%, rgba(1, 1, 1, 0.043) 13.9']
+
+## anthropic  (https://www.anthropic.com/)  pages: home news-announcements news research-team-alignment
+title: Home \ Anthropic
+h1: 'AI research and products that put safety at the frontier. AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securi'
+h1 style: anthropicSerif, "anthropicSerif Fallback", serif | 40.7843px w400 lh 50.9804px ls -0.407843px none rgb(20, 20, 19)
+body p: anthropicSans, "anthropicSans Fallback", 21.3725px w400 lh 30.9902px rgb(250, 249, 245)
+lede: 'Our most capable models for daunting technical work, setting a new bar in coding, finance, and the sciences.'
+h2s: 
+Claude
+ Fable 5.2
+and Mythos 5.2 | Learn more
+Learn more
+bg: rgb(250, 249, 245) / rgba(0, 0, 0, 0); top bgs: ['rgb(250, 249, 245)', 'rgb(20, 20, 19)', 'color(srgb 0.0784314 0.0784314 0.0745098 / 0.3)', 'rgb(245, 244, 237)']; text: ['rgb(94, 93, 89)', 'rgb(20, 20, 19)', 'rgb(135, 134, 127)', 'rgb(250, 249, 245)']
+cta: [('News', 'rgb(245, 244, 237)', 'rgb(61, 61, 58)', '999999px', 28), ('Research', 'rgb(245, 244, 237)', 'rgb(61, 61, 58)', '999999px', 28), ('Policy', 'rgb(245, 244, 237)', 'rgb(61, 61, 58)', '999999px', 28), ('Commitments', 'rgb(245, 244, 237)', 'rgb(61, 61, 58)', '999999px', 28)]
+nav: ['News', 'Announcements', 'Announcements', 'Announcements', 'Institute', 'Alignment', 'Responsible Scaling Policy', 'Policy']
+footer links: 6  cols: ['Research', 'Policy', 'Commitments', 'Company', 'Products', 'Models', 'Solutions', 'Help and security', 'Terms and policies', 'Our mission']
+libs: ['lottie', 'next']  counts: {'video': 1, 'canvas': 0, 'svg': 55, 'img': 4, 'sections': 6, 'animations': 1}  blur els: 0  header pos: ['sticky', 'static', 'static']  pageH: 3243  hero-moving: 50.6%
+fonts: ['anthropicSans normal', 'anthropicSans Fallback normal', 'anthropicSerif normal', 'anthropicSerif Fallback normal']
+grads: []
+
+## cursor  (https://cursor.com/)  pages: home enterprise product pricing
+title: AI Coding Agent for Building Ambitious Software | Cursor
+h1: 'Grok Build'
+h1 style: CursorGothic, "CursorGothic Fallback", system-ui,  | 36px w400 lh 54px ls 0.08px none rgb(255, 255, 255)
+body p: CursorGothic, "CursorGothic Fallback", s 16px w400 lh 24px rgb(237, 236, 236)
+lede: '“It was night and day from one batch to another, adoption went from single digits to over 80%. It just spread like wildfire, all the best builders were using Cu'
+h2s: Cursor is your coding agent for building ambitious software. | Trusted every day by teams that build world-class software | The new way to build software. | Stay on the frontier | Changelog | Recent highlights | Try Cursor now. | Privacy Preference Center
+bg: rgb(20, 18, 11) / rgba(0, 0, 0, 0); top bgs: ['rgb(20, 18, 11)', 'rgb(27, 25, 19)', 'rgb(10, 10, 10)', 'rgb(74, 68, 59)']; text: ['rgb(237, 236, 236)', 'oklab(0.943853 0.00107113 0.000336707 / 0.5)', 'oklab(0.943853 0.00107113 0.000336707 / 0.6)', 'rgb(245, 78, 0)']
+cta: [('Download', 'rgb(237, 236, 236)', 'rgb(20, 18, 11)', '3.35544e+07px', 27), ('Download', 'rgb(237, 236, 236)', 'rgb(20, 18, 11)', '3.35544e+07px', 43), ('View announcement', 'rgb(38, 36, 30)', 'rgb(237, 236, 236)', '3.35544e+07px', 43), ('Reject All', 'rgb(237, 236, 236)', 'rgb(20, 18, 11)', '3.35544e+07px', 32)]
+nav: ['Skip to content', 'Cursor', 'Models', 'Product', 'Enterprise', 'Pricing', 'Resources', 'Enterprise', 'Pricing', 'Sign in', 'Contact sales', 'Download', 'Agents', 'Teams']
+footer links: 34  cols: ['Product', 'Resources', 'Company', 'Terms and Policies', 'Connect']
+libs: ['next']  counts: {'video': 2, 'canvas': 0, 'svg': 18, 'img': 19, 'sections': 18, 'animations': 4}  blur els: 0  header pos: ['sticky', 'relative', 'absolute']  pageH: 9047  hero-moving: 0.2%
+fonts: ['CursorGothic 400', 'CursorGothic Fallback normal', 'berkeleyMono 400']
+grads: ['linear-gradient(rgba(0, 0, 0, 0), color(srgb 0.0784314 0.0705882 0.0431373 / 0.2) 30%, color(srgb 0.0784314 0.0705882 0.0431373 / 0.8) 70%, ', 'linear-gradient(oklab(0.943853 0.00107113 0.000336707 / 0.05) 0%, oklab(0.943853 0.00107113 0.000336707 / 0.05) 100%), linear-gradient(rgb(2']
+
+## figure  (https://www.figure.ai/)  pages: home careers news company
+title: Figure
+h1: 'THE FUTURE OF HOME HELP IS HERE'
+h1 style: pp-neue-machina-plain, serif | 28px w400 lh 31.08px ls normal uppercase rgb(255, 255, 255)
+body p: neue-haas-grot-text, sans-serif 17px w400 lh 27.2px rgb(255, 255, 255)
+lede: 'Figure is using Helix, AI that enables it to navigate unpredictable, ever-changing home environments.'
+h2s: 
+bg: rgba(0, 0, 0, 0) / rgba(0, 0, 0, 0); top bgs: ['rgb(0, 0, 0)', 'rgba(13, 13, 13, 0.5)', 'color(srgb 1 1 1 / 0.75)', 'rgb(246, 246, 239)']; text: ['rgb(255, 255, 255)', 'rgb(12, 12, 12)', 'rgba(13, 13, 13, 0.6)', 'color(srgb 0.0470588 0.0470588 0.0470588 / 0.6)']
+cta: []
+nav: ['FIGURE 03', 'HELIX', 'INDEX', 'NEWS', 'CAREERS', 'COMPANY', 'FIGURE 03', 'HELIX', 'INDEX', 'NEWS', 'CAREERS', 'COMPANY', 'Terms & Conditions', 'Privacy Policy']
+footer links: 14  cols: ['Keep up with us']
+libs: ['next']  counts: {'video': 5, 'canvas': 0, 'svg': 12, 'img': 2, 'sections': 5, 'animations': 6}  blur els: 2  header pos: ['fixed', 'relative', 'static']  pageH: 4417  hero-moving: 69.1%
+fonts: ['pp-neue-machina-plain 400', 'neue-haas-grot-text 400', 'neue-haas-grot-text 500']
+grads: ['linear-gradient(90deg, rgba(13, 13, 13, 0), rgba(13, 13, 13, 0)), linear-gradient(90deg, rgb(12, 12, 12), rgb(12, 12, 12))', 'linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), linear-gradient(to right, rgb(12, 12, 12), rgb(12, 12, 12))']
+
+## foxglove  (https://foxglove.dev/)  pages: home product product-agents product-visualization
+title: Foxglove: Agentic data platform for Physical AI
+h1: 'The data platform for Physical AI.'
+h1 style: Soehne, system-ui, -apple-system, "system-ui", "Se | 56px w500 lh 56px ls -1.4px none rgb(255, 255, 255)
+body p: Soehne, system-ui, -apple-system, "syste 18px w400 lh 27px rgb(193, 199, 205)
+lede: 'Extensible building blocks and AI agents that take your robotics data from the first log to a curated dataset.'
+h2s: One platform for the robot data loop. Capture data from the field, find out what went wron | Capture data from real-world robots | Find out what went wrong | Find every instance of a failure | Trusted by | Take action on your robotics data.
+All in one platform. | Enterprise-ready foundations for robot data. | Robotics teams that build with Foxglove. | Frequently asked questions. | Start building with Foxglove.
+bg: rgb(242, 244, 248) / rgba(0, 0, 0, 0); top bgs: ['rgb(18, 22, 25)', 'rgb(0, 0, 0)', 'rgb(33, 39, 42)', 'rgb(52, 58, 63)']; text: ['rgb(162, 169, 176)', 'rgb(221, 225, 230)', 'rgb(255, 255, 255)', 'rgb(193, 199, 205)']
+cta: [('Get Started', 'rgb(102, 79, 255)', 'rgb(255, 255, 255)', '4px', 36), ('Get started', 'rgb(102, 79, 255)', 'rgb(255, 255, 255)', '4px', 40), ('Request a demo', 'rgb(28, 15, 48)', 'rgb(255, 255, 255)', '4px', 40)]
+nav: ['Pricing', 'Docs', 'Sign In', 'Get Started', 'Compliance', 'Access control', 'Docs', 'API Reference', 'Changelog', 'Status', 'Integrations', 'Extensibility', 'MCAP', 'Customers']
+footer links: 40  cols: []
+libs: []  counts: {'video': 5, 'canvas': 0, 'svg': 176, 'img': 57, 'sections': 11, 'animations': 5}  blur els: 15  header pos: ['sticky', 'static', 'static']  pageH: 9498  hero-moving: 0.1%
+fonts: ['Soehne 400', 'Soehne 500', 'Soehne Mono Buch 400', 'Inter 400', 'Inter 600', 'IBM Plex Mono 400', 'IBM Plex Mono 600']
+grads: ['linear-gradient(to top in oklab, rgb(180, 163, 249) 0%, rgb(147, 122, 246) 12%, rgb(18, 22, 25) 70%)', 'linear-gradient(oklab(0 0 0 / 0.4) 0%, oklab(0 0 0 / 0.4) 100%)']
+
+## kepler-site  (http://localhost:3000/)  pages: home 
+title: Kepler: The IDE for Physical AI
+h1: 'The IDE for physical AI.'
+h1 style: Archivo, "Archivo Fallback", ui-sans-serif, system | 52px w400 lh 57.2px ls -2px none rgb(230, 228, 221)
+body p: Archivo, "Archivo Fallback", ui-sans-ser 17px w400 lh 29.75px rgb(230, 228, 221)
+lede: 'Software engineers live in Cursor. Engineers building physical systems do not have their equivalent. The work is spread across an editor, a simulator, a data pi'
+h2s: 
+bg: rgb(12, 11, 9) / rgb(12, 11, 9); top bgs: ['rgb(245, 78, 0)']; text: ['rgb(107, 103, 98)', 'rgb(230, 228, 221)', 'rgb(255, 255, 255)']
+cta: [('Join the waitlist →', 'rgb(245, 78, 0)', 'rgb(255, 255, 255)', '8px', 44)]
+nav: ['Apply', 'Updates', 'Blog', 'Contact']
+footer links: 4  cols: []
+libs: ['next']  counts: {'video': 0, 'canvas': 1, 'svg': 0, 'img': 1, 'sections': 0, 'animations': 0}  blur els: 0  header pos: ['static', 'static']  pageH: 1180  hero-moving: 0.0%
+fonts: ['Archivo 100 900', 'Archivo Fallback normal']
+grads: []
+
+## linear  (https://linear.app/)  pages: home customers docs pricing
+title: Linear – The system for product development
+h1: 'The product development\nsystem for teams and agents\nThe product development system for teams and agents'
+h1 style: "Inter Variable", "SF Pro Display", -apple-system, | 64px w510 lh 64px ls -1.408px none rgb(247, 248, 248)
+body p: "Inter Variable", "SF Pro Display", -app 15px w400 lh 24px rgb(138, 143, 152)
+lede: 'Purpose-built for planning and building products. Designed for the AI era.'
+h2s: A new species of product tool. Purpose-built for modern teams with AI workflows at its cor | Intake
+and integrations | Planning
+and monitoring | AI and
+automations | Build, review,
+and ship | Changelog | Built for the future. Available today.
+bg: rgb(8, 9, 10) / rgb(8, 9, 10); top bgs: ['rgb(8, 9, 10)', 'rgb(15, 16, 17)', 'rgb(9, 10, 11)', 'rgb(16, 17, 18)']; text: ['rgb(138, 143, 152)', 'rgb(98, 102, 109)', 'rgb(208, 214, 224)', 'rgb(226, 228, 231)']
+cta: [('Skip to content →', 'rgb(94, 106, 210)', 'rgb(255, 255, 255)', '0px', 32), ('Sign up', 'rgb(229, 229, 230)', 'rgb(8, 9, 10)', '9999px', 32), ('Faster app launch', 'rgba(255, 255, 255, 0.04)', 'rgb(208, 214, 224)', '8px', 28)]
+nav: ['Customers', 'Pricing', 'Now', 'Contact', 'Docs', 'Open app', 'Log in', 'Sign up']
+footer links: 46  cols: ['Product', 'Features', 'Company', 'Resources', 'Connect', 'Legal']
+libs: ['next']  counts: {'video': 0, 'canvas': 0, 'svg': 228, 'img': 39, 'sections': 8, 'animations': 86}  blur els: 1  header pos: ['fixed', 'static', 'relative']  pageH: 9990  hero-moving: 6.0%
+fonts: ['Inter Variable 100 900', 'Berkeley Mono 100 900']
+grads: ['linear-gradient(rgba(11, 11, 11, 0.8) 0%, oklab(0.149576 0.00000680983 0.00000298768 / 0.761905) 100%)', 'radial-gradient(52.53% 57.5% at 50% 100%, rgba(8, 9, 10, 0) 0%, rgba(8, 9, 10, 0.5) 100%), linear-gradient(rgb(8, 9, 10) 10%, rgb(208, 214, ']
+
+## mistral  (https://mistral.ai/)  pages: home research our-method products
+title: Mistral | #1 in Sovereign AI: Frontier Open Models You Own
+h1: 'Mistral is #1 in Sovereign AI.'
+h1 style: Inter, sans-serif | 16px w400 lh 24px ls normal none rgb(250, 250, 244)
+body p: Inter, sans-serif 16px w400 lh 24px rgb(242, 241, 232)
+lede: 'Start with Mistral’s frontier and specialist open-weight models. Use them as they are, or make them specific to your organization.'
+h2s: Mistral lets you decide
+how AI works in your organization. | See Sovereign AI at work. | Go deeper.
+bg: rgb(16, 16, 19) / rgba(0, 0, 0, 0); top bgs: ['rgb(16, 16, 19)', 'rgb(26, 26, 30)', 'rgb(255, 82, 41)', 'rgb(255, 130, 4)']; text: ['rgb(250, 250, 244)', 'rgb(255, 255, 255)', 'rgb(161, 161, 170)', 'rgb(242, 241, 232)']
+cta: [('Get in touch', 'rgba(249, 249, 251, 0.05)', 'rgb(250, 250, 244)', '6px', 40), ('Try Vibe', 'rgb(241, 241, 243)', 'rgb(26, 26, 30)', '6px', 40), ('Start building', 'rgb(16, 16, 19)', 'rgb(255, 255, 255)', '0px', 48)]
+nav: ['Get in touch', 'Research', 'Get in touch', 'Try Vibe', 'Why Sovereign AI', 'Products', 'Method', 'Sovereign AI in practice', 'Inference', 'Compute', 'Energy & utilities', 'Manufacturing', 'Financial services', 'Public sector']
+footer links: 21  cols: ['Build with us', 'Dive deeper', 'Company']
+libs: []  counts: {'video': 0, 'canvas': 0, 'svg': 144, 'img': 112, 'sections': 7, 'animations': 1}  blur els: 0  header pos: ['fixed', 'static', 'static']  pageH: 6274  hero-moving: 3.3%
+fonts: ['ALTMistral 500', 'ALTMistral 600', 'Inter 100 900', 'Axeptio CJK Fallback 100 900', 'Axeptio Inter 100', 'Axeptio Source Sans 3 400', 'Axeptio Source Sans 3 500', 'Axeptio Source Sans 3 600']
+grads: []
+
+## openai  (https://openai.com/)  pages: home research-index about
+title: OpenAI | Research & Deployment
+h1: None
+h1 style:  | None wNone lh None ls None  None
+body p: "OpenAI Sans", "OpenAI Sans Variable Scr 18px w500 lh 23.76px rgb(255, 255, 255)
+lede: 'Measuring AI progress on the tasks that matter in everyday life'
+h2s: Our latest Daybreak announcements | Recent news | Stories | Latest research | OpenAI for business | Get started with ChatGPT
+bg: rgb(0, 0, 0) / rgba(0, 0, 0, 0); top bgs: ['rgba(255, 255, 255, 0.2)', 'rgba(255, 255, 255, 0.12)', 'rgb(0, 0, 0)', 'rgb(31, 31, 31)']; text: ['rgb(255, 255, 255)', 'rgba(255, 255, 255, 0.6)', 'rgb(0, 0, 0)']
+cta: [('Skip to main content', 'rgba(255, 255, 255, 0.12)', 'rgb(255, 255, 255)', '40px', 29), ('Talk to us', 'rgba(255, 255, 255, 0.12)', 'rgb(255, 255, 255)', '40px', 36), ('Try ChatGPT\n(opens in ', 'rgb(255, 255, 255)', 'rgb(0, 0, 0)', '40px', 36)]
+nav: ['Skip to main content', 'Research', 'Business', 'Developers', 'Company', 'Talk to us']
+footer links: 54  cols: []
+libs: ['next']  counts: {'video': 0, 'canvas': 0, 'svg': 39, 'img': 20, 'sections': 0, 'animations': 0}  blur els: 3  header pos: ['static', 'fixed', 'absolute']  pageH: 6365  hero-moving: 0.0%
+fonts: ['OpenAI Sans 400', 'OpenAI Sans 500', 'OpenAI Sans 600']
+grads: []
+
+## perplexity  (https://www.perplexity.ai/)  pages: home 
+title: Perplexity
+h1: 'What do you want to know?\nWhat should we work on?\nWhat do you want to know?'
+h1 style: pplxSans, ui-sans-serif, system-ui, -apple-system, | 26px w350 lh 39px ls normal none rgb(219, 222, 227)
+body p: pplxSans, ui-sans-serif, system-ui, -app 16px w350 lh 24px rgb(255, 255, 255)
+lede: 'We and our partners use cookies, pixels, SDKs, APIs, and server-to-server integrations. Perplexity does not use these technologies to sell third party ads on ou'
+h2s: Teammates | Projects | Sessions | Cookie Policy
+bg: color(srgb 0.0823529 0.0901961 0.105882) / rgb(16, 14, 18); top bgs: ['color(srgb 0.0823529 0.0901961 0.105882)', 'rgb(21, 23, 27)', 'rgb(1, 106, 113)', 'rgb(8, 31, 34)']; text: ['rgb(219, 222, 227)', 'color(srgb 0.858824 0.870588 0.890196 / 0.65)', 'color(srgb 0.858824 0.870588 0.890196 / 0.5)', 'rgb(255, 255, 255)']
+cta: [('Create new teammate', 'color(srgb 0.858824 0.870588 0.890196 / 0.06)', 'rgb(219, 222, 227)', '8px', 32), ('Got it', 'color(srgb 0.858824 0.870588 0.890196)', 'rgb(21, 23, 27)', '8px', 32), ('Decline optional', 'color(srgb 0.858824 0.870588 0.890196 / 0.06)', 'rgb(219, 222, 227)', '8px', 32)]
+nav: ['New session', 'Automations', 'Artifacts', 'Plugins']
+footer links: 0  cols: []
+libs: ['spline']  counts: {'video': 0, 'canvas': 3, 'svg': 36, 'img': 1, 'sections': 3, 'animations': 0}  blur els: 0  header pos: ['static', 'static', 'relative']  pageH: 900  hero-moving: 0.0%
+fonts: ['pplxSans 300 900']
+grads: ['linear-gradient(rgb(21, 23, 27), rgba(0, 0, 0, 0))', 'linear-gradient(color(srgb 0.858824 0.870588 0.890196 / 0.05), color(srgb 0.858824 0.870588 0.890196 / 0.05))']
+
+## pi  (https://www.pi.website/)  pages: home 
+title: Physical Intelligence (π)
+h1: None
+h1 style:  | None wNone lh None ls None  None
+body p: ui-monospace, SFMono-Regular, Menlo, Mon 14px w400 lh 20px rgb(0, 0, 0)
+lede: 'Physical Intelligence is bringing general-purpose AI into the physical world. We are a group of engineers, scientists, roboticists, and company builders develop'
+h2s: 
+bg: rgb(245, 244, 239) / rgba(0, 0, 0, 0); top bgs: ['rgb(255, 255, 255)', 'rgba(255, 255, 255, 0.6)', 'rgb(17, 24, 39)']; text: ['rgb(0, 0, 0)', 'rgb(104, 104, 104)', 'rgb(89, 89, 89)']
+cta: []
+nav: ['Physical Intelligence (π)', 'Home', 'Research', 'Join Us']
+footer links: 0  cols: []
+libs: ['next']  counts: {'video': 0, 'canvas': 0, 'svg': 0, 'img': 0, 'sections': 0, 'animations': 0}  blur els: 0  header pos: ['static']  pageH: 2033  hero-moving: 0.0%
+fonts: ['signifier 400']
+grads: []
+
+## raycast  (https://www.raycast.com/)  pages: home 
+title: Raycast - Your shortcut to everything
+h1: 'Your shortcut to everything.'
+h1 style: Inter, "Inter Fallback", sans-serif | 64px w600 lh 64px ls -1.28px none rgb(255, 255, 255)
+body p: Inter, "Inter Fallback", sans-serif 18px w400 lh normal rgb(255, 255, 255)
+lede: 'A collection of powerful productivity tools all within an extendable launcher. Fast, ergonomic and reliable.'
+h2s: Take shortcuts, not detours. | It’s not about saving time. | There’s an extension for that. | Meet your new virtual assistant | Built for professionals like you. | Don't repeat yourself. | Task list | Stay in the loop. | Take the short way.
+bg: rgb(7, 8, 10) / rgba(0, 0, 0, 0); top bgs: ['rgb(7, 8, 10)', 'rgba(255, 255, 255, 0.02)', 'rgba(0, 0, 0, 0.44)', 'rgba(158, 190, 215, 0.1)']; text: ['rgb(255, 255, 255)', 'rgb(156, 156, 157)', 'rgba(255, 255, 255, 0.6)', 'rgb(106, 107, 108)']
+cta: [('Download', 'rgb(230, 230, 230)', 'rgb(47, 48, 49)', '8px', 36), ('Download for Mac', 'rgb(230, 230, 230)', 'rgb(47, 48, 49)', '8px', 36)]
+nav: []
+footer links: 0  cols: []
+libs: ['next']  counts: {'video': 0, 'canvas': 1, 'svg': 195, 'img': 124, 'sections': 0, 'animations': 38}  blur els: 39  header pos: ['absolute', 'static', 'static']  pageH: 16028  hero-moving: 15.7%
+fonts: ['Inter 100 900', 'Inter Fallback normal', 'GeistMono 100 900', 'jetBrainsMono 100 800', 'jetBrainsMono Fallback normal']
+grads: ['linear-gradient(137deg, rgba(17, 18, 20, 0.75) 4.87%, rgba(12, 13, 15, 0.9) 75.88%)', 'conic-gradient(from 100deg at 41.0586px 15px, rgba(0, 0, 0, 0) 0%, rgb(236, 165, 167) 20%, rgba(0, 0, 0, 0) 25%), none']
+
+## rerun  (https://rerun.com/)  pages: home docs-logging-and-ingestion docs-query-and-transform docs-train
+title: Rerun | Build on robotics native foundations
+h1: 'Build on robotics native foundations'
+h1 style: Geist, ui-sans-serif, system-ui, -apple-system, "S | 48px w400 lh 48px ls -0.96px none rgb(255, 255, 255)
+body p: Geist, ui-sans-serif, system-ui, -apple- 13px w400 lh 19.5px rgb(153, 153, 153)
+lede: 'The fastest way to get started is with a quick start guide for C++, Python or Rust. If you are looking for other language support, search for an open issue on G'
+h2s: Getting Started | Troubleshooting | Examples | Archetypes | SCALING WITH RERUN DB | BUILDING WITH RERUN SDK | Build with
+Rerun SDK | Scale with
+Rerun DB | Rerun SDK in action | Scaling with Rerun DB
+bg: rgb(0, 0, 0) / rgba(0, 0, 0, 0); top bgs: ['rgb(0, 0, 0)', 'rgb(10, 10, 10)', 'color(srgb 1 1 1 / 0.04)', 'color(srgb 1 1 1 / 0.15)']; text: ['color(srgb 0.58 0.58 0.58)', 'rgb(255, 255, 255)', 'color(srgb 0.92 0.92 0.92)', 'rgb(153, 153, 153)']
+cta: [('Skip to content', 'rgb(255, 255, 255)', 'rgb(0, 0, 0)', '12px', 37), ('Try in browser', 'rgb(0, 0, 0)', 'rgb(255, 255, 255)', '999px', 38), ('Get started', 'rgb(255, 255, 255)', 'rgb(0, 0, 0)', '999px', 42), ('Book a demo', 'rgb(0, 0, 0)', 'rgb(255, 255, 255)', '999px', 42)]
+nav: ['Home', 'Examples', 'Docs', 'Blog', 'Try in browser', 'Home', 'Logging and Chunk Processing', 'Query', 'Training Dataloader', 'Visualization', 'Examples', 'Docs', 'Blog', 'Company']
+footer links: 27  cols: ['Sign up for updates', 'PRODUCT', 'DEVELOPERS', 'COMMUNITY', 'COMPANY']
+libs: []  counts: {'video': 13, 'canvas': 4, 'svg': 264, 'img': 12, 'sections': 8, 'animations': 335}  blur els: 0  header pos: ['sticky', 'static', 'static']  pageH: 5477  hero-moving: 5.7%
+fonts: ['Geist 100 900', 'Geist Mono 100 900']
+grads: ['repeating-linear-gradient(90deg, color(srgb 1 1 1 / 0.34) 0px, color(srgb 1 1 1 / 0.34) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 3px)', 'repeating-linear-gradient(90deg, color(srgb 1 1 1 / 0.34) 0px, color(srgb 1 1 1 / 0.34) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 7px)']
+
+## resend  (https://resend.com/)  pages: home pricing
+title: Resend · Email for developers
+h1: 'Email for\ndevelopers'
+h1 style: domaine, ui-sans-serif, system-ui, sans-serif, "Ap | 96px w400 lh 96px ls -0.96px none rgb(240, 240, 240)
+body p: "Inter Website", ui-sans-serif, system-u 18px w400 lh 27px rgb(161, 164, 165)
+lede: 'The best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.'
+h2s: Integrate tonight | First-class
+developer experience | Test mode | Modular webhooks | Full email control through MCP | Write using a delightful editor | Go beyond editing | Contact management | Broadcast analytics | Develop emails using React
+bg: rgb(0, 0, 0) / rgba(0, 0, 0, 0); top bgs: ['rgb(0, 0, 0)', 'rgb(255, 255, 255)', 'rgba(214, 235, 253, 0.19)', 'oklab(0.999994 0.0000455678 0.0000200868 / 0.05)']; text: ['rgb(160, 160, 160)', 'rgb(161, 164, 165)', 'rgb(67, 74, 77)', 'rgba(241, 247, 254, 0.71)']
+cta: []
+nav: ['Pricing', 'Log in', 'Get started']
+footer links: 2  cols: []
+libs: ['spline', 'next']  counts: {'video': 5, 'canvas': 1, 'svg': 128, 'img': 73, 'sections': 13, 'animations': 10}  blur els: 4  header pos: ['sticky', 'relative', 'static']  pageH: 13385  hero-moving: 1.2%
+fonts: ['aBCFavorit 400', 'aBCFavorit 500', 'domaine 400', 'Inter Website 100 900', 'Commit Mono Website 400']
+grads: ['linear-gradient(104deg, rgba(253, 253, 253, 0.05) 5%, rgba(240, 240, 228, 0.1) 100%)', 'linear-gradient(to right bottom, rgb(255, 255, 255) 30%, rgba(255, 255, 255, 0.5))']
+
+## runway  (https://runway.com/)  pages: home product-robotics product
+title: Runway | Intelligent tools for scaling content and teams.
+h1: 'Intelligent tools for scaling\ncontent and teams.'
+h1 style: abcNormal, "abcNormal Fallback" | 56px w400 lh 61.6px ls -0.84px none rgb(255, 255, 255)
+body p: abcNormal, "abcNormal Fallback" 13px w400 lh 16.9px rgb(124, 124, 124)
+lede: "Access the world's best image, video, audio, editing and language models in one place."
+h2s: The complete creative toolkit | The AI media platform for developers | Praxis-1 is now available | Building AI to simulate the world | The creative platform for enterprise teams | Three platforms built on-top of the same Real-World Intelligence models
+bg: rgba(0, 0, 0, 0) / rgb(255, 255, 255); top bgs: ['rgb(12, 12, 12)', 'rgb(255, 255, 255)', 'rgba(0, 0, 0, 0.2)', 'rgba(255, 255, 255, 0.95)']; text: ['rgb(255, 255, 255)', 'rgb(64, 64, 64)', 'rgb(12, 12, 12)', 'rgb(26, 26, 26)']
+cta: [('Enterprise Sales', 'rgb(238, 241, 245)', 'rgb(26, 26, 26)', '6px', 32), ('Login', 'rgb(238, 241, 245)', 'rgb(26, 26, 26)', '6px', 32), ('Try Runway', 'rgb(38, 38, 38)', 'rgb(255, 255, 255)', '6px', 32), ('Contact sales', 'rgba(247, 247, 247, 0.05)', 'rgb(255, 255, 255)', '4px', 28)]
+nav: ['Creative', 'Dev', 'Robotics', 'Research', 'Resources', 'Enterprise', 'Pricing', 'AgentYour 24/7 creative agent', 'iOS app↗', 'Android app↗', 'PricingUsage-based', 'Documentation↗', 'Overview', 'Announcement']
+footer links: 70  cols: []
+libs: ['next']  counts: {'video': 1, 'canvas': 0, 'svg': 61, 'img': 16, 'sections': 8, 'animations': 0}  blur els: 3  header pos: ['fixed', 'static']  pageH: 5123  hero-moving: 27.2%
+fonts: ['abcNormal 400', 'abcNormal 500', 'abcNormal 600']
+grads: ['linear-gradient(to right, rgb(255, 255, 255), rgba(0, 0, 0, 0))', 'linear-gradient(to left, rgb(255, 255, 255), rgba(0, 0, 0, 0))']
+
+## skild  (https://www.skild.ai/)  pages: home 
+title: Skild AI — General Purpose Robotic Intelligence
+h1: 'Our Valued Funding Partners.'
+h1 style: geist, "geist Fallback" | 56px w400 lh 64px ls normal none rgb(255, 255, 255)
+body p: geist, "geist Fallback" 20px w300 lh 28px rgb(0, 0, 0)
+lede: 'Most AI today exists solely in cyberspace. Physical reality is far more information rich, and automating physical tasks offers immense returns. We are building '
+h2s: Bringing AI into the physical world | Physical AI should be omni-bodied. | An AI that truly
+understands the physical
+world should not be limited
+by robot or task typ | At Skild, we believe in
+tackling the robotics problem
+in its full generality. | We are building a
+unified, omni-bodied
+brain to control any
+robot for any task. | Security/Inspection Robot Platform | Mobile Manipulation Platform | Autonomous Packing | Skild Brain in Action
+bg: rgb(255, 255, 255) / rgba(0, 0, 0, 0); top bgs: ['rgb(255, 255, 255)', 'rgb(0, 0, 0)', 'rgb(26, 26, 26)', 'rgb(27, 43, 40)']; text: ['rgb(0, 0, 0)', 'rgb(255, 255, 255)', 'rgb(254, 254, 254)', 'rgb(45, 45, 45)']
+cta: []
+nav: ['Blogs', 'Careers', 'Twitter', 'LinkedIn', 'Instagram']
+footer links: 7  cols: ['Reach us at', 'Company', 'Follow us', 'Reach us at']
+libs: ['lenis', 'next']  counts: {'video': 4, 'canvas': 0, 'svg': 7, 'img': 40, 'sections': 5, 'animations': 0}  blur els: 0  header pos: ['static', 'static', 'static']  pageH: 7278  hero-moving: 0.2%
+fonts: ['geist normal', 'geist Fallback normal', 'Geist 100 900', 'GeistMono 100 900', 'GeistSans 100 900']
+grads: ['linear-gradient(to right, rgb(0, 0, 0), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0))', 'linear-gradient(to left, rgb(0, 0, 0), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0))']
+
+## spacex  (https://www.spacex.com/)  pages: home 
+title: SpaceX
+h1: None
+h1 style:  | None wNone lh None ls None  None
+body p: D-DIN 16px w400 lh 24px rgb(240, 240, 250)
+lede: 'SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not.'
+h2s: MAKING LIFE MULTIPLANETARY | REVOLUTIONIZING SPACE TECHNOLOGY | WORLD’S LEADING LAUNCH SERVICE PROVIDER | ADVANCING HUMAN SPACEFLIGHT | DELIVERING HIGH-SPEED INTERNET FROM SPACE | DEVELOPING ORBITAL AI COMPUTE
+bg: rgb(0, 0, 0) / rgba(0, 0, 0, 0); top bgs: ['rgb(0, 0, 0)', 'rgba(0, 0, 0, 0.5)', 'rgba(240, 240, 250, 0.1)', 'rgba(255, 255, 255, 0.25)']; text: ['rgba(240, 240, 250, 0.9)', 'rgb(240, 240, 250)', 'rgba(240, 240, 250, 0.8)']
+cta: [('EXPLORE', 'rgba(0, 0, 0, 0.5)', 'rgb(240, 240, 250)', '4px', 50)]
+nav: ['DRAGON', 'FALCON 9', 'FALCON HEAVY', 'STARFALL', 'STARSHIP', 'OVERVIEW', 'SPACE STATION', 'EARTH ORBIT', 'THE MOON', 'MARS & BEYOND', 'STARLINK', 'STARSHIELD', 'GROK', 'STARMIND']
+footer links: 6  cols: []
+libs: []  counts: {'video': 2, 'canvas': 0, 'svg': 13, 'img': 6, 'sections': 0, 'animations': 0}  blur els: 1  header pos: ['static', 'fixed', 'absolute']  pageH: 5718  hero-moving: 0.0%
+fonts: ['D-DIN 400', 'D-DIN-Bold 400']
+grads: ['linear-gradient(rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 95%)', 'linear-gradient(rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%)']
+
+## stripe  (https://stripe.com/)  pages: home products enterprise pricing
+title: Stripe | Financial Infrastructure to Grow Your Revenue
+h1: 'Financial infrastructure to grow your revenue. Accept payments, handle business banking,1 and implement custom revenue models—from your first transaction to you'
+h1 style: sohne-var, "SF Pro Display", sans-serif | 48px w300 lh 55.2px ls -0.96px none rgb(129, 184, 26)
+body p: sohne-var, "SF Pro Display", sans-serif 32px w300 lh 35.2px rgb(100, 116, 141)
+lede: 'Grow your business with a comprehensive set of payments and financial tools\u2060—\u2060designed to work individually or together.'
+h2s: Flexible solutions for every business model. | The backbone of global commerce | Powering businesses of all sizes. | Reliable, extensible infrastructure for every stack. | What’s happening
+bg: rgba(0, 0, 0, 0) / rgba(0, 0, 0, 0); top bgs: ['rgb(255, 255, 255)', 'rgb(248, 250, 253)', 'rgb(229, 237, 245)', 'rgb(13, 23, 56)']; text: ['rgb(6, 27, 49)', 'rgb(80, 97, 122)', 'rgb(100, 116, 141)', 'rgb(255, 255, 255)']
+cta: [('Contact sales', 'rgb(83, 58, 253)', 'rgb(255, 255, 255)', '4px', 40), ('Get started', 'rgb(83, 58, 253)', 'rgb(255, 255, 255)', '4px', 48), ('Sign up with Google', 'rgba(255, 255, 255, 0.65)', 'rgb(83, 58, 253)', '4px', 48)]
+nav: ['Pricing', 'Sign in', 'Start now', 'Contact sales', 'Sign in\nSign in', 'Contact sales', 'Stripe for enterprises', 'Stripe for startups', 'Stripe for platforms']
+footer links: 89  cols: ['Products and pricing', 'Solutions', 'Developers', 'Resources', 'Company', 'Support']
+libs: ['next']  counts: {'video': 0, 'canvas': 12, 'svg': 270, 'img': 42, 'sections': 16, 'animations': 104}  blur els: 3  header pos: ['relative', 'relative', 'absolute']  pageH: 15000  hero-moving: 2.0%
+fonts: ['sohne-var 1 1000', 'SourceCodePro 500']
+grads: ['linear-gradient(rgba(255, 255, 255, 0), rgb(255, 255, 255) 20%, rgba(255, 255, 255, 0.8))', 'radial-gradient(circle, rgb(127, 125, 252), rgb(244, 75, 204) 33%, rgb(229, 237, 245) 66%)']
+
+## supabase  (https://supabase.com/)  pages: home docs pricing
+title: Supabase | The Postgres Development Platform
+h1: 'Build in a weekend\nScale to millions'
+h1 style: Manrope, "Manrope Fallback", system-ui, "Helvetica | 46px w500 lh 46px ls normal none oklch(0.95 0.00275 157.5)
+body p: Inter, "Inter Fallback", system-ui, "Hel 16px w450 lh 24px oklch(0.684 0.00275 157.5)
+lede: 'Start your project with a Postgres database. Add Authentication, Data APIs, Edge Functions, Realtime Data, Storage, and Vector embeddings.'
+h2s: Postgres Database | Authentication | Edge Functions | Storage | Realtime | Vector | Data APIs | Open source from day one | Build in a weekend, scale to millions | Footer
+bg: oklch(0.19 0.0025 157.5) / rgba(0, 0, 0, 0); top bgs: ['oklch(0.215 0.0025 157.5)', 'oklch(0.19 0.0025 157.5)', 'oklab(0.19 -0.0023097 0.000956709 / 0.95)', 'oklab(0.684 -0.00254067 0.00105238 / 0.1)']; text: ['oklch(0.95 0.00275 157.5)', 'oklch(0.684 0.00275 157.5)', 'rgb(255, 255, 255)', 'rgb(62, 207, 142)']
+cta: [('Skip to content', 'oklch(0.95 0.00275 157.5 / 0.0328947)', 'oklch(0.95 0.00275 157.5)', '8px', 26), ('Sign in', 'oklch(0.95 0.00275 157.5 / 0.0328947)', 'oklch(0.95 0.00275 157.5)', '8px', 26), ('Start your project', 'oklch(0.43627 0.11 157.5)', 'oklch(0.95 0.00275 157.5)', '8px', 26), ('Start your project', 'oklch(0.43627 0.11 157.5)', 'oklch(0.95 0.00275 157.5)', '9.29231px', 38)]
+nav: ['Pricing', 'Docs', 'Blog', '115.9K', 'Sign in', 'Start your project', 'Dashboard', 'Pricing', 'Docs', 'Blog', 'Start your project', 'Request a demo']
+footer links: 68  cols: ['Footer', 'Product', 'Solutions', 'Resources', 'Developers', 'Community', 'Company']
+libs: ['next']  counts: {'video': 1, 'canvas': 0, 'svg': 162, 'img': 83, 'sections': 10, 'animations': 45}  blur els: 1  header pos: ['relative', 'static', 'fixed']  pageH: 7747  hero-moving: 0.0%
+fonts: ['Inter 100 900', 'Inter Fallback normal', 'Manrope 200 800', 'Manrope Fallback normal', 'Source Code Pro 200 900', 'Source Code Pro Fallback normal']
+grads: ['linear-gradient(rgba(255, 255, 255, 0.016), rgba(0, 0, 0, 0.01))', 'linear-gradient(rgba(255, 255, 255, 0.016), rgba(0, 0, 0, 0.01))']
+
+## tesla-optimus  (https://www.tesla.com/AI)  pages: home 
+title: Access Denied
+h1: 'Access Denied'
+h1 style: Times | 32px w700 lh normal ls normal none rgb(0, 0, 0)
+body p:  None wNone lh None None
+lede: ''
+h2s: 
+bg: rgba(0, 0, 0, 0) / rgba(0, 0, 0, 0); top bgs: []; text: ['rgb(0, 0, 0)']
+cta: []
+nav: []
+footer links: 0  cols: []
+libs: []  counts: {'video': 0, 'canvas': 0, 'svg': 0, 'img': 0, 'sections': 0, 'animations': 0}  blur els: 0  header pos: []  pageH: 900  hero-moving: 0.0%
+fonts: []
+grads: []
+
+## vercel  (https://vercel.com/)  pages: home products-previews products-observability
+title: Agentic Infrastructure - Vercel
+h1: 'Agentic Infrastructure'
+h1 style: GeistSans, "GeistSans Fallback" | 64px w400 lh 64px ls -3.84px none rgb(237, 237, 237)
+body p: "Geist Mono", ui-monospace, SFMono-Regul 16px w400 lh 24px rgb(161, 161, 161)
+lede: 'To ship apps and agentsFor coding agentsFor coding agents to ship apps and agents automated by agents.'
+h2s: Build agents on infrastructure that thinks like them | Ship apps that scale from zero to millions instantly
+bg: rgb(0, 0, 0) / rgb(0, 0, 0); top bgs: ['rgb(0, 0, 0)', 'rgb(10, 10, 10)', 'oklab(0 0 0 / 0.5)', 'lab(0 0 0)']; text: ['rgb(237, 237, 237)', 'rgb(161, 161, 161)', 'rgb(10, 10, 10)', 'lab(100 0 0)']
+cta: [('Get a Demo', 'rgb(10, 10, 10)', 'rgb(237, 237, 237)', '6px', 32), ('Log In', 'rgb(10, 10, 10)', 'rgb(237, 237, 237)', '6px', 32), ('Sign Up', 'rgb(237, 237, 237)', 'rgb(10, 10, 10)', '6px', 32), ('Deploy now', 'rgb(237, 237, 237)', 'rgb(10, 10, 10)', '3.35544e+07px', 40)]
+nav: ['Enterprise', 'Pricing', 'Get a Demo', 'Log In', 'Sign Up', 'Dashboard', 'Deploy now', 'Talk to sales']
+footer links: 82  cols: []
+libs: ['next']  counts: {'video': 0, 'canvas': 1, 'svg': 46, 'img': 23, 'sections': 10, 'animations': 0}  blur els: 0  header pos: ['sticky', 'fixed', 'static']  pageH: 5333  hero-moving: 0.0%
+fonts: ['Geist Mono 100 900', 'GeistSans 100 900']
+grads: ['linear-gradient(to top in oklab, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%)', 'linear-gradient(to top in oklab, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%)']
+
+## warp  (https://www.warp.dev/)  pages: home customers research enterprise
+title: Warp — Open Infrastructure for Cloud Software Factories
+h1: 'The software factory infrastructure platform'
+h1 style: azeretSemiMono, "azeretSemiMono Fallback", "Azeret | 54px w400 lh 63.72px ls normal none rgb(26, 21, 34)
+body p: Matter, system-ui, sans-serif 14px w400 lh 21px lab(96.5815 -2.55355 -2.46191)
+lede: 'Factory Blueprints - Define, visualize, and iterate on how work flows through your software factory. Learn more →'
+h2s: Define how your organization builds software. | Your software factory, defined in code. | Beyond CI/CD to automating the whole SDLC | Baked-in measurement and self-improvement | Cutting our cost per PR from $80 to $30 | Warp is enterprise ready | Open at every layer | Control your coding agent chaos | Agents prove their work with computer use | Use Warp everywhere
+bg: rgba(0, 0, 0, 0) / oklch(0.992495 0.00178735 220); top bgs: ['rgb(255, 255, 255)', 'rgb(251, 249, 254)', 'rgb(246, 245, 251)', 'rgb(222, 222, 222)']; text: ['rgba(26, 21, 34, 0.2)', 'rgb(26, 21, 34)', 'rgb(255, 255, 255)', 'rgb(42, 30, 255)']
+cta: [('BOOK A DEMO', 'rgb(237, 248, 114)', 'rgb(0, 0, 0)', '999px', 31), ('request early access', 'rgb(26, 21, 34)', 'rgb(255, 255, 255)', '4px', 32), ('download warp terminal', 'rgb(255, 255, 255)', 'rgb(26, 21, 34)', '4px', 32)]
+nav: ['PRICING', 'BOOK A DEMO', 'Get Started', 'Download', 'Pricing', 'Enterprise', 'Changelog', 'Docs', 'Open Source', 'Status', 'Blog', 'Learn', 'FAQ', 'Community']
+footer links: 32  cols: ['Product', 'Resources', 'Company', 'Legal', 'Connect']
+libs: ['next']  counts: {'video': 0, 'canvas': 1, 'svg': 118, 'img': 96, 'sections': 18, 'animations': 9}  blur els: 0  header pos: ['sticky', 'static', 'static']  pageH: 9899  hero-moving: 0.1%
+fonts: ['Azeret Mono 400', 'azeretSemiMono 400', 'azeretSemiMono 500', 'azeretSemiMono Fallback normal', 'Matter 400', 'Matter 500', 'Hack 400', 'Agent CLI JetBrains Mono 400']
+grads: ['radial-gradient(circle at 1px 1px, rgba(26, 21, 34, 0.07) 1px, rgba(0, 0, 0, 0) 0px)', 'radial-gradient(circle, rgba(26, 21, 34, 0.06) 1px, rgba(0, 0, 0, 0) 1px)']
+
+## xai  (https://spacexsi.com/)  pages: home enterprise company
+title: SpaceX Super Intelligence
+h1: 'Frontier AI models\nfor everything you build.'
+h1 style: "Greek Tau", xVf, "xVf Fallback" | 32px w500 lh 40px ls normal none rgb(255, 255, 255)
+body p: "Greek Tau", xVf, "xVf Fallback" 13px w400 lh 21.125px oklab(0.999994 0.0000455678 0.0000200868 / 0.55)
+lede: 'Essential cookies keep the site working and stay on. Optional cookies help with performance and advertising — accept, reject, or manage them. Learn more in our '
+h2s: Super intelligence. For every kind of work. | Shipping the frontier. | Super intelligence at unprecedented scale. | Grok for your organization. | Choose how to get started. | Privacy Preference Center
+bg: rgb(0, 0, 0) / rgba(0, 0, 0, 0); top bgs: ['rgb(20, 20, 20)', 'rgb(10, 10, 10)', 'rgb(0, 0, 0)', 'oklab(0.999994 0.0000455678 0.0000200868 / 0.16)']; text: ['rgb(255, 255, 255)', 'oklab(0.999994 0.0000455677 0.0000200868 / 0.6)', 'rgb(0, 0, 0)', 'oklab(0.999994 0.0000455678 0.0000200868 / 0.55)']
+cta: [('Cookies Settings', 'oklab(0.999994 0.0000455678 0.0000200868 / 0.16)', 'rgb(255, 255, 255)', '0px', 32), ('Reject All', 'rgb(255, 255, 255)', 'rgb(0, 0, 0)', '0px', 32), ('Accept All Cookies', 'rgb(255, 255, 255)', 'rgb(0, 0, 0)', '0px', 32), ('Contact sales', 'rgb(58, 58, 58)', 'rgb(255, 255, 255)', '0px', 32)]
+nav: ['Enterprise', 'Government', 'Trust', 'Developers', 'Company', 'Contact sales', 'Try Grok', 'Try Grok']
+footer links: 38  cols: []
+libs: ['next']  counts: {'video': 0, 'canvas': 7, 'svg': 78, 'img': 6, 'sections': 11, 'animations': 0}  blur els: 0  header pos: ['fixed', 'static', 'static']  pageH: 4032  hero-moving: 0.0%
+fonts: ['xVf 200 800', 'Greek Tau normal', 'cursorDisplay 500']
+grads: []
+
+## zed  (https://zed.dev/)  pages: home docs pricing
+title: Zed — Your last next editor
+h1: 'Tools for building software together'
+h1 style: plexSerif, "plexSerif Fallback" | 44.8px w320 lh 53.76px ls -0.896px none rgb(255, 255, 255)
+body p: writer, "writer Fallback" 16px w400 lh 24px oklch(0.741996 0.014411 272.987)
+lede: 'Ship code with confidence again. Give your team the context behind your agents’ work.'
+h2s: Trusted by world-class developers & industry leading teams | A code forge built for agents | Built with ultimate care | Zed builds tools developers love | Growing extensions ecosystem | The latest from Zed Industries | Get started with Zed and Delta
+bg: oklch(0.179549 0.0075553 272.987) / rgba(0, 0, 0, 0); top bgs: ['oklch(0.179549 0.0075553 272.987)', 'rgb(40, 44, 51)', 'rgb(19, 21, 25)', 'rgb(59, 65, 77)']; text: ['rgb(178, 185, 198)', 'rgb(110, 180, 191)', 'rgb(222, 224, 226)', 'rgb(115, 173, 233)']
+cta: [('Sign up\nS', 'oklab(0.741996 0.000750948 -0.0143914 / 0.05)', 'oklch(0.913995 0.00483685 272.987)', '4px', 32), ('Download\nZ', 'oklab(0.706992 -0.043759 -0.159072 / 0.12)', 'lab(92.0301 -2.24757 -11.6453)', '4px', 32), ('Download\nD', 'oklab(0.704005 0.139908 0.0874497 / 0.12)', 'lab(92.2953 10.0878 7.24958)', '4px', 32)]
+nav: ['Extensions', 'Docs', 'Pricing', 'Sign up\nS']
+footer links: 45  cols: ['Zed Industries © 2026', 'Zed', 'Delta', 'Resources', 'Company']
+libs: ['next']  counts: {'video': 0, 'canvas': 4, 'svg': 459, 'img': 291, 'sections': 18, 'animations': 4}  blur els: 2  header pos: ['sticky', 'relative', 'static']  pageH: 6025  hero-moving: 0.0%
+fonts: ['writer 400', 'writer Fallback normal', 'zedMono 400', 'plexSerif 300 700', 'IBM Plex Sans 100 700']
+grads: ['linear-gradient(oklab(0.416098 0.00091239 -0.0174853 / 0.03) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)', 'radial-gradient(at 120% 75%, oklab(0.490198 0.00107487 -0.0205991 / 0.08) 0%, oklab(0.741996 0.000750948 -0.0143914 / 0.02) 50%, oklab(0.999']
+
