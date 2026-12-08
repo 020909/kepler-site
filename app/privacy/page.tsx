@@ -29,6 +29,7 @@ export default function PrivacyPage() {
 
       <h2>What the Kepler app collects</h2>
       <p>Kepler is local-first. Your projects, datasets, results and keys stay on your Mac unless you send them. There is no telemetry. A model test or dataset fetch sends only what its chosen service needs: Hugging Face, your Kaggle account, or a host you name, each under that service’s own privacy terms. Report a problem writes a zip into your home folder and waits for you to send it yourself.</p>
+      <p>Signing in to a Kyros Labs account from the app is optional; it uses the sign-in described above, and the app keeps its sign-in token in your login keychain. Cloud model calls happen only if you turn on Allow cloud calls in the app and add your own key for a provider (Anthropic, OpenAI, OpenRouter, Gemini or NVIDIA NIM). What the agent sends then goes to that provider under its own terms, using your key, not through us.</p>
 
       <h2>Who processes it for us</h2>
       <ul>

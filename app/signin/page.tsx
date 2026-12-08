@@ -14,6 +14,18 @@ import { useSearchParams } from 'next/navigation'
 
 /** Bump when the Terms change materially; new accounts store the version they accepted. */
 const TERMS_VERSION = '2026-12-08'
+const ACCEPTANCE_KEY = 'kepler.terms-acceptance'
+
+/** The tick is kept in this tab only, so an OAuth round trip can record it when the provider sends the user back. */
+function saveAcceptance() {
+  try { sessionStorage.setItem(ACCEPTANCE_KEY, JSON.stringify({ version: TERMS_VERSION, at: new Date().toISOString() })) } catch { /* storage blocked */ }
+}
+function readAcceptance(): { version: string; at: string } | null {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(ACCEPTANCE_KEY) ?? 'null') as { version?: string; at?: string } | null
+    return v?.version && v.at ? { version: v.version, at: v.at } : null
+  } catch { return null }
+}
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js'
 
 const STORAGE_KEY = 'kepler-signin'
@@ -114,6 +126,24 @@ function SignIn() {
     [fromApp, port, state],
   )
 
+  /** Any sign-in (email code, Google, GitHub) records the Terms acceptance on the account if it has none yet. */
+  const recording = useRef(false)
+  const recordTermsThenHandOff = useCallback(
+    async (session: Session) => {
+      if (recording.current || handed.current) return
+      recording.current = true
+      const meta = (session.user.user_metadata ?? {}) as { terms_version?: string }
+      const accepted = readAcceptance()
+      if (supabase !== null && !meta.terms_version && accepted) {
+        const { error: failure } = await supabase.auth.updateUser({ data: { terms_version: accepted.version, terms_accepted_at: accepted.at } })
+        if (failure) console.error('signin: could not record terms acceptance', failure.message)
+      }
+      try { sessionStorage.removeItem(ACCEPTANCE_KEY) } catch { /* storage blocked */ }
+      handOff(session)
+    },
+    [supabase, handOff],
+  )
+
   useEffect(() => {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -134,10 +164,11 @@ function SignIn() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (errorText) setError(errorText)
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session) handOff(session)
+      // Deferred: Supabase advises against calling its own methods inside this callback.
+      if (session) window.setTimeout(() => void recordTermsThenHandOff(session), 0)
     })
     return () => data.subscription.unsubscribe()
-  }, [supabase, handOff, params])
+  }, [supabase, recordTermsThenHandOff, params])
 
   const resendIn = Math.max(0, Math.ceil((sentAt + RESEND_AFTER_MS - now) / 1000))
   useEffect(() => {
@@ -153,6 +184,7 @@ function SignIn() {
     if (supabase === null) return
     setBusy(true)
     setError(null)
+    saveAcceptance()
     const { error: failure } = await supabase.auth.signInWithOtp({
       email: address,
       options: { shouldCreateUser: true, emailRedirectTo: back, data: { terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString() } },
@@ -178,13 +210,14 @@ function SignIn() {
       setError('That code did not work. It may have expired; send a new one.')
       return
     }
-    handOff(data.session)
+    await recordTermsThenHandOff(data.session)
   }
 
   async function provider(name: 'github' | 'google') {
     if (supabase === null) return
     setBusy(true)
     setError(null)
+    saveAcceptance()
     const { error: failure } = await supabase.auth.signInWithOAuth({ provider: name, options: { redirectTo: back } })
     if (failure) {
       setBusy(false)

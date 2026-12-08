@@ -65,13 +65,13 @@ export const SIGNED_BUNDLE = {
   doesNotProve: ['That the physics is right', 'That the number is significant', 'That the result may be redistributed', 'That the run was fair'],
 } as const
 
-/** site/index.html "What it does not do" + docs/limitations.md + docs/kepler-for-robotics-teams.md:49-52 */
+/** site/index.html "What it does not do" + docs/limitations.md + docs/kepler-for-robotics-teams.md:49-52; cloud calls: src/shared/settings.ts privacy.cloud */
 export const LIMITS = [
   { title: 'It does not drive a robot.', body: 'No command reaches hardware. Every deployment surface is simulated, with a safety envelope and a watchdog.' },
   { title: 'It is not signed, and it does not update itself.', body: 'One extra step on first launch, and a manual drag for every version after it.' },
   { title: 'macOS only.', body: 'No Linux build and no Windows build in this beta.' },
   { title: 'One physics engine.', body: 'The second simulator is a labelled MuJoCo solver variant, not a second engine.' },
-  { title: 'No cloud models.', body: 'The agent pane runs as a script until a model on your machine answers.' },
+  { title: 'No cloud model by default.', body: 'The agent uses a model on your machine. A hosted model runs only if you turn on Allow cloud calls and add your own key.' },
   { title: 'Training needs your Kaggle quota.', body: '30 GPU hours a week and a 12 hour session cap. SSH and Slurm were tested only against stand-ins.' },
   { title: 'GR00T is checked against a stand-in.', body: 'The served-model path was run against a real openpi server; GR00T only against a stand-in.' },
   { title: 'Unverified setups say so.', body: 'A pairing not yet matched against a published number is labelled Unverified setup and cannot be signed.' },
@@ -82,8 +82,8 @@ export const REQUIREMENTS = [
   { title: 'macOS 13 or newer', body: 'On Apple Silicon or Intel. Take the Intel build on an Intel Mac.' },
   { title: 'Nothing to compile', body: 'No Node, no pnpm. The dmg carries everything the app starts with.' },
   { title: 'Python 3.10–3.13 for physics', body: 'The dmg does not carry an interpreter. On first physics use Kepler builds its MuJoCo environment from a Python installed from Homebrew or python.org. Apple’s built-in Python 3.9 is refused by name. Everything outside physics runs without it.' },
-  { title: 'No account to open a project or a dataset', body: 'Model tests run on your own free Kaggle account, with your own quota, because Kepler has no servers of its own.' },
-  { title: 'No telemetry, no cloud model', body: 'A model test or dataset fetch sends only what its chosen service needs: Hugging Face, your Kaggle account, or a host you name.' },
+  { title: 'No account needed', body: 'A Kyros Labs account is optional. Projects, datasets and model tests work without it; model tests run on your own free Kaggle account, with your own quota.' },
+  { title: 'No telemetry, no cloud model by default', body: 'A model test or dataset fetch sends only what its chosen service needs: Hugging Face, your Kaggle account, or a host you name. A hosted model is used only if you turn on Allow cloud calls and add your own key.' },
 ] as const
 
 /** site/index.html "Install" */
@@ -106,6 +106,6 @@ export const UNINSTALL = [
   { what: 'The application', where: '/Applications/Kepler.app' },
   { what: 'The profile', where: '~/Library/Application Support/Kepler/' },
   { what: 'The cache', where: '~/Library/Caches/Kepler/' },
-  { what: 'Secrets', where: 'Login keychain: kepler-kaggle and any model key entry' },
+  { what: 'Secrets', where: 'Login keychain: kepler-kaggle, kepler-account and any model key entry' },
 ] as const
 export const UNINSTALL_NOTE = 'A project’s own folder is not touched. .kepler/ inside a project holds the overlay and the audit log; keep it with the repository or delete it yourself.'
