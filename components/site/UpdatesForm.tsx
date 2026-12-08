@@ -17,8 +17,8 @@ export function UpdatesForm({ className }: { className?: string }) {
     try {
       const res = await fetch('/api/forms', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'updates', ...data }) })
       const body = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(body.error ?? 'That did not go through. Try again in a minute.')
-      setState({ kind: 'done', message: body.message ?? 'Check your inbox to confirm.' })
+      if (!res.ok) throw new Error((body.fields && Object.values(body.fields)[0]) || body.error || 'That did not go through. Try again in a minute.')
+      setState({ kind: 'done', message: body.message ?? 'Saved.' })
     } catch (err) {
       setState({ kind: 'error', message: (err as Error).message })
     }
@@ -28,7 +28,7 @@ export function UpdatesForm({ className }: { className?: string }) {
     <form onSubmit={submit} className={cn('w-full max-w-sm', className)} noValidate>
       <label htmlFor="updates-email" className="text-[14px] text-ink">Release notes by email</label>
       <p className="mt-1 text-[13px] text-mute">One email per release. Unsubscribe from any of them.</p>
-      <div className="mt-4 flex h-10 items-center rounded-full border border-hairline-strong pl-4 pr-1 focus-within:border-white/30">
+      <div className="mt-4 flex h-10 items-center rounded-full border border-hairline-strong pl-4 pr-1 focus-within:border-white/30 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus">
         <input id="updates-email" name="email" type="email" required autoComplete="email" placeholder="you@lab.org"
           className="min-w-0 flex-1 bg-transparent text-[14px] text-ink outline-none" aria-describedby="updates-status" />
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />

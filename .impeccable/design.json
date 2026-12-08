@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: Kepler",
+  "extensions": {
+    "colorMeta": {
+      "void": { "role": "neutral", "displayName": "Pure Void", "canonical": "#000000", "tonalRamp": ["#000000", "#050507", "#070709", "#111114", "#15151a", "#1e1e24", "#4b4c55", "#636470"] },
+      "canvas": { "role": "neutral", "displayName": "Instrument Black", "canonical": "#070709", "tonalRamp": ["#000000", "#050507", "#070709", "#111114", "#15151a", "#1e1e24", "#4b4c55", "#636470"] },
+      "well": { "role": "neutral", "displayName": "Well", "canonical": "#050507" },
+      "surface": { "role": "neutral", "displayName": "Surface", "canonical": "#111114" },
+      "elevated": { "role": "neutral", "displayName": "Elevated", "canonical": "#15151a" },
+      "raised": { "role": "neutral", "displayName": "Raised", "canonical": "#1e1e24" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(255, 255, 255, 0.06)" },
+      "hairline-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "rgba(255, 255, 255, 0.12)" },
+      "ink": { "role": "primary", "displayName": "Instrument White", "canonical": "#f5f5f7", "tonalRamp": ["#4b4c55", "#636470", "#87888f", "#bcbdc6", "#d6d7de", "#e6e6ea", "#f5f5f7", "#ffffff"] },
+      "ink-hover": { "role": "primary", "displayName": "Instrument White Hover", "canonical": "#e6e6ea" },
+      "charcoal": { "role": "neutral", "displayName": "Charcoal Text", "canonical": "#d6d7de" },
+      "body": { "role": "neutral", "displayName": "Body Grey", "canonical": "#bcbdc6" },
+      "mute": { "role": "neutral", "displayName": "Mute Grey", "canonical": "#87888f" },
+      "ash": { "role": "neutral", "displayName": "Ash (markers only)", "canonical": "#636470" },
+      "stone": { "role": "neutral", "displayName": "Stone (scrollbar only)", "canonical": "#4b4c55" },
+      "focus": { "role": "status", "displayName": "Focus Blue", "canonical": "#3b82f6" },
+      "pass": { "role": "status", "displayName": "Pass", "canonical": "#59d499" },
+      "warn": { "role": "status", "displayName": "Warn", "canonical": "#ffc533" },
+      "fail": { "role": "status", "displayName": "Fail", "canonical": "#ff6161" },
+      "sheet": { "role": "neutral", "displayName": "Research Sheet", "canonical": "#f2f2f0" },
+      "sheet-ink": { "role": "neutral", "displayName": "Sheet Ink", "canonical": "#0b0b0d" },
+      "sheet-mute": { "role": "neutral", "displayName": "Sheet Mute", "canonical": "#55565e" },
+      "sheet-rule": { "role": "neutral", "displayName": "Sheet Rule", "canonical": "rgba(7, 7, 9, 0.12)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline, page headers, closing statement. 38px mobile, 46px sm, 56px md." },
+      "headline": { "displayName": "Headline", "purpose": "Two-tone section statements. 30px/1.12 mobile." },
+      "title": { "displayName": "Title", "purpose": "Sub-section titles." },
+      "lede": { "displayName": "Lede", "purpose": "One paragraph under a page header or closing statement." },
+      "body": { "displayName": "Body", "purpose": "Running copy in body grey." },
+      "small": { "displayName": "Small", "purpose": "List details, spec tables, caveats." },
+      "label": { "displayName": "Mono Label", "purpose": "Measured values and data labels: versions, sizes, hashes, dates, fig refs, spec rows. Never an eyebrow above a heading." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Reveals, header arrival, trace sweep, header scroll state." },
+      { "name": "ease-snap", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "Hover colour/border transitions." },
+      { "name": "hover", "value": "140ms ease-snap", "purpose": "Buttons, links, nav." },
+      { "name": "nav-in", "value": "400ms ease-out-expo, 40ms stagger", "purpose": "Header items fade in on first paint." },
+      { "name": "reveal-media", "value": "clip-path inset(100% 0 0 0) to 0, opacity 0.4 to 1, 700ms ease-out-expo", "purpose": "Product screens on scroll." },
+      { "name": "reveal-text", "value": "translateY(12px) to 0, opacity 0 to 1, 700ms ease-out-expo", "purpose": "Text blocks on scroll." },
+      { "name": "trace-draw", "value": "stroke-dashoffset 1 to 0, 2200ms ease-out-expo, 300ms delay", "purpose": "Hero episode trace, once." },
+      { "name": "decode", "value": "900ms, 200ms delay", "purpose": "Hero meta line decodes from glyphs, once." },
+      { "name": "header-scroll", "value": "300ms ease-out-expo", "purpose": "Header gains elevated/80% fill, 20px blur and hairline past 8px scroll." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All animation and transition durations under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink pill for the main action (Download).",
+      "html": "<button class=\"ds-btn-primary\">Download for Mac</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 9999px; border: 1px solid transparent; background: var(--color-ink, #f5f5f7); color: var(--color-canvas, #070709); font: 500 15px/1 Geist, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.005em; cursor: pointer; transition: background-color 140ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-btn-primary:hover { background: var(--color-ink-hover, #e6e6ea); } .ds-btn-primary:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Hairline pill paired with the primary (Read the docs).",
+      "html": "<button class=\"ds-btn-outline\">Read the docs <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.12); background: transparent; color: #f5f5f7; font: 500 15px/1 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 140ms cubic-bezier(0.25, 1, 0.5, 1), border-color 140ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-btn-outline:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); } .ds-btn-outline:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet pill for tertiary actions and the mobile menu trigger.",
+      "html": "<button class=\"ds-btn-ghost\">Copy</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 9999px; border: 1px solid transparent; background: transparent; color: #bcbdc6; font: 500 13px/1 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 140ms cubic-bezier(0.25, 1, 0.5, 1), color 140ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-btn-ghost:hover { background: rgba(255,255,255,0.05); color: #f5f5f7; } .ds-btn-ghost:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Simulation-only Badge",
+      "kind": "chip",
+      "refersTo": "sim-badge",
+      "description": "Printed on every product screen.",
+      "html": "<span class=\"ds-sim-badge\"><span class=\"ds-sim-dot\"></span>Simulation only</span>",
+      "css": ".ds-sim-badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); color: #d6d7de; font: 400 10.5px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; } .ds-sim-dot { width: 6px; height: 6px; border-radius: 9999px; background: #87888f; }"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Contact and careers fields.",
+      "html": "<label class=\"ds-field-label\">Email<input class=\"ds-field\" type=\"email\" placeholder=\"you@lab.org\"></label>",
+      "css": ".ds-field-label { display: block; color: #bcbdc6; font: 400 13px/1.5 Geist, ui-sans-serif, system-ui, sans-serif; } .ds-field { display: block; width: 100%; margin-top: 8px; height: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12); background: #000; color: #f5f5f7; font: 400 15px/1 Geist, ui-sans-serif, system-ui, sans-serif; transition: border-color 140ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-field::placeholder { color: #87888f; } .ds-field:focus-visible { border-color: rgba(255,255,255,0.3); outline: 2px solid #3b82f6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header links: mute pills, ink when current or hovered.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Product</a><a class=\"ds-nav-link\" href=\"#\">Docs</a><a class=\"ds-nav-link\" href=\"#\">Research</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; padding: 12px; background: rgba(21,21,26,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); } .ds-nav-link { padding: 6px 12px; border-radius: 9999px; color: #87888f; font: 400 14px/1.5 Geist, ui-sans-serif, system-ui, sans-serif; text-decoration: none; transition: color 140ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-nav-link:hover, .ds-nav-link[aria-current=page] { color: #f5f5f7; } .ds-nav-link:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Spec Table",
+      "kind": "custom",
+      "refersTo": "spec-table",
+      "description": "Label left in mono, value right in ink, hairline between rows.",
+      "html": "<table class=\"ds-spec\"><tr><th>Version</th><td>0.9.0-beta.1</td></tr><tr><th>Requires</th><td>macOS 13+</td></tr></table>",
+      "css": ".ds-spec { width: 100%; border-collapse: collapse; font: 400 14px/1.5 Geist, ui-sans-serif, system-ui, sans-serif; } .ds-spec tr { border-top: 1px solid rgba(255,255,255,0.06); } .ds-spec tr:last-child { border-bottom: 1px solid rgba(255,255,255,0.06); } .ds-spec th { padding: 14px 24px 14px 0; text-align: left; vertical-align: top; color: #87888f; font: 500 11px/1.4 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; } .ds-spec td { padding: 14px 0; text-align: right; color: #f5f5f7; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat framed panel (pricing, form success).",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-panel-meta\">Kepler 0.9.0-beta.1</p><p class=\"ds-panel-value\">$0</p><p class=\"ds-panel-body\">During the beta.</p></div>",
+      "css": ".ds-panel { padding: 32px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12); background: #111114; } .ds-panel-meta { margin: 0; color: #87888f; font: 400 11px/1.4 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; } .ds-panel-value { margin: 24px 0 0; color: #f5f5f7; font: 500 56px/1 Geist, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.04em; } .ds-panel-body { margin: 8px 0 0; color: #bcbdc6; font: 400 16px/1.625 Geist, ui-sans-serif, system-ui, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Precision Instrument Photographed at Night",
+    "overview": "Near-black and void, one white, a grey ramp taken from the Kepler app's own tokens. The robot, the product screens and the instrument readouts carry the volume; type stays small, medium-weight and certain. Depth comes from tone steps and hairline rules, never shadows. Measured values (versions, sizes, hashes, intervals, figure references) are set in Geist Mono; everything else is Geist.\n\nOne theme: dark. The single exception is the light research sheet (`sheet`), used for trust content (the limits list, research posts). Hue exists only inside product data (pass, warn, fail) and the focus ring.",
+    "keyCharacteristics": [
+      "Monochrome instrument black with one white; no brand hue, no orange anywhere.",
+      "Hairline rules at 6% and 12% white do the structural work.",
+      "Pill controls, 6px media frames, flat surfaces.",
+      "Two-tone statements: the claim in ink, the qualification in mute.",
+      "Real product screens only, each carrying a \"Simulation only\" badge.",
+      "Motion is one-shot and expo-eased; all of it collapses under reduced motion."
+    ],
+    "rules": [
+      { "name": "The No-Hue Rule", "body": "No brand color. Hue appears only as pass/warn/fail inside product data and as the focus ring. Never orange.", "section": "colors" },
+      { "name": "The Hairline Rule", "body": "Structure is drawn with 1px rules at 6% (default) or 12% (frames, controls, table heads) white; on the sheet, 12% black.", "section": "colors" },
+      { "name": "The Two-Tone Statement Rule", "body": "Section headings state the claim in ink and continue the qualification in mute within the same heading.", "section": "typography" },
+      { "name": "The Measured-Mono Rule", "body": "Mono is for values and data labels (version, size, SHA-256, dates, fig refs, spec rows). It is not a decorative label above headings.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Surfaces separate by tone step and hairline, never by drop shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep the palette to the frontmatter neutrals and ink; use pass/warn/fail only for product verdicts and errors.",
+      "**Do** put a \"Simulation only\" badge on every product screen and keep the phrase in release meta lines.",
+      "**Do** show real product screens and real robot models only, framed at 6px with a hairline-strong border and a caption.",
+      "**Do** write section headings as two-tone statements (ink claim, mute rest).",
+      "**Do** set versions, sizes, hashes, dates and figure refs in Geist Mono with tabular figures.",
+      "**Do** keep every control a pill and every transition 140ms snap for hover, 700ms expo for reveals."
+    ],
+    "donts": [
+      "**Don't** introduce a brand hue, gradient accent, or anything orange.",
+      "**Don't** use drop shadows; step tone or add a hairline instead.",
+      "**Don't** put a mono uppercase label above a heading as an eyebrow.",
+      "**Don't** use mockups or illustrated product UI in place of shipped screens.",
+      "**Don't** replay arrival motion: the robot assembly, trace sweep and decode each run once per load (the cloud's faint idle drift is the only continuous motion)."
+    ]
+  }
+}

@@ -22,7 +22,7 @@ const INCLUDED = [
 const FAQ = [
   { q: 'What is free?', a: 'All of Kepler, for as long as the beta runs. There is no paid tier and no feature held back.' },
   { q: 'Will it cost money later?', a: 'Nothing about pricing after the beta is decided. We will tell you before anything changes.' },
-  { q: 'Who pays for compute?', a: 'Kepler has no servers of its own. Model tests and training run on your machine, your GPU box over SSH, your Slurm cluster, or your own free Kaggle account against your own quota: 30 GPU hours a week, 12 hour sessions.' },
+  { q: 'Who pays for compute?', a: 'Kepler has no servers of its own. Model tests run on your machine, your GPU box over SSH, your Slurm cluster or your own free Kaggle account. Training runs on your Kaggle account against your own quota: 30 GPU hours a week, 12 hour sessions.' },
   { q: 'Do I need an account?', a: 'No. No account is needed to open a project or a dataset.' },
   { q: 'Where does my data go?', a: 'Nowhere unless you send it. A model test or dataset fetch sends only what its chosen service needs: Hugging Face, your Kaggle account, or a host you name. There is no telemetry.' },
 ]

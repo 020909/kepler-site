@@ -13,7 +13,7 @@ import { TOPICS } from '@/lib/forms'
 
 type Props = { kind: 'contact' } | { kind: 'careers'; roles: { slug: string; title: string }[] }
 
-const field = 'h-11 rounded-[6px] border-hairline-strong bg-void px-3.5 text-[15px] text-ink focus-visible:border-white/30 focus-visible:ring-0'
+const field = 'h-11 rounded-[6px] border-hairline-strong bg-void px-3.5 text-[15px] text-ink focus-visible:border-white/30 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
 
 /** Contact and careers form. Posts to /api/forms; errors name the problem and the fix. */
 export function ContactForm(props: Props) {
@@ -21,6 +21,7 @@ export function ContactForm(props: Props) {
   const initialTopic = props.kind === 'careers' ? (params.get('role') ?? props.roles[0].slug) : (TOPICS.find((t) => t.toLowerCase() === params.get('topic')?.toLowerCase()) ?? 'Beta')
   const [topic, setTopic] = useState<string>(initialTopic)
   const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle')
+  const [emailed, setEmailed] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -37,6 +38,7 @@ export function ContactForm(props: Props) {
         return
       }
       if (!res.ok) throw new Error(body.error ?? 'That did not go through. Try again in a minute.')
+      setEmailed(Boolean(body.emailed))
       setState('done')
     } catch (err) {
       setState('idle')
@@ -49,7 +51,7 @@ export function ContactForm(props: Props) {
       <div role="status" className="rounded-[6px] border border-hairline-strong bg-surface p-8">
         <CheckIcon className="size-5 text-ink" aria-hidden />
         <p className="mt-4 text-[20px] text-ink">{props.kind === 'careers' ? 'Thanks. We read every one.' : 'Thanks. Your message is in.'}</p>
-        <p className="mt-2 text-body">A copy of what you sent is on its way to your inbox, and a person replies from there.</p>
+        <p className="mt-2 text-body">{emailed ? 'A receipt is on its way to your inbox. A person replies from their own address.' : 'A person reads it and replies by email.'}</p>
       </div>
     )
   }

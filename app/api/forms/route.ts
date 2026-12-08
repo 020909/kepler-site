@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { formSchema, isBot } from '@/lib/forms'
-import { sendEmail } from '@/lib/email'
+import { emailEnabled, sendEmail } from '@/lib/email'
+import { buildEmails } from '@/lib/form-emails'
 import { supabase } from '@/lib/supabase'
 import { SITE_URL } from '@/lib/site'
 
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
   if (Number(req.headers.get('content-length') ?? 0) > 20_000) return json({ error: 'That message is too long.' }, 413)
   const raw = await req.json().catch(() => null)
   if (raw === null) return json({ error: 'Send the form as JSON.' }, 400)
-  if (isBot(raw)) return json({ ok: true, message: 'Check your inbox to confirm.' })
+  if (isBot(raw)) return json({ ok: true, emailed: false, message: 'Saved.' })
 
   const parsed = formSchema.safeParse(raw)
   if (!parsed.success) {
@@ -40,33 +41,25 @@ export async function POST(req: Request) {
     return json({ error: 'That did not go through on our side. Try again in a minute.' }, 500)
   }
 
+  const emailed = emailEnabled()
   try {
     if (f.kind === 'updates') {
-      const token = String(data)
+      const result = String(data)
+      if (result === 'already_subscribed') return json({ ok: true, emailed: false, message: 'That address is already on the list.' })
       await sendEmail({
         to: f.email,
         subject: 'Confirm Kepler release notes',
-        text: `Confirm that you want one email per Kepler release:\n${SITE_URL}/updates/confirm?token=${token}\n\nIf you did not ask for this, ignore this email and nothing will be sent.\n\nUnsubscribe at any time: ${SITE_URL}/updates/unsubscribe?token=${token}\n\nKyros Labs`,
+        text: `Confirm that you want one email per Kepler release:\n${SITE_URL}/updates/confirm?token=${result}\n\nIf you did not ask for this, ignore this email and nothing will be sent.\n\nUnsubscribe at any time: ${SITE_URL}/updates/unsubscribe?token=${result}\n\nKyros Labs`,
       })
-      return json({ ok: true, message: 'Check your inbox to confirm.' })
+      return json({ ok: true, emailed, message: emailed ? 'Check your inbox to confirm.' : 'Saved. A confirmation email will follow before anything is sent.' })
     }
-    const notify = process.env.NOTIFY_EMAIL
-    if (notify) {
-      await sendEmail({
-        to: notify,
-        replyTo: f.email,
-        subject: `[${f.kind === 'careers' ? 'Careers' : f.topic}] ${f.name}`,
-        text: `${f.name} <${f.email}>\nKind: ${f.kind}\nTopic: ${f.topic}\n\n${f.message}`,
-      })
-    }
-    await sendEmail({
-      to: f.email,
-      subject: f.kind === 'careers' ? 'We have your application' : 'We have your message',
-      text: `Thanks, ${f.name}. This is a copy of what you sent to Kyros Labs. A person reads every message and replies from their own address.\n\n---\n${f.message}\n---\n\nKyros Labs · ${SITE_URL}`,
-    })
+    const { notify, autoReply } = buildEmails(f, SITE_URL)
+    const to = process.env.NOTIFY_EMAIL
+    if (to) await sendEmail({ ...notify, to })
+    await sendEmail(autoReply)
   } catch (err) {
     // The submission is stored; a failed email must not lose it or fail the form.
     console.error('forms: email failed', (err as Error).message)
   }
-  return json({ ok: true })
+  return json({ ok: true, emailed })
 }

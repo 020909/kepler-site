@@ -37,8 +37,7 @@ export default async function DocPage({ params }: Props) {
   return (
     <>
       <article className="min-w-0 pb-24">
-        <p className="font-mono text-[11px] tracking-[0.08em] text-mute uppercase">{doc.group}</p>
-        <h1 className="mt-3 text-[34px] leading-[1.1] tracking-[-0.025em] md:text-[40px]">{doc.title}</h1>
+        <h1 className=" text-[34px] leading-[1.1] tracking-[-0.025em] md:text-[40px]">{doc.title}</h1>
         <div className="prose-doc mt-8" dangerouslySetInnerHTML={{ __html: html }} />
         <nav aria-label="Previous and next" className="mt-16 grid gap-3 border-t border-hairline pt-8 sm:grid-cols-2">
           {prev ? (

@@ -230,7 +230,7 @@
   animation: trace-draw 2200ms var(--ease-out-expo) 300ms both;
 }
 
-/* 2% film grain on the hero only. */
+/* Film grain on the hero only: 5% layer of a 40%-alpha noise, about 2% effective. */
 .grain::after {
   content: "";
   position: absolute;

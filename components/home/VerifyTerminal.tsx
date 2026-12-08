@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import { AnimatedSpan, Terminal, TypingAnimation } from '@/components/ui/terminal'
 
 // Output lines follow bin/kepler-verify.mjs: `label.padEnd(9) + value`, exit 0 when intact, 1 when refused.
@@ -16,10 +16,19 @@ const LINES: { text: string; tone: string; typed?: boolean; gap?: boolean }[] = 
   { text: 'exit 1', tone: 'text-mute' },
 ]
 
+/**
+ * Server HTML and the first client render are the static transcript, so readers without JS or
+ * with reduced motion get the full text and hydration matches. The typing replays only after
+ * mount, and only when motion is allowed.
+ */
 export function VerifyTerminal({ className }: { className?: string }) {
-  const reduce = useReducedMotion()
+  const [animate, setAnimate] = useState(false)
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setAnimate(true)
+  }, [])
   const title = 'kepler-verify · output format'
-  if (reduce) {
+  if (!animate) {
     return (
       <Terminal title={title} sequence={false} className={className}>
         {LINES.map((l, i) => <div key={i} className={`${l.tone}${l.gap ? ' pt-3' : ''}`}>{l.text}</div>)}
