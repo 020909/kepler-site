@@ -6,6 +6,6 @@ test('home still works without WebGL', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/', { waitUntil: 'networkidle' })
-  await expect(page.getByRole('link', { name: /Download for Mac/ }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: /Request beta access/ }).first()).toBeVisible()
   expect(errors).toEqual([])
 })

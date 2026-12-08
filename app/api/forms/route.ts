@@ -40,13 +40,15 @@ export async function POST(req: Request) {
   const f = parsed.data
   const hash = ipHash(req)
 
+  // An application stores the machine as its topic, the first test as its message, and the rest as details.
   const { data, error } = await supabase().rpc('submit_form', {
     p_kind: f.kind,
     p_email: f.email,
     p_ip_hash: hash,
     p_name: f.kind === 'updates' ? null : f.name,
-    p_topic: f.kind === 'updates' ? null : f.topic,
-    p_message: f.kind === 'updates' ? null : f.message,
+    p_topic: f.kind === 'updates' ? null : f.kind === 'apply' ? f.machine : f.topic,
+    p_message: f.kind === 'updates' ? null : f.kind === 'apply' ? f.first_test : f.message,
+    p_details: f.kind === 'apply' ? { stack: f.stack, handle: f.handle || null } : null,
   })
   if (error) {
     if (error.message.includes('rate_limited')) return json({ error: 'Too many messages from this connection or address. Try again later.' }, 429)
@@ -68,6 +70,9 @@ export async function POST(req: Request) {
         text: `Confirm that you want one email per Kepler release:\n${SITE_URL}/updates/confirm?token=${result}\n\nIf you did not ask for this, ignore this email and nothing will be sent.\n\nUnsubscribe at any time: ${SITE_URL}/updates/unsubscribe?token=${result}\n\nKyros Labs`,
       })
       return json({ ok: true, emailed, message: emailed ? 'Check your inbox to confirm.' : 'Saved. A confirmation email will follow before anything is sent.' })
+    }
+    if (f.kind === 'apply' && String(data) === 'already_applied') {
+      return json({ ok: true, emailed: false, message: 'You are already on the Cohort 1 list.' })
     }
     const { notify, autoReply } = buildEmails(f, SITE_URL)
     const to = process.env.NOTIFY_EMAIL

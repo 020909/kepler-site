@@ -18,7 +18,6 @@ const nextConfig: NextConfig = {
     return [
       { source: "/blog", destination: "/research", statusCode: 301 },
       { source: "/blog/:slug", destination: "/research/:slug", statusCode: 301 },
-      { source: "/apply", destination: "/careers", statusCode: 301 },
       { source: "/join", destination: "/careers", statusCode: 301 },
       { source: "/updates", destination: "/changelog", statusCode: 301 },
       { source: "/about", destination: "/company", statusCode: 301 },

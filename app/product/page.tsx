@@ -6,12 +6,11 @@ import { Container } from '@/components/site/primitives'
 import { AppFrame } from '@/components/site/AppFrame'
 import { MagicCard } from '@/components/ui/magic-card'
 import { PushtReplay } from '@/components/product/PushtReplay'
-import { DownloadButton } from '@/components/site/DownloadButton'
+import { ApplyButton } from '@/components/site/ApplyButton'
 import { Models } from '@/components/home/Models'
 import { BackgroundVideo } from '@/components/site/BackgroundVideo'
 import { Close } from '@/components/home/Close'
 import { FORMATS, RUNTIMES, RUNTIME_CAVEAT } from '@/content/facts'
-import { release } from '@/lib/releases'
 
 export const metadata: Metadata = {
   title: 'Product',
@@ -79,7 +78,7 @@ export default function ProductPage() {
         <Container className="pb-16 pt-32 md:pb-24">
           <h1 className="display max-w-[14ch] text-[44px] text-ink sm:text-[64px] lg:text-[88px]">The workbench for physical AI</h1>
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <DownloadButton assets={release.assets} />
+            <ApplyButton />
             <Button asChild variant="outline" size="lg"><Link href="/docs">Docs <ArrowRightIcon aria-hidden /></Link></Button>
           </div>
         </Container>
@@ -102,8 +101,8 @@ export default function ProductPage() {
 
       <section className="relative isolate flex min-h-[70svh] items-center overflow-hidden bg-void">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/stage/cf2.jpg" alt="" aria-hidden className="absolute inset-0 -z-20 size-full object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-void/90 via-void/60 to-void/30" />
+        <img src="/media/stage/cf2.jpg" alt="" aria-hidden className="absolute inset-0 -z-20 size-full object-cover opacity-25" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--color-void)_75%)]" />
         <Container>
           <h2 className="display max-w-[16ch] text-[34px] text-ink md:text-[56px]">Runs where you work</h2>
           <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

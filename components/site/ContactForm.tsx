@@ -96,7 +96,6 @@ export function ContactForm(props: Props) {
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <Button type="submit" size="lg" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : props.kind === 'careers' ? 'Send application' : 'Send message'}</Button>
         <p className="text-[13px] text-mute">We use what you send only to reply, as the <a href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy Policy</a> describes. No marketing email.</p>
-        <p className="text-[13px] text-mute">We store what you send to reply to it. See the <a href="/privacy" className="underline decoration-hairline-strong underline-offset-4 hover:text-ink">privacy notice</a>.</p>
       </div>
     </form>
   )

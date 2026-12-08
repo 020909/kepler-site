@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: 'Download',
   description: `Kepler ${release.version} for macOS ${release.minMacOS.replace(/\.0$/, '')} or newer, Apple Silicon and Intel. Free during beta. Every file with its SHA-256.`,
   alternates: { canonical: '/download' },
+  // Invite-only during Cohort 1: reachable from the invite email, kept out of search results.
+  robots: { index: false, follow: false },
 }
 
 export default function DownloadPage() {
@@ -21,6 +23,10 @@ export default function DownloadPage() {
 
       <Section className="pt-0 md:pt-0">
         <Container>
+          <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border border-hairline-strong bg-white/[0.03] px-5 py-3.5 text-[14px] text-body">
+            <span className="text-ink">Private Cohort 1 build.</span> Open this page from your invite email.
+            <Link href="/apply" className="text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">Not invited yet? Request beta access</Link>
+          </p>
           <ul className="grid gap-3 md:grid-cols-2">
             {release.assets.map((a) => (
               <li key={a.arch} className="flex flex-col rounded-[6px] border border-hairline-strong bg-surface p-6 md:p-8">

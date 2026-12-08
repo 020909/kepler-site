@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 // Real captures of Kepler at kepler-app HEAD (docs/captures/*-1440x900-dark.png), shown at their own 1440×900
-// size and scaled to the frame. The only things drawn on top are masks in the app's own background colours,
-// lifted in order, plus the typed question. Nothing in a capture is redrawn or invented.
+// size and scaled to the frame. The only things drawn on top are outlines that move from region to region,
+// plus the typed question. Nothing in a capture is redrawn, covered or invented.
 
 const W = 1440
 const H = 900
@@ -122,16 +122,17 @@ export function HomeDemo({ className }: { className?: string }) {
             className={cn('absolute inset-0 size-full transition-opacity duration-500', n === i ? 'opacity-100' : 'opacity-0')} />
         ))}
         <div aria-hidden className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: `scale(${scale})` }}>
-          {scene.masks.map((m, n) => {
-            const open = t >= m.at
+          {/* The real screen is always visible; each region is outlined in turn, never covered. */}
+          {scene.masks.filter((m) => m.h < 300).map((m, n) => {
+            const on = t >= m.at && t < m.at + 1600
             return (
-              <div key={`${scene.key}-${n}`} className="absolute"
+              <div key={`${scene.key}-${n}`} className="pointer-events-none absolute rounded-[10px]"
                 style={{
-                  left: m.x, top: m.y, width: m.w, height: m.h, background: m.bg ?? BG,
-                  transformOrigin: 'right center',
-                  transform: m.wipe && open ? 'scaleX(0)' : 'scaleX(1)',
-                  opacity: !m.wipe && open ? 0 : 1,
-                  transition: m.wipe ? 'transform 2600ms cubic-bezier(0.45,0,0.2,1)' : 'opacity 450ms cubic-bezier(0.23,1,0.32,1)',
+                  left: m.x - 4, top: m.y - 2, width: m.w + 8, height: m.h + 4,
+                  boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.22)',
+                  background: 'rgba(255,255,255,0.035)',
+                  opacity: on ? 1 : 0,
+                  transition: 'opacity 380ms cubic-bezier(0.23,1,0.32,1)',
                 }} />
             )
           })}

@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import { ArrowRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { DownloadButton } from '@/components/site/DownloadButton'
+import { ApplyButton } from '@/components/site/ApplyButton'
 import { BackgroundVideo } from '@/components/site/BackgroundVideo'
-import { release } from '@/lib/releases'
 import { THEN_NOW } from '@/content/then-now'
 
 export function Hero() {
@@ -20,7 +19,7 @@ export function Hero() {
           <div className="max-w-[380px] lg:pb-3">
             <p className="text-[18px] leading-relaxed text-body">Catch the bad episodes. Prove what changed. A Mac app, free during beta.</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <DownloadButton assets={release.assets} />
+              <ApplyButton />
               <Button asChild variant="outline" size="lg"><Link href="/docs">Docs <ArrowRightIcon aria-hidden /></Link></Button>
             </div>
           </div>

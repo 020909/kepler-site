@@ -33,7 +33,7 @@ export default function ChangelogPage() {
                   <p className="mt-2 font-mono text-[12px] text-mute tabular">{r.date}</p>
                   <p className="font-mono text-[12px] text-mute tabular">commit {r.commit}</p>
                   {r.version === release.version && (
-                    <Link href="/download" className="mt-4 inline-block text-[14px] text-ink underline decoration-hairline-strong underline-offset-4">Download</Link>
+                    <Link href="/apply" className="mt-4 inline-block text-[14px] text-ink underline decoration-hairline-strong underline-offset-4">Request beta access</Link>
                   )}
                 </div>
                 <ul className="space-y-4 md:col-span-9">

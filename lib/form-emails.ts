@@ -11,6 +11,20 @@ const oneLine = (s: string) => s.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120)
  * to send someone else's text from our domain.
  */
 export function buildEmails(f: Submission, siteUrl: string): { notify: Omit<Mail, 'to'>; autoReply: Mail } {
+  if (f.kind === 'apply') {
+    return {
+      notify: {
+        replyTo: f.email,
+        subject: `[Cohort 1] ${oneLine(f.name)} · ${oneLine(f.machine)} · ${oneLine(f.stack)}`,
+        text: `${oneLine(f.name)} <${f.email}>\nMachine: ${oneLine(f.machine)}\nStack: ${oneLine(f.stack)}\nHandle: ${oneLine(f.handle ?? '') || 'none'}\n\nFirst test:\n${f.first_test}`,
+      },
+      autoReply: {
+        to: f.email,
+        subject: 'You are on the Kepler Cohort 1 list',
+        text: `You are on the Kepler Cohort 1 list. We onboard macOS testers (Apple Silicon and Intel) in small batches and will email your private download link when your slot opens. Linux applicants are noted for Cohort 2.\n\nIf you did not apply, ignore this email.\n\nKyros Labs · ${siteUrl}`,
+      },
+    }
+  }
   return {
     notify: {
       replyTo: f.email,

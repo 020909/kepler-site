@@ -4,9 +4,8 @@ import { notFound } from 'next/navigation'
 import { ArrowRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/site/primitives'
-import { DownloadButton } from '@/components/site/DownloadButton'
+import { ApplyButton } from '@/components/site/ApplyButton'
 import { COMPARE } from '@/content/compare'
-import { release } from '@/lib/releases'
 import { SITE_URL } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -86,7 +85,7 @@ export default async function ComparePage({ params }: Props) {
           </p>
 
           <div className="mt-16 flex flex-wrap items-center gap-3">
-            <DownloadButton assets={release.assets} />
+            <ApplyButton />
             <Button asChild variant="outline" size="lg"><Link href="/compare">All comparisons <ArrowRightIcon aria-hidden /></Link></Button>
           </div>
         </Container>

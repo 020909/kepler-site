@@ -23,13 +23,28 @@ export const careersSchema = z.object({
   company_website: honeypot,
 })
 
+/** Cohort 1 private beta application. Cohort 1 is macOS only; Linux applicants are noted for Cohort 2. */
+export const MACHINES = ['Mac, Apple Silicon (M1–M4)', 'Mac, Intel', 'Ubuntu or Linux (Cohort 2)', 'Other'] as const
+export const STACKS = ['LeRobot', 'ROS 2', 'openpi / Diffusion Policy', 'Isaac Lab / GR00T', 'MuJoCo / ManiSkill', 'Other'] as const
+
+export const applySchema = z.object({
+  kind: z.literal('apply'),
+  name: z.string().trim().min(1, 'Tell us your name.').max(120),
+  email,
+  machine: z.enum(MACHINES, { message: 'Pick the machine you will run it on.' }),
+  stack: z.enum(STACKS, { message: 'Pick your main stack.' }),
+  handle: z.string().trim().max(80, 'Keep it under 80 characters.').optional().or(z.literal('')),
+  first_test: z.string().trim().min(1, 'Tell us what you will test first.').max(500, 'Keep it under 500 characters.'),
+  company_website: honeypot,
+})
+
 export const updatesSchema = z.object({
   kind: z.literal('updates'),
   email,
   company_website: honeypot,
 })
 
-export const formSchema = z.discriminatedUnion('kind', [contactSchema, careersSchema, updatesSchema])
+export const formSchema = z.discriminatedUnion('kind', [contactSchema, careersSchema, applySchema, updatesSchema])
 export type FormInput = z.infer<typeof formSchema>
 
 /** A filled honeypot means a bot. The route answers it like a success and stores nothing. */

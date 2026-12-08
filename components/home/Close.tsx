@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import { ArrowRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { DownloadButton } from '@/components/site/DownloadButton'
+import { ApplyButton } from '@/components/site/ApplyButton'
 import { BackgroundVideo } from '@/components/site/BackgroundVideo'
-import { release } from '@/lib/releases'
 
 export function Close() {
   return (
@@ -14,7 +13,7 @@ export function Close() {
       <div className="mx-auto w-full max-w-bleed px-6 pb-16 md:px-12 md:pb-24 xl:px-16">
         <h2 className="display max-w-[12ch] text-[44px] text-ink md:text-[80px]">Built for the robot in the room</h2>
         <div className="mt-10 flex flex-wrap items-center gap-3">
-          <DownloadButton assets={release.assets} />
+          <ApplyButton />
           <Button asChild variant="outline" size="lg"><Link href="/docs">Docs <ArrowRightIcon aria-hidden /></Link></Button>
         </div>
       </div>

@@ -2,8 +2,7 @@ import Link from 'next/link'
 import { ArrowLeftIcon } from 'lucide-react'
 import type { Post } from '@/content/posts'
 import { formatDate } from '@/content/posts'
-import { DownloadButton } from '@/components/site/DownloadButton'
-import { release } from '@/lib/releases'
+import { ApplyButton } from '@/components/site/ApplyButton'
 
 /** A research post: dark title band, then the light reading sheet (Geist 18/30, 680px). */
 export function PostLayout({ post, children }: { post: Post; children: React.ReactNode }) {
@@ -27,7 +26,7 @@ export function PostLayout({ post, children }: { post: Post; children: React.Rea
           <div className="rounded-[6px] bg-canvas p-8 md:p-10">
             <p className="text-[22px] leading-snug tracking-[-0.015em] text-ink">Kepler tests physical AI fairly, catches the bad episodes and proves what changed.</p>
             <p className="mt-3 text-[15px] text-body">A Mac app, free during beta. Simulation only.</p>
-            <DownloadButton assets={release.assets} className="mt-8" />
+            <ApplyButton className="mt-8" />
           </div>
         </aside>
       </div>

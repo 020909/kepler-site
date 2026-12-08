@@ -4,7 +4,7 @@ import { ArrowRightIcon, CheckIcon } from 'lucide-react'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/site/primitives'
-import { DownloadButton } from '@/components/site/DownloadButton'
+import { ApplyButton } from '@/components/site/ApplyButton'
 import { FORMATS, RUNTIMES } from '@/content/facts'
 import { release } from '@/lib/releases'
 import { cn } from '@/lib/utils'
@@ -24,7 +24,7 @@ type Plan = {
   blurb: string
   lead?: string
   groups: { title: string; items: (string | [string, string])[] }[]
-  cta: 'download' | { href: string; label: string }
+  cta: { href: string; label: string }
   featured?: boolean
 }
 
@@ -39,7 +39,7 @@ const PLANS: Plan[] = [
       { title: 'Evaluate', items: ['openpi, GR00T, LeRobot and Hub checkpoints', 'Paired 95% interval on the same starts', 'Signed results, verified offline'] },
       { title: 'Agent', items: ['Local models through Ollama or LM Studio', 'Four lanes on one question'] },
     ],
-    cta: 'download',
+    cta: { href: '/apply', label: 'Request beta access' },
     featured: true,
   },
   {
@@ -84,13 +84,9 @@ function PlanCard({ plan }: { plan: Plan }) {
         <span className="text-[14px] text-mute">{plan.unit}</span>
       </p>
       <div className="mt-6">
-        {plan.cta === 'download' ? (
-          <DownloadButton assets={release.assets} className="w-full" />
-        ) : (
-          <Button asChild variant="outline" size="lg" className="w-full">
-            <Link href={plan.cta.href}>{plan.cta.label}</Link>
-          </Button>
-        )}
+        <Button asChild variant={plan.featured ? 'default' : 'outline'} size="lg" className="w-full">
+          <Link href={plan.cta.href}>{plan.cta.label}</Link>
+        </Button>
       </div>
       <div className="mt-8 border-t border-white/[0.06] pt-6">
         {plan.lead && <p className="mb-5 text-[13.5px] text-body">{plan.lead}</p>}
@@ -156,7 +152,7 @@ export default function PricingPage() {
         <Container className="text-center">
           <h2 className="display mx-auto max-w-[16ch] text-[40px] text-ink md:text-[64px]">Start free, on your Mac</h2>
           <div className="mt-10 flex justify-center">
-            <DownloadButton assets={release.assets} />
+            <ApplyButton />
           </div>
         </Container>
       </section>

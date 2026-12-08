@@ -26,4 +26,14 @@ describe('form schema', () => {
     expect(isBot({ ...contact, company_website: '' })).toBe(false)
     expect(isBot(contact)).toBe(false)
   })
+  it('accepts a Cohort 1 application and rejects bad machine, stack or long answers', () => {
+    const apply = { kind: 'apply', name: 'Ada', email: 'a@b.co', machine: 'Mac, Intel', stack: 'LeRobot', handle: '', first_test: 'PushT diffusion' }
+    expect(formSchema.safeParse(apply).success).toBe(true)
+    expect(formSchema.safeParse({ ...apply, handle: undefined }).success).toBe(true)
+    expect(formSchema.safeParse({ ...apply, machine: 'Windows' }).success).toBe(false)
+    expect(formSchema.safeParse({ ...apply, stack: '' }).success).toBe(false)
+    expect(formSchema.safeParse({ ...apply, first_test: '' }).success).toBe(false)
+    expect(formSchema.safeParse({ ...apply, first_test: 'x'.repeat(501) }).success).toBe(false)
+    expect(formSchema.safeParse({ ...apply, handle: 'x'.repeat(81) }).success).toBe(false)
+  })
 })

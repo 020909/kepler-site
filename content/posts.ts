@@ -10,11 +10,11 @@ export type Post = {
 
 /** Reading time at 230 words a minute, from each post's word count. */
 export const POSTS: Post[] = [
-  { slug: 'where-physical-ai-actually-works', title: 'Where Physical AI Actually Works', published: '2026-11-23', category: 'Essay', minutes: 10,
+  { slug: 'where-physical-ai-actually-works', title: 'Where physical AI actually works', published: '2026-11-23', category: 'Essay', minutes: 10,
     excerpt: 'Physical AI works where the physics is low dimensional, the domain is narrow, and success is measured over millions of real trials. It fails everywhere else.' },
-  { slug: 'a-robot-beats-a-worker-at-68-hours-a-week', title: 'A Robot Beats a Worker at 68 Hours a Week', published: '2026-11-23', category: 'Economics', minutes: 15,
+  { slug: 'a-robot-beats-a-worker-at-68-hours-a-week', title: 'A robot beats a worker at 68 hours a week', published: '2026-11-23', category: 'Economics', minutes: 15,
     excerpt: "A robot's cost per hour is its annual charge divided by the hours it runs. That ratio, not capability, decides which industries convert." },
-  { slug: 'the-measurement-problem', title: 'The Measurement Problem', published: '2026-11-23', category: 'Measurement', minutes: 6,
+  { slug: 'the-measurement-problem', title: 'The measurement problem', published: '2026-11-23', category: 'Measurement', minutes: 6,
     excerpt: 'A robot arm was off by 17.5 degrees at the wrist for two weeks and every tool in the toolchain reported success.' },
   { slug: 'what-lerobot-got-right', title: 'What LeRobot got right', published: '2026-11-21', category: 'Field notes', minutes: 2,
     excerpt: 'A genuine appreciation for what the HuggingFace LeRobot project changed about robot learning, and where the work continues.' },

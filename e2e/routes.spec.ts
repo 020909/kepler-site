@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import release from '../content/releases.json'
 
-const ROUTES = ['/', '/product', '/compare', '/compare/mujoco', '/compare/isaac-lab', '/compare/lerobot', '/compare/foxglove', '/download', '/changelog', '/docs', '/docs/your-eval', '/docs/ci-gate', '/docs/datasets', '/docs/claims', '/docs/adapters', '/docs/deployment-limits',
+const ROUTES = ['/', '/apply', '/product', '/compare', '/compare/mujoco', '/compare/isaac-lab', '/compare/lerobot', '/compare/foxglove', '/download', '/changelog', '/docs', '/docs/your-eval', '/docs/ci-gate', '/docs/datasets', '/docs/claims', '/docs/adapters', '/docs/deployment-limits',
   '/research', '/research/the-measurement-problem', '/research/why-five-tools', '/pricing', '/company', '/careers', '/contact', '/privacy', '/terms', '/security', '/signin']
 
 for (const route of ROUTES) {
@@ -25,7 +25,7 @@ test('unknown pages return the branded 404', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'This page isn’t in the dataset.' })).toBeVisible()
 })
 
-const REDIRECTS: [string, string][] = [['/blog', '/research'], ['/blog/the-measurement-problem', '/research/the-measurement-problem'], ['/apply', '/careers'], ['/join', '/careers'], ['/updates', '/changelog'], ['/about', '/company'], ['/use-cases', '/product']]
+const REDIRECTS: [string, string][] = [['/blog', '/research'], ['/blog/the-measurement-problem', '/research/the-measurement-problem'], ['/join', '/careers'], ['/updates', '/changelog'], ['/about', '/company'], ['/use-cases', '/product']]
 for (const [from, to] of REDIRECTS) {
   test(`${from} answers 301 to ${to}`, async ({ request }) => {
     const res = await request.get(from, { maxRedirects: 0 })
@@ -67,3 +67,25 @@ test.describe('reduced motion', () => {
   })
 })
 
+
+test.describe('Cohort 1 application', () => {
+  test('an empty application shows what to fix and stores nothing', async ({ page }) => {
+    await page.goto('/apply')
+    await page.getByRole('button', { name: 'Request beta access' }).click()
+    await expect(page.getByText('Tell us your name.')).toBeVisible()
+    await expect(page.getByText('Pick the machine you will run it on.')).toBeVisible()
+    await expect(page.getByText('Pick your main stack.')).toBeVisible()
+    await expect(page.getByText('Tell us what you will test first.')).toBeVisible()
+  })
+
+  test('the API refuses bad input and quietly drops a filled honeypot', async ({ request }) => {
+    const bad = await request.post('/api/forms', { data: { kind: 'apply', name: 'A', email: 'nope', machine: 'Windows', stack: 'LeRobot', first_test: 'x' } })
+    expect(bad.status()).toBe(422)
+    const fields = (await bad.json()).fields
+    expect(fields.email).toBeTruthy()
+    expect(fields.machine).toBeTruthy()
+    const bot = await request.post('/api/forms', { data: { kind: 'apply', name: 'Bot', email: 'bot@example.com', machine: 'Mac, Intel', stack: 'LeRobot', first_test: 'x', company_website: 'http://spam.test' } })
+    expect(bot.status()).toBe(200)
+    expect((await bot.json()).emailed).toBe(false)
+  })
+})

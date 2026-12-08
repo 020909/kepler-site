@@ -17,4 +17,13 @@ describe('form emails', () => {
     expect(notify.replyTo).toBe('m@example.com')
     expect(notify.text).toContain('spam.test')
   })
+  it('a Cohort 1 auto-reply never echoes the applicant’s answers', () => {
+    const apply = { kind: 'apply' as const, name: 'Mallory', email: 'm@example.com', machine: 'Mac, Intel' as const, stack: 'LeRobot' as const, handle: '@m', first_test: 'http://spam.test' }
+    const { notify, autoReply } = buildEmails(apply, 'https://kyroslabs.tech')
+    expect(autoReply.text).not.toContain('spam.test')
+    expect(autoReply.text).not.toContain('Mallory')
+    expect(autoReply.text).toContain('Cohort 1')
+    expect(notify.subject).toContain('[Cohort 1]')
+    expect(notify.text).toContain('spam.test')
+  })
 })
