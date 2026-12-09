@@ -14,7 +14,7 @@ import { FORMATS, RUNTIMES, RUNTIME_CAVEAT } from '@/content/facts'
 
 export const metadata: Metadata = {
   title: 'Product',
-  description: 'Kepler reads robot datasets as they are, tests two models on the same starts, replays the moment a run fails, and gates CI on a real difference. A Mac app for physical AI.',
+  description: 'Kepler reads robot datasets as they are, tests two models on the same starts, replays the moment a run fails, and gates CI on a real difference. A desktop app for physical AI on macOS and Linux.',
   keywords: ['robot policy evaluation', 'VLA model evaluation', 'LeRobot dataset viewer', 'robot dataset quality', 'robot policy CI', 'physical AI tools'],
   alternates: { canonical: '/product' },
 }
@@ -23,21 +23,20 @@ export const metadata: Metadata = {
 // Screens are real captures from kepler-app docs/captures at HEAD.
 const STATIONS = [
   {
+    id: 'code',
+    title: 'Your policy repo, opened as it is',
+    body: 'The policy source, its config and the join between them. Beside the editor, every config key is traced to the file and defaults entry that set it.',
+    src: '/media/app/code.webp',
+    alt: 'Kepler Code: a Diffusion Policy training config open in the editor, the repository tree on the left, and Bindings on the right tracing each task key to the file that sets it.',
+    facts: ['Config keys traced to the file that set them', 'Workbench, Change and Review views', 'Timeline, jobs and diagnostics in one bar'],
+  },
+  {
     id: 'data',
     title: 'Your dataset, worst first',
     body: 'Open a folder as it is. Kepler ranks every episode for idle time, frozen joints, jerky or shaky motion, dropped frames and clipped commands.',
     src: '/media/app/data.webp',
     alt: 'Kepler Data: 14 of 206 PushT episodes need a look, ranked worst quality first, each with the flag and the second it happens.',
     facts: [FORMATS.map((f) => f.name).join(', '), 'No conversion step', 'Leave flagged episodes out of a new version'],
-  },
-  {
-    id: 'evaluate',
-    title: 'Two models, the same starts',
-    body: 'Compared pair by pair, stopping as soon as the answer is clear. Success rates carry a 95% interval, clustered by task.',
-    src: '/media/app/evaluate.webp',
-    crop: 440,
-    alt: 'Kepler Evaluate: pi05_libero_finetuned_v044 is better than smolvla_libero on LIBERO Spatial, 90% against 70%, +20 points, 13 to 29, p < 0.001, 100 pairs.',
-    facts: ['openpi, GR00T, LeRobot, Hub checkpoints', 'MuJoCo, ManiSkill, gym-aloha', 'Bad resets reported apart from the model'],
   },
   {
     id: 'replay',
@@ -91,7 +90,7 @@ export default function ProductPage() {
               <h2 className="display text-[34px] text-ink md:text-[56px] lg:col-span-7">{s.title}</h2>
               <p className="max-w-[460px] text-[17px] leading-relaxed text-mute lg:col-span-5 lg:justify-self-end">{s.body}</p>
             </div>
-            {'replay' in s ? <PushtReplay className="mt-12 md:mt-16" /> : <AppFrame src={s.src} alt={s.alt} crop={'crop' in s ? s.crop : undefined} className="mt-12 md:mt-16" priority={i === 0} />}
+            {'replay' in s ? <PushtReplay className="mt-12 md:mt-16" /> : <AppFrame src={s.src} alt={s.alt} className="mt-12 md:mt-16" priority={i === 0} />}
             <ul className="mt-8 grid gap-4 sm:grid-cols-3">
               {s.facts.map((f) => <li key={f} className="border-t border-hairline pt-4 text-[15px] text-body">{f}</li>)}
             </ul>
