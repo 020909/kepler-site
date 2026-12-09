@@ -41,7 +41,7 @@ const STATIONS = [
   {
     id: 'replay',
     title: 'The second it goes wrong',
-    body: 'Two models, one start, replayed from the test’s own log. diffusion_pusht pushes the T almost home; vqbet_pusht never touches it.',
+    body: 'Two models, one start, replayed from the test’s own log. diffusion_pusht pushes the T almost home; vqbet_pusht never touches it. This is one start of 50: across all 50 they solved 30 and 26, no clear winner, and Kepler says so.',
     replay: true,
     src: '',
     alt: '',
