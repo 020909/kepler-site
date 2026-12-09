@@ -46,6 +46,8 @@ const release = {
   python: facts.python,
   repo: REPO,
   assets: facts.assets.map((a) => ({ ...a, url: `https://github.com/${REPO}/releases/download/${tag}/${a.file}` })),
+  // Linux x64 builds come from kepler-app's Linux workflow and are uploaded there; sync-app.mjs reads them back.
+  linux: (facts.linux ?? []).map((a) => ({ ...a, url: `https://github.com/${REPO}/releases/download/${tag}/${a.file}` })),
 }
 writeFileSync(path.join(ROOT, 'content/releases.json'), JSON.stringify(release, null, 2) + '\n')
 console.log(`releases.json → ${REPO}@${tag}`)

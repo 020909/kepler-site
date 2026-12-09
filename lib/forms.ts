@@ -23,8 +23,8 @@ export const careersSchema = z.object({
   company_website: honeypot,
 })
 
-/** Cohort 1 private beta application. Cohort 1 is macOS only; Linux applicants are noted for Cohort 2. */
-export const MACHINES = ['Mac, Apple Silicon (M1–M4)', 'Mac, Intel', 'Ubuntu or Linux (Cohort 2)', 'Other'] as const
+/** Cohort 1 private beta application. Cohort 1 is macOS and Linux x64; Windows is not built, so it is noted for later. */
+export const MACHINES = ['Mac, Apple Silicon (M1–M4)', 'Mac, Intel', 'Ubuntu or Linux x64', 'Windows or other (later)'] as const
 export const STACKS = ['LeRobot', 'ROS 2', 'openpi / Diffusion Policy', 'Isaac Lab / GR00T', 'MuJoCo / ManiSkill', 'Other'] as const
 
 export const applySchema = z.object({

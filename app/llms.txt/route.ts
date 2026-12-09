@@ -9,7 +9,7 @@ export function GET() {
   const lines = [
     '# Kepler',
     '',
-    `> Kepler is a Mac app for physical AI by Kyros Labs. It tests robot policies fairly (two models on the same starts, paired 95% interval), ranks the episodes in a robot dataset worst first, and proves what changed with signed results. Version ${release.version}, free during beta, simulation only, macOS ${release.minMacOS.replace(/\.0$/, '')} or newer on Apple Silicon and Intel.`,
+    `> Kepler is a desktop app for physical AI by Kyros Labs, for macOS and Linux. It tests robot policies fairly (two models on the same starts, paired 95% interval), ranks the episodes in a robot dataset worst first, and proves what changed with signed results. Version ${release.version}, free during beta, simulation only, macOS ${release.minMacOS.replace(/\.0$/, '')} or newer on Apple Silicon and Intel, and Linux x64 (Ubuntu 22.04 or newer) as a .deb or AppImage. No Windows build.`,
     '',
     `Reads: ${FORMATS.map((f) => `${f.name} (${f.detail})`).join('; ')}.`,
     `Tests: ${MODEL_SOURCES.map((m) => `${m.name} (${m.detail})`).join('; ')}.`,

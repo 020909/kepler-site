@@ -35,7 +35,7 @@ export function Footer() {
 
         <div className="mt-20 flex flex-col gap-2 border-t border-hairline py-6 text-[12px] text-mute sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono tabular">
-            Kepler {release.version} · macOS {release.minMacOS.replace(/\.0$/, '')}+ · Apple Silicon and Intel
+            Kepler {release.version} · macOS {release.minMacOS.replace(/\.0$/, '')}+ · Linux x64
           </p>
           <p>© 2026 Kyros Labs</p>
         </div>

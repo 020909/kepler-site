@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 
 const field = 'h-11 rounded-[8px] border-hairline-strong bg-void px-3.5 text-[15px] text-ink focus-visible:border-white/30 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
 
-export const APPLIED_MESSAGE = 'You’re on the Cohort 1 list. We onboard macOS testers (Apple Silicon and Intel) in small batches first, and will email your private download link when your slot opens. Linux applicants will be told when Cohort 2 opens.'
+export const APPLIED_MESSAGE = 'You’re on the Cohort 1 list. We onboard macOS and Linux testers in small batches and will email your private download link when your slot opens. There is no Windows build yet; we will tell you if that changes.'
 
 /** A row of pill-shaped radio buttons; one choice, keyboard-friendly (arrow keys move between them). */
 function Choice({ name, label, options, value, onChange, error }: { name: string; label: string; options: readonly string[]; value: string; onChange: (v: string) => void; error?: string }) {

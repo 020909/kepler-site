@@ -35,6 +35,10 @@ describe.skipIf(!hasApp)('sync from kepler-app', () => {
   it('records the changelog lines for this version', () => {
     const c = JSON.parse(readFileSync('content/changelog.json', 'utf8'))
     expect(c[0].version).toBe(facts.version)
-    expect(c[0].lines.length).toBeGreaterThanOrEqual(5)
+    expect(c[0].commit).toBe(facts.commit)
+    // A point release can be short (0.9.0-beta.3 has two lines); every released version keeps its lines.
+    for (const r of c) expect(r.lines.length).toBeGreaterThanOrEqual(1)
+    expect(c.reduce((n: number, r: { lines: string[] }) => n + r.lines.length, 0)).toBeGreaterThanOrEqual(5)
+    expect(c.map((r: { version: string }) => r.version)).toContain('0.9.0-beta.1')
   })
 })

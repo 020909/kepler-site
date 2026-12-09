@@ -20,7 +20,7 @@ export default function SecurityPage() {
       <ul>
         {HARDENING.map((h) => <li key={h}>{h}</li>)}
       </ul>
-      <p>Kepler has no servers of its own and no telemetry. Credentials you add, such as a Kaggle key, are kept in your macOS login keychain.</p>
+      <p>Kepler has no servers of its own and no telemetry. Credentials you add, such as a Kaggle key, are kept in your macOS login keychain, or on Linux in ~/.kepler/keychain.json, a file only you can read.</p>
 
       <h2>Checking a download</h2>
       <p>Every dmg is published with its SHA-256. The values for {release.version} are on the <Link href="/download">download page</Link> and beside each file on GitHub. The builds are not code-signed yet, so the hash is how you check that what arrived is what was published.</p>

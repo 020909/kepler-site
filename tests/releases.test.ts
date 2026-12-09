@@ -16,8 +16,20 @@ describe('releases.json', () => {
     }
   })
 
+  it('records the Linux x64 builds beside the dmgs', () => {
+    expect(release.assets.map((a) => a.arch).sort()).toEqual(['arm64', 'x64'])
+    expect(release.linux.map((a) => a.kind).sort()).toEqual(['appimage', 'deb'])
+    for (const a of facts.linux) {
+      const r = release.linux.find((x) => x.kind === a.kind)!
+      expect(r.bytes).toBe(a.bytes)
+      expect(r.sha256).toMatch(/^[0-9a-f]{64}$/)
+      expect(r.sha256).toBe(a.sha256)
+      expect(r.file).toContain(release.version)
+    }
+  })
+
   it('pins every download to the version tag, never latest', () => {
-    for (const a of release.assets) {
+    for (const a of [...release.assets, ...release.linux]) {
       expect(a.url).toBe(`https://github.com/${release.repo}/releases/download/${release.tag}/${a.file}`)
       expect(a.url).not.toContain('latest')
     }

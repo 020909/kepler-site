@@ -6,7 +6,7 @@ export function Demo() {
   return (
     <section className="bg-canvas py-24 md:py-36">
       <Container>
-        <SectionHead label="Kepler for Mac" title="See it work" link={{ href: '/product', label: 'Explore the product' }} />
+        <SectionHead label="Kepler for macOS and Linux" title="See it work" link={{ href: '/product', label: 'Explore the product' }} />
         <HomeDemo className="mt-14" />
         <div className="mt-24 grid gap-6 lg:grid-cols-12 lg:items-end md:mt-32">
           <h3 className="display text-[30px] text-ink md:text-[44px] lg:col-span-7">Two models, one start</h3>

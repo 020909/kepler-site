@@ -26,17 +26,17 @@ export const COMPARE: Compare[] = [
     keywords: ['MuJoCo alternative', 'MuJoCo alternatives', 'MuJoCo vs Isaac Sim', 'MuJoCo policy evaluation', 'MuJoCo Menagerie'],
     summary: 'Kepler is not a MuJoCo alternative. It runs on MuJoCo, and adds what a physics engine leaves to you: a fair test of two models, a dataset ranked worst first, and a result you can hand over.',
     rows: [
-      { topic: 'What it is', them: 'A physics engine you call from code.', kepler: 'A Mac app for physical AI that uses MuJoCo for physics.' },
+      { topic: 'What it is', them: 'A physics engine you call from code.', kepler: 'A desktop app for physical AI, on macOS and Linux, that uses MuJoCo for physics.' },
       { topic: 'Physics', them: 'The engine itself.', kepler: 'One engine, MuJoCo. The second simulator is a labelled MuJoCo solver variant.' },
       { topic: 'Comparing two models', them: 'Out of scope for an engine.', kepler: 'Same starts for both, paired 95% interval, stops when the answer is clear.' },
       { topic: 'Dataset quality', them: 'Out of scope for an engine.', kepler: 'Every episode ranked for idle time, frozen joints, jerky motion, dropped frames and clipped commands.' },
-      { topic: 'Setup', them: 'Install the library and write the loop.', kepler: 'Kepler builds its MuJoCo environment from your Python 3.10 to 3.13 on first use.' },
+      { topic: 'Setup', them: 'Install the library and write the loop.', kepler: 'Kepler builds its MuJoCo environment from your own Python on first use: 3.11 to 3.13 on Apple Silicon and Linux (MuJoCo 4.0.1 needs 3.11+), 3.10 to 3.13 on an Intel Mac.' },
     ],
     together: 'Keep MuJoCo as the engine. Use Kepler to decide whether a new checkpoint is actually better on the same MuJoCo starts.',
     sources: [{ label: 'MuJoCo', href: 'https://mujoco.org' }],
     faq: [
       { q: 'Is Kepler a MuJoCo alternative?', a: 'No. Kepler runs on MuJoCo. It adds paired model tests, dataset quality ranking and signed results on top of the engine.' },
-      { q: 'Does Kepler need a GPU to run MuJoCo?', a: 'No. Kepler runs on a Mac, on Apple Silicon or Intel, with Python 3.10 to 3.13 for physics.' },
+      { q: 'Does Kepler need a GPU to run MuJoCo?', a: 'No. MuJoCo runs on the CPU. Kepler runs on macOS (Apple Silicon or Intel) and Linux x64 (Ubuntu 22.04 or newer). Physics needs Python 3.11 to 3.13 on Apple Silicon and Linux, or 3.10 to 3.13 on an Intel Mac. On Ubuntu 22.04, install it with sudo apt install python3.11 python3.11-venv; on 24.04, sudo apt install python3-venv.' },
     ],
   },
   {
@@ -48,8 +48,8 @@ export const COMPARE: Compare[] = [
     keywords: ['Isaac Lab alternative', 'Isaac Lab Arena', 'Isaac Lab Mac', 'Isaac Lab vs Isaac Sim', 'robot policy evaluation on Mac'],
     summary: 'Isaac Lab is a GPU-accelerated framework for training robot policies. Kepler is where you check what training produced: it imports Isaac Lab-Arena results and compares checkpoints episode by episode.',
     rows: [
-      { topic: 'What it is', them: 'An open-source, GPU-accelerated framework for reinforcement learning, imitation learning and post-training.', kepler: 'A Mac app that tests models, ranks datasets and proves what changed.' },
-      { topic: 'Where it runs', them: 'Locally or distributed across a cluster, with Isaac Sim or Kit-less Newton workflows.', kepler: 'On a Mac, Apple Silicon or Intel. No NVIDIA GPU needed.' },
+      { topic: 'What it is', them: 'An open-source, GPU-accelerated framework for reinforcement learning, imitation learning and post-training.', kepler: 'A desktop app that tests models, ranks datasets and proves what changed.' },
+      { topic: 'Where it runs', them: 'Locally or distributed across a cluster, with Isaac Sim or Kit-less Newton workflows.', kepler: 'On a Mac (Apple Silicon or Intel) or Linux x64. No NVIDIA GPU needed.' },
       { topic: 'Sensors', them: 'RTX-based cameras, LIDAR and contact sensors.', kepler: 'Reads the camera streams already in your recordings.' },
       { topic: 'Results', them: 'Arena experiment folders with per-episode results.', kepler: 'Imports those folders and compares checkpoints with a paired 95% interval.' },
       { topic: 'Training', them: 'The trainer.', kepler: 'Watches Isaac Lab (rsl_rl) checkpoints for regressions. Never reimplements a trainer.' },
@@ -87,7 +87,7 @@ export const COMPARE: Compare[] = [
     name: 'Foxglove',
     title: 'Kepler and Foxglove',
     seoTitle: 'Kepler and Foxglove: rosbag2 MCAP episode quality',
-    description: 'Foxglove plays back and visualises robot logs. Kepler ranks the episodes in a dataset worst first and compares two models with a paired interval. A Mac app for physical AI.',
+    description: 'Foxglove plays back and visualises robot logs. Kepler ranks the episodes in a dataset worst first and compares two models with a paired interval. A desktop app for physical AI on macOS and Linux.',
     keywords: ['Foxglove alternative', 'rosbag2 MCAP', 'MCAP file viewer', 'ROS 2 bag analysis', 'robot data quality tool'],
     summary: 'Foxglove is for playback, log inspection and fleet telemetry. Kepler is for judgement: which episodes are bad, and whether a model change made the robot better.',
     rows: [

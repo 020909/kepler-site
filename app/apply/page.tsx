@@ -4,7 +4,7 @@ import { ApplyForm } from '@/components/site/ApplyForm'
 
 export const metadata: Metadata = {
   title: 'Request beta access',
-  description: 'Apply for the Kepler Cohort 1 private beta: macOS on Apple Silicon or Intel. Linux applicants are noted for Cohort 2.',
+  description: 'Apply for the Kepler Cohort 1 private beta: macOS on Apple Silicon or Intel, and Linux x64 on Ubuntu 22.04 or newer.',
   alternates: { canonical: '/apply' },
 }
 
@@ -20,7 +20,7 @@ export default function ApplyPage() {
       <Container className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h1 className="display max-w-[12ch] text-[44px] text-ink md:text-[72px]">Request beta access</h1>
-          <p className="mt-6 max-w-[440px] text-[18px] leading-relaxed text-body">Cohort 1 is macOS, on Apple Silicon or Intel. Ubuntu and Linux come in Cohort 2; apply now and we will tell you when it opens.</p>
+          <p className="mt-6 max-w-[440px] text-[18px] leading-relaxed text-body">Cohort 1 is macOS on Apple Silicon or Intel, and Linux x64 on Ubuntu 22.04 or newer. Windows is not built yet.</p>
           <ol className="mt-12 flex flex-col gap-6">
             {STEPS.map((s) => (
               <li key={s.n} className="grid grid-cols-[44px_1fr] border-t border-hairline pt-5">

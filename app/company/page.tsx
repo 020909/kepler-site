@@ -7,7 +7,7 @@ import { release } from '@/lib/releases'
 
 export const metadata: Metadata = {
   title: 'Company',
-  description: 'Kyros Labs builds Kepler, a Mac app that tests physical AI fairly and proves what changed.',
+  description: 'Kyros Labs builds Kepler, a desktop app for macOS and Linux that tests physical AI fairly and proves what changed.',
   alternates: { canonical: '/company' },
 }
 
@@ -21,7 +21,7 @@ const PRINCIPLES = [
 export default function CompanyPage() {
   return (
     <>
-      <PageHeader title="Kyros Labs builds the instrument for robot learning." lede="Kepler, our first product, is a Mac app that tests physical AI fairly, catches the bad episodes in a dataset, and proves what changed." />
+      <PageHeader title="Kyros Labs builds the instrument for robot learning." lede="Kepler, our first product, is a desktop app for macOS and Linux that tests physical AI fairly, catches the bad episodes in a dataset, and proves what changed." />
 
       <Section>
         <Container className="grid gap-12 lg:grid-cols-12">
@@ -63,7 +63,7 @@ export default function CompanyPage() {
               rows={[
                 { label: 'Company', value: 'Kyros Labs' },
                 { label: 'Product', value: `Kepler ${release.version}` },
-                { label: 'Platform', value: 'macOS, Apple Silicon and Intel' },
+                { label: 'Platform', value: 'macOS (Apple Silicon and Intel), Linux x64 (Ubuntu 22.04+)' },
                 { label: 'Price', value: 'Free during beta' },
                 { label: 'Stage', value: 'Beta, simulation only' },
               ]}

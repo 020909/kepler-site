@@ -15,10 +15,10 @@ const jsonLd = {
   '@type': 'SoftwareApplication',
   name: 'Kepler',
   applicationCategory: 'DeveloperApplication',
-  operatingSystem: `macOS ${release.minMacOS.replace(/\.0$/, '')} or newer`,
+  operatingSystem: `macOS ${release.minMacOS.replace(/\.0$/, '')} or newer, Linux x64 (Ubuntu 22.04 or newer)`,
   softwareVersion: release.version,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free during beta' },
-  description: 'A Mac app for physical AI: test robot policies fairly, catch the bad episodes in a dataset, and prove what changed.',
+  description: 'A desktop app for physical AI on macOS and Linux: test robot policies fairly, catch the bad episodes in a dataset, and prove what changed.',
   url: SITE_URL,
   publisher: { '@type': 'Organization', name: 'Kyros Labs', url: SITE_URL },
 }

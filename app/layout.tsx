@@ -9,7 +9,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { SITE_URL } from '@/lib/site'
 
 const description =
-  'Kepler is a Mac app for physical AI: robot policy evaluation for VLA models like pi0 and GR00T, a LeRobot and ROS 2 MCAP dataset viewer that ranks bad episodes, and signed results. Free during beta.'
+  'Kepler is a desktop app for physical AI on macOS and Linux: robot policy evaluation for VLA models like pi0 and GR00T, a LeRobot and ROS 2 MCAP dataset viewer that ranks bad episodes, and signed results. Free during beta.'
 
 const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat', display: 'swap' })
 

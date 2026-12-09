@@ -1,25 +1,49 @@
 {
-  "version": "0.9.0-beta.1",
+  "version": "0.9.0-beta.3",
   "minMacOS": "13.0",
-  "python": "3.10–3.13",
-  "commit": "db5aa1c02",
-  "builtOn": "2026-12-06",
+  "python": {
+    "darwin-x64": "3.10–3.13",
+    "darwin-arm64": "3.11–3.13",
+    "linux-x64": "3.11–3.13"
+  },
+  "commit": "7d1ae2cb5",
+  "builtOn": "2026-12-08",
   "assets": [
     {
       "arch": "arm64",
       "label": "Apple Silicon",
       "file": "Kepler-arm64.dmg",
-      "bytes": 189290673,
-      "sha256": "110b091584f25ad8190bcf689eeb240c913850962b6b3ba6270e16e268bf3345",
+      "bytes": 189348471,
+      "sha256": "f5f511ec118d4b1c05c8229ee300480feaca8dbc7444ca37eefab90d5a00a372",
       "minMacOS": "13.0"
     },
     {
       "arch": "x64",
       "label": "Intel",
       "file": "Kepler-x64.dmg",
-      "bytes": 197665563,
-      "sha256": "7f5fe9cfa2a434f4513b5ab3ebf32ce3521b30e4a33031a969c51ecac15b2f5b",
+      "bytes": 197729184,
+      "sha256": "a213cedfaf75e51f9ddddcbb9a0bf401f2dfe5bd71cbbda4437069ff3848760d",
       "minMacOS": "13.0"
+    }
+  ],
+  "linux": [
+    {
+      "kind": "deb",
+      "label": "Ubuntu (.deb)",
+      "file": "Kepler-0.9.0-beta.3-amd64.deb",
+      "arch": "x64",
+      "bytes": 139875452,
+      "sha256": "2cbf441761dd8246a7257ffecae95119fa46d4bd4828d68d06bff58fdb537e24",
+      "minOS": "Ubuntu 22.04"
+    },
+    {
+      "kind": "appimage",
+      "label": "AppImage",
+      "file": "Kepler-0.9.0-beta.3-x86_64.AppImage",
+      "arch": "x64",
+      "bytes": 177687889,
+      "sha256": "e73d72bee27ec1ba4d4acc9e653cd91db1303f8fa8ddaa8531f5f5cbabd03640",
+      "minOS": "Ubuntu 22.04"
     }
   ]
 }

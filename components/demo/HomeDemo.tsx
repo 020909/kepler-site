@@ -32,7 +32,7 @@ const SCENES: Scene[] = [
       { x: 481, y: 304, w: 709, h: 84, at: SENT + 1800 },
       { x: 481, y: 389, w: 709, h: 60, at: SENT + 2500 },
       { x: 481, y: 450, w: 709, h: 62, at: SENT + 3200 },
-      { x: 470, y: 535, w: 760, h: 100, at: SENT + 3800 },
+      { x: 470, y: 532, w: 760, h: 28, at: SENT + 3800 },
     ],
     length: SENT + 7600,
   },

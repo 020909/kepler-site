@@ -28,7 +28,7 @@ export const READS = ['LeRobot v2.1 / v3', 'ROS 2 MCAP', 'HDF5', 'RLDS', 'Zarr',
 
 /** docs/kepler-for-robotics-teams.md:25, docs/limitations.md (Kaggle is the proven training path) */
 export const RUNTIMES = [
-  { name: 'This Mac', detail: 'Tests and data, local.' },
+  { name: 'This machine', detail: 'Tests and data, local, on a Mac or a Linux box.' },
   { name: 'Your GPU box', detail: 'Over SSH, keys only.' },
   { name: 'Slurm', detail: 'Through the login node: partition, GPUs, time limit. squeue and sacct followed.' },
   { name: 'Kaggle T4', detail: 'Free. Counted against the week’s quota: 30 GPU hours, 12 hour sessions.' },
@@ -65,11 +65,12 @@ export const SIGNED_BUNDLE = {
   doesNotProve: ['That the physics is right', 'That the number is significant', 'That the result may be redistributed', 'That the run was fair'],
 } as const
 
-/** site/index.html "What it does not do" + docs/limitations.md + docs/kepler-for-robotics-teams.md:49-52; cloud calls: src/shared/settings.ts privacy.cloud */
+/** site/index.html "What it does not do" + docs/limitations.md + docs/kepler-for-robotics-teams.md:49-52; cloud calls: src/shared/settings.ts privacy.cloud;
+ *  Linux: docs/beta/README.md, .github/workflows/linux.yml (headless on ubuntu-22.04 and ubuntu-24.04), v0.9.0-beta.3 release notes */
 export const LIMITS = [
   { title: 'It does not drive a robot.', body: 'No command reaches hardware. Every deployment surface is simulated, with a safety envelope and a watchdog.' },
-  { title: 'It is not signed, and it does not update itself.', body: 'One extra step on first launch, and a manual drag for every version after it.' },
-  { title: 'macOS only.', body: 'No Linux build and no Windows build in this beta.' },
+  { title: 'It is not signed, and it does not update itself.', body: 'One extra step on a Mac’s first launch, and a manual download for every version after it, on macOS and Linux.' },
+  { title: 'macOS and Linux x64. No Windows.', body: 'Linux ships as an AppImage and a .deb for Ubuntu 22.04 or newer. It is verified headless on Ubuntu 22.04 and 24.04, physics included; the desktop with a mouse, Kaggle training, sign-in and the data path are not yet tested on Linux. There is no Windows build.' },
   { title: 'One physics engine.', body: 'The second simulator is a labelled MuJoCo solver variant, not a second engine.' },
   { title: 'No cloud model by default.', body: 'The agent uses a model on your machine. A hosted model runs only if you turn on Allow cloud calls and add your own key.' },
   { title: 'Training needs your Kaggle quota.', body: '30 GPU hours a week and a 12 hour session cap. SSH and Slurm were tested only against stand-ins.' },
@@ -77,11 +78,12 @@ export const LIMITS = [
   { title: 'Unverified setups say so.', body: 'A pairing not yet matched against a published number is labelled Unverified setup and cannot be signed.' },
 ] as const
 
-/** site/index.html "What it needs" */
+/** site/index.html "What it needs"; Python window: kepler-app src/shared/environment.ts (MuJoCo 4.0.1 needs 3.11+ on Apple Silicon and Linux) */
 export const REQUIREMENTS = [
   { title: 'macOS 13 or newer', body: 'On Apple Silicon or Intel. Take the Intel build on an Intel Mac.' },
-  { title: 'Nothing to compile', body: 'No Node, no pnpm. The dmg carries everything the app starts with.' },
-  { title: 'Python 3.10–3.13 for physics', body: 'The dmg does not carry an interpreter. On first physics use Kepler builds its MuJoCo environment from a Python installed from Homebrew or python.org. Apple’s built-in Python 3.9 is refused by name. Everything outside physics runs without it.' },
+  { title: 'Linux x64 (Ubuntu 22.04 or newer)', body: 'A .deb for Ubuntu and Debian, or an AppImage. No ARM Linux build.' },
+  { title: 'Nothing to compile', body: 'No Node, no pnpm. The dmg, .deb and AppImage carry everything the app starts with.' },
+  { title: 'Python for physics', body: '3.10–3.13 on an Intel Mac; 3.11–3.13 on Apple Silicon and Linux, because MuJoCo 4.0.1 needs 3.11 or newer. The app does not carry an interpreter: on first physics use Kepler builds its MuJoCo environment from one already installed. Apple’s built-in Python 3.9, and Ubuntu 22.04’s own 3.10, are refused by name. Everything outside physics runs without it.' },
   { title: 'No account needed', body: 'A Kyros Labs account is optional. Projects, datasets and model tests work without it; model tests run on your own free Kaggle account, with your own quota.' },
   { title: 'No telemetry, no cloud model by default', body: 'A model test or dataset fetch sends only what its chosen service needs: Hugging Face, your Kaggle account, or a host you name. A hosted model is used only if you turn on Allow cloud calls and add your own key.' },
 ] as const
@@ -94,6 +96,23 @@ export const INSTALL_STEPS = [
 ] as const
 export const QUARANTINE_COMMAND = 'xattr -dr com.apple.quarantine /Applications/Kepler.app'
 
+/** v0.9.0-beta.3 release notes, "Linux" */
+export const LINUX_PYTHON = [
+  { os: 'Ubuntu 24.04', command: 'sudo apt install python3-venv' },
+  { os: 'Ubuntu 22.04', command: 'sudo apt install python3.11 python3.11-venv' },
+] as const
+export const appImageCommand = (file: string) => `chmod +x ${file} && ./${file}`
+export const debCommand = (file: string) => `sudo apt install ./${file}`
+
+/** kepler-app CHANGELOG.md 0.9.0-beta.2 and 0.9.0-beta.3 */
+export const IN_THE_APP = [
+  { title: 'Terms on first launch', body: 'Kepler asks you to accept the Terms and Privacy Policy (version 2026-12-08) and keeps the answer on this machine. It asks again when they change.' },
+  { title: 'Send feedback, Report a bug', body: 'In the Help menu, Settings > About and the command palette. Both open your browser; nothing is sent from the app.' },
+  { title: 'Delete local data', body: 'Settings > Profile > Delete local data / Request account deletion signs you out, removes the sign-in from the keychain, and opens a Privacy request to delete the account. Answered within 30 days.' },
+  { title: 'Prompts up to 32,000 characters', body: 'Longer prompts are refused with a plain message: attach large files by path instead.' },
+  { title: 'Zero telemetry', body: 'The app sends no usage data, crash reports or analytics.' },
+] as const
+
 /** kepler-app commit 1cc66837f, src/main/hardening.ts */
 export const HARDENING = [
   'The app window runs with Electron’s renderer sandbox on.',
@@ -102,6 +121,12 @@ export const HARDENING = [
 ] as const
 
 /** docs/uninstall.md */
+export const UNINSTALL_LINUX = [
+  { what: 'The application', where: 'sudo apt remove kepler, or delete the AppImage' },
+  { what: 'The profile', where: '~/.config/Kepler/' },
+  { what: 'The cache', where: '~/.cache/Kepler/' },
+  { what: 'Secrets', where: '~/.kepler/keychain.json (readable only by you)' },
+] as const
 export const UNINSTALL = [
   { what: 'The application', where: '/Applications/Kepler.app' },
   { what: 'The profile', where: '~/Library/Application Support/Kepler/' },

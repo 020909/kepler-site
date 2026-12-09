@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms" lede="The terms for using the Kepler beta, a Kyros Labs account and this website." updated="8 December 2026">
       <h2>Agreeing to these terms</h2>
-      <p>These terms are an agreement between you and Kyros Labs. You accept them when you tick the box at sign-in, or when you install or use Kepler. If you use Kepler for an organisation, you confirm you may accept these terms for it. If you do not agree, do not use Kepler.</p>
+      <p>These terms are an agreement between you and Kyros Labs. Kyros Labs is an independent, unincorporated project, not a registered company; it is operated through the <Link href="/contact">contact form</Link>, which is how to reach us about anything here. You accept them when you tick the box at sign-in, when Kepler asks on first launch, or when you install or use Kepler. If you use Kepler for an organisation, you confirm you may accept these terms for it. If you do not agree, do not use Kepler.</p>
 
       <h2>Who may use Kepler</h2>
       <p>You must be at least 16 years old and able to form a binding contract. Kepler is not directed to children.</p>
@@ -28,7 +28,7 @@ export default function TermsPage() {
       <p>An account is optional. If you create one, give a real email address, keep access to it secure, and tell us through the <Link href="/contact?topic=privacy">contact form</Link> if you think it has been misused. We may suspend an account that breaks these terms.</p>
 
       <h2>Your data, and services you connect</h2>
-      <p>Your projects, datasets and results are yours and stay on your Mac unless you send them. We claim no rights in them. When you connect Kaggle, Hugging Face, a model provider, your own machines or any host you name, that service’s own terms apply, and its quotas and costs are yours.</p>
+      <p>Your projects, datasets and results are yours and stay on your computer unless you send them. We claim no rights in them. When you connect Kaggle, Hugging Face, a model provider, your own machines or any host you name, that service’s own terms apply, and its quotas and costs are yours.</p>
 
       <h2>Acceptable use</h2>
       <p>Do not use Kepler or this site to break the law; to attack, probe or overload any system; to get around rate limits, bot checks or other protections; to submit forms automatically or with someone else’s email address; to access data that is not yours; or to present a result as verified when Kepler says it is not. Do not use Kepler in breach of export control or sanctions laws.</p>

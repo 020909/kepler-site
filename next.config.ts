@@ -13,6 +13,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    // Browsers and the CDN keep everything under public/media for a year, which protects the free bandwidth tier.
+    // The catch: a browser that has a file will not ask for it again, so a changed capture or video needs a NEW
+    // file name (thennow-2.mp4), not an overwrite, or returning visitors keep the old one.
+    return [
+      { source: "/media/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
+  },
   async redirects() {
     // 301 on purpose: the production check for retired URLs asks for 301 (see commit 1934354).
     return [

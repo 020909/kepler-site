@@ -13,15 +13,31 @@ export type ReleaseAsset = {
   url: string
 }
 
+/** Linux x64 builds, kept apart from the dmgs: `assets` stays the two Mac builds. */
+export type LinuxAsset = {
+  kind: 'deb' | 'appimage'
+  arch: 'x64'
+  label: string
+  file: string
+  bytes: number
+  sha256: string
+  minOS: string
+  url: string
+}
+
+export type Platform = 'darwin-x64' | 'darwin-arm64' | 'linux-x64'
+
 export type Release = {
   version: string
   tag: string
   date: string
   commit: string
   minMacOS: string
-  python: string
+  /** Python window for physics, per platform (MuJoCo 4.0.1 on Apple Silicon and Linux needs 3.11+). */
+  python: Record<Platform, string>
   repo: string
   assets: ReleaseAsset[]
+  linux: LinuxAsset[]
 }
 
 /** The release the site offers. Written by scripts/publish-release.mjs from content/app-facts.json. */
@@ -39,6 +55,12 @@ export function formatBytes(bytes: number): string {
 export function asset(arch: Arch): ReleaseAsset {
   const a = release.assets.find((x) => x.arch === arch)
   if (!a) throw new Error(`no ${arch} asset in content/releases.json`)
+  return a
+}
+
+export function linuxAsset(kind: LinuxAsset['kind']): LinuxAsset {
+  const a = release.linux.find((x) => x.kind === kind)
+  if (!a) throw new Error(`no ${kind} asset in content/releases.json`)
   return a
 }
 

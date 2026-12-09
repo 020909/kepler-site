@@ -17,7 +17,7 @@ export function Hero() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <h1 className="display max-w-[14ch] text-[44px] text-ink sm:text-[64px] lg:text-[88px]">Test physical AI fairly</h1>
           <div className="max-w-[380px] lg:pb-3">
-            <p className="text-[18px] leading-relaxed text-body">Catch the bad episodes. Prove what changed. A Mac app, free during beta.</p>
+            <p className="text-[18px] leading-relaxed text-body">Catch the bad episodes. Prove what changed. For macOS and Linux, free during beta.</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <ApplyButton />
               <Button asChild variant="outline" size="lg"><Link href="/docs">Docs <ArrowRightIcon aria-hidden /></Link></Button>

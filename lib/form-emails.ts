@@ -21,7 +21,7 @@ export function buildEmails(f: Submission, siteUrl: string): { notify: Omit<Mail
       autoReply: {
         to: f.email,
         subject: 'You are on the Kepler Cohort 1 list',
-        text: `You are on the Kepler Cohort 1 list. We onboard macOS testers (Apple Silicon and Intel) in small batches and will email your private download link when your slot opens. Linux applicants are noted for Cohort 2.\n\nIf you did not apply, ignore this email.\n\nKyros Labs · ${siteUrl}`,
+        text: `You are on the Kepler Cohort 1 list. We onboard macOS and Linux testers in small batches and will email your private download link when your slot opens. There is no Windows build yet.\n\nIf you did not apply, ignore this email.\n\nKyros Labs · ${siteUrl}`,
       },
     }
   }

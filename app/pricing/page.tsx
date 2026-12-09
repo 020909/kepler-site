@@ -71,7 +71,7 @@ const FAQ = [
   { q: 'Who pays for compute?', a: 'You do, on your own machines or your own free Kaggle account. Training runs on Kaggle against your quota: 30 GPU hours a week, 12 hour sessions. Training over SSH or Slurm is not built yet.' },
   { q: 'Do I need an account?', a: 'No. No account is needed to open a project or a dataset.' },
   { q: 'Where does my data go?', a: 'Nowhere unless you send it. A model test or dataset fetch sends only what its chosen service needs: Hugging Face, your Kaggle account, or a host you name. There is no telemetry.' },
-  { q: 'Is there a Linux or Windows build?', a: 'Not in this beta. Kepler runs on macOS 13 or newer, on Apple Silicon and Intel.' },
+  { q: 'Is there a Linux or Windows build?', a: 'Linux, yes: Kepler runs on Linux x64 (Ubuntu 22.04 or newer) as a .deb or an AppImage, and on macOS 13 or newer on Apple Silicon and Intel. There is no Windows build.' },
 ]
 
 function PlanCard({ plan }: { plan: Plan }) {
@@ -125,7 +125,7 @@ export default function PricingPage() {
           <div className="mx-auto grid max-w-[1180px] gap-4 md:grid-cols-3">
             {PLANS.map((p) => <PlanCard key={p.name} plan={p} />)}
           </div>
-          <p className="mx-auto mt-6 max-w-[1180px] text-[13px] text-mute">Kepler {release.version} · macOS {release.minMacOS.replace(/\.0$/, '')} or newer · Apple Silicon and Intel</p>
+          <p className="mx-auto mt-6 max-w-[1180px] text-[13px] text-mute">Kepler {release.version} · macOS {release.minMacOS.replace(/\.0$/, '')} or newer, Apple Silicon and Intel · Linux x64, Ubuntu 22.04 or newer</p>
         </Container>
       </section>
 
