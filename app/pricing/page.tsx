@@ -39,7 +39,7 @@ const PLANS: Plan[] = [
       { title: 'Evaluate', items: ['openpi, GR00T, LeRobot and Hub checkpoints', 'Paired 95% interval on the same starts', 'Signed results, verified offline'] },
       { title: 'Agent', items: ['Local models through Ollama or LM Studio', 'Four lanes on one question'] },
     ],
-    cta: { href: '/apply', label: 'Request beta access' },
+    cta: { href: '/apply', label: 'Get the beta' },
     featured: true,
   },
   {

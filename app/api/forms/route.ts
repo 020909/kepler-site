@@ -41,14 +41,15 @@ export async function POST(req: Request) {
   const hash = ipHash(req)
 
   // An application stores the machine as its topic, the first test as its message, and the rest as details.
+  // Optional apply fields arrive as '' and are stored as null: the table's length checks pass on null.
   const { data, error } = await supabase().rpc('submit_form', {
     p_kind: f.kind,
     p_email: f.email,
     p_ip_hash: hash,
-    p_name: f.kind === 'updates' ? null : f.name,
+    p_name: f.kind === 'updates' ? null : f.name || null,
     p_topic: f.kind === 'updates' ? null : f.kind === 'apply' ? f.machine : f.topic,
-    p_message: f.kind === 'updates' ? null : f.kind === 'apply' ? f.first_test : f.message,
-    p_details: f.kind === 'apply' ? { stack: f.stack, handle: f.handle || null } : null,
+    p_message: f.kind === 'updates' ? null : f.kind === 'apply' ? f.first_test || null : f.message,
+    p_details: f.kind === 'apply' ? { stack: f.stack || null, handle: f.handle || null } : null,
   })
   if (error) {
     if (error.message.includes('rate_limited')) return json({ error: 'Too many messages from this connection or address. Try again later.' }, 429)
@@ -72,7 +73,7 @@ export async function POST(req: Request) {
       return json({ ok: true, emailed, message: emailed ? 'Check your inbox to confirm.' : 'Saved. A confirmation email will follow before anything is sent.' })
     }
     if (f.kind === 'apply' && String(data) === 'already_applied') {
-      return json({ ok: true, emailed: false, message: 'You are already on the Cohort 1 list.' })
+      return json({ ok: true, emailed: false, message: 'already_applied' })
     }
     const { notify, autoReply } = buildEmails(f, SITE_URL)
     const to = process.env.NOTIFY_EMAIL

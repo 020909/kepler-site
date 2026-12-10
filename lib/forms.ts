@@ -23,18 +23,22 @@ export const careersSchema = z.object({
   company_website: honeypot,
 })
 
-/** Cohort 1 private beta application. Cohort 1 is macOS and Linux x64; Windows is not built, so it is noted for later. */
+/** The machines Kepler is built for: macOS and Linux x64. Windows is not built, so it is noted for later. */
 export const MACHINES = ['Mac, Apple Silicon (M1–M4)', 'Mac, Intel', 'Ubuntu or Linux x64', 'Windows or other (later)'] as const
 export const STACKS = ['LeRobot', 'ROS 2', 'openpi / Diffusion Policy', 'Isaac Lab / GR00T', 'MuJoCo / ManiSkill', 'Other'] as const
 
+/**
+ * Getting the beta: an email and a machine give the download at once. Everything else is optional,
+ * because every required field loses people who were curious enough to come.
+ */
 export const applySchema = z.object({
   kind: z.literal('apply'),
-  name: z.string().trim().min(1, 'Tell us your name.').max(120),
+  name: z.string().trim().max(120).optional().or(z.literal('')),
   email,
   machine: z.enum(MACHINES, { message: 'Pick the machine you will run it on.' }),
-  stack: z.enum(STACKS, { message: 'Pick your main stack.' }),
+  stack: z.enum(STACKS).optional().or(z.literal('')),
   handle: z.string().trim().max(80, 'Keep it under 80 characters.').optional().or(z.literal('')),
-  first_test: z.string().trim().min(1, 'Tell us what you will test first.').max(500, 'Keep it under 500 characters.'),
+  first_test: z.string().trim().max(500, 'Keep it under 500 characters.').optional().or(z.literal('')),
   company_website: honeypot,
 })
 

@@ -27,7 +27,7 @@ export function GET() {
     '',
     '## Pages',
     `- [Product](${SITE_URL}/product)`,
-    `- [Request beta access](${SITE_URL}/apply)`,
+    `- [Get the beta](${SITE_URL}/apply)`,
     `- [Pricing](${SITE_URL}/pricing)`,
     `- [Research](${SITE_URL}/research)`,
     '',

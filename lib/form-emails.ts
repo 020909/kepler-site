@@ -12,16 +12,20 @@ const oneLine = (s: string) => s.replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120)
  */
 export function buildEmails(f: Submission, siteUrl: string): { notify: Omit<Mail, 'to'>; autoReply: Mail } {
   if (f.kind === 'apply') {
+    const name = oneLine(f.name ?? '') || 'No name'
+    const windows = f.machine.startsWith('Windows')
     return {
       notify: {
         replyTo: f.email,
-        subject: `[Cohort 1] ${oneLine(f.name)} · ${oneLine(f.machine)} · ${oneLine(f.stack)}`,
-        text: `${oneLine(f.name)} <${f.email}>\nMachine: ${oneLine(f.machine)}\nStack: ${oneLine(f.stack)}\nHandle: ${oneLine(f.handle ?? '') || 'none'}\n\nFirst test:\n${f.first_test}`,
+        subject: `[Beta download] ${name} · ${oneLine(f.machine)}${f.stack ? ` · ${oneLine(f.stack)}` : ''}`,
+        text: `${name} <${f.email}>\nMachine: ${oneLine(f.machine)}\nStack: ${oneLine(f.stack ?? '') || 'not given'}\nHandle: ${oneLine(f.handle ?? '') || 'none'}\n\nFirst test:\n${f.first_test || 'not given'}`,
       },
       autoReply: {
         to: f.email,
-        subject: 'You are on the Kepler Cohort 1 list',
-        text: `You are on the Kepler Cohort 1 list. We onboard macOS and Linux testers in small batches and will email your private download link when your slot opens. There is no Windows build yet.\n\nIf you did not apply, ignore this email.\n\nKyros Labs · ${siteUrl}`,
+        subject: windows ? 'Kepler: we will tell you when Windows is ready' : 'Your Kepler beta download',
+        text: windows
+          ? `Kepler runs on macOS and Linux x64 today. There is no Windows build yet; we will email you once if that changes.\n\nIf you did not ask for this, ignore this email.\n\nKyros Labs · ${siteUrl}`
+          : `Here is the Kepler beta for macOS and Linux x64, free during the beta:\n${siteUrl}/download\n\nPoint it at your own dataset first. If it finds something, or misses something it should have caught, reply to this email. A person reads every reply.\n\nIf you did not ask for this, ignore this email.\n\nKyros Labs · ${siteUrl}`,
       },
     }
   }
