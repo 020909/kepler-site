@@ -6,6 +6,7 @@ import './globals.css'
 import { Header } from '@/components/site/Header'
 import { Footer } from '@/components/site/Footer'
 import { Toaster } from '@/components/ui/sonner'
+import { Analytics } from '@vercel/analytics/next'
 import { SITE_URL } from '@/lib/site'
 
 const description =
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="flex-1">{children}</main>
         <Footer />
         <Toaster position="bottom-center" />
+        <Analytics />
       </body>
     </html>
   )
