@@ -10,6 +10,8 @@ export type Post = {
 
 /** Reading time at 230 words a minute, from each post's word count. */
 export const POSTS: Post[] = [
+  { slug: 'a-dead-sensor-in-high-quality-folding', title: 'A joint sensor in lerobot/high_quality_folding reads zero for 25 minutes', published: '2026-12-10', category: 'Measurement', minutes: 4,
+    excerpt: 'We ran a data quality check over seven popular LeRobot datasets. In 42 episodes of high_quality_folding, a wrist joint reports 0.000 while it is commanded to about 45 degrees.' },
   { slug: 'where-physical-ai-actually-works', title: 'Where physical AI actually works', published: '2026-11-23', category: 'Essay', minutes: 10,
     excerpt: 'Physical AI works where the physics is low dimensional, the domain is narrow, and success is measured over millions of real trials. It fails everywhere else.' },
   { slug: 'a-robot-beats-a-worker-at-68-hours-a-week', title: 'A robot beats a worker at 68 hours a week', published: '2026-11-23', category: 'Economics', minutes: 15,
