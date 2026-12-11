@@ -46,7 +46,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="nav-in hidden md:inline-flex" style={{ animationDelay: '240ms' }}>
-            <Link href="/apply">Get the beta</Link>
+            <Link href="/download">Download the beta</Link>
           </Button>
           <Sheet>
             <SheetTrigger asChild>
@@ -59,7 +59,7 @@ export function Header() {
               <Logo />
               <nav aria-label="Main" className="mt-10">
                 <ul className="flex flex-col">
-                  {[...NAV.flatMap((n) => (n.children ? [{ href: n.href, label: n.label }, ...n.children.filter((c) => !c.href.includes('#'))] : [n])), { href: '/apply', label: 'Get the beta' }].map((item) => (
+                  {[...NAV.flatMap((n) => (n.children ? [{ href: n.href, label: n.label }, ...n.children.filter((c) => !c.href.includes('#'))] : [n])), { href: '/download', label: 'Download the beta' }].map((item) => (
                     <li key={item.href} className="border-b border-hairline">
                       <SheetClose asChild>
                         <Link href={item.href} className="block py-4 text-[20px] font-medium text-ink">

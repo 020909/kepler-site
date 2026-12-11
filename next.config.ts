@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
       { source: "/updates", destination: "/changelog", statusCode: 301 },
       { source: "/about", destination: "/company", statusCode: 301 },
       { source: "/use-cases", destination: "/product", statusCode: 301 },
+      // The beta is public: no email or form before the download.
+      { source: "/apply", destination: "/download", statusCode: 301 },
     ];
   },
 };

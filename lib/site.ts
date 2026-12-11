@@ -23,7 +23,7 @@ export const NAV: readonly NavItem[] = [
 export const FOOTER = [
   { title: 'Product', links: [
     { href: '/product', label: 'Overview' },
-    { href: '/apply', label: 'Get the beta' },
+    { href: '/download', label: 'Download the beta' },
     { href: '/pricing', label: 'Pricing' },
     { href: '/changelog', label: 'Changelog' },
   ] },

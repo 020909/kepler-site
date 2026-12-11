@@ -8,7 +8,7 @@ import { SITE_URL } from '@/lib/site'
 const REBUILD = new Date('2026-12-07T12:00:00Z')
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['', '/apply', '/product', '/changelog', '/pricing', '/company', '/careers', '/contact', '/research', '/privacy', '/terms', '/security', '/compare']
+  const pages = ['', '/download', '/product', '/changelog', '/pricing', '/company', '/careers', '/contact', '/research', '/privacy', '/terms', '/security', '/compare']
   return [
     ...pages.map((p) => ({ url: `${SITE_URL}${p}`, lastModified: REBUILD, priority: p === '' ? 1 : 0.7 })),
     ...DOCS.map((d) => ({ url: `${SITE_URL}${docHref(d)}`, lastModified: REBUILD, priority: 0.6 })),
