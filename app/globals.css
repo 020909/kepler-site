@@ -340,3 +340,20 @@
   letter-spacing: -0.01em;
   line-height: 1.02;
 }
+
+/* /check episode readout: bars rise once, left to right, when a report lands. */
+@keyframes strip-rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.strip-bar > span {
+  transform-origin: bottom;
+  animation: strip-rise 900ms var(--ease-out-expo) both;
+  animation-delay: inherit;
+}
+/* While a check runs, unread bars breathe in a slow travelling wave. */
+@keyframes scan-idle {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.scan-idle { animation: scan-idle 1100ms ease-in-out infinite; }

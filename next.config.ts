@@ -4,6 +4,8 @@ import { withBotId } from "botid/next/config";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // /check reads its precomputed reports from disk at request time for datasets not prerendered.
+  outputFileTracingIncludes: { '/check/**': ['./content/check/**/*'] },
   partialPrefetching: true,
   turbopack: {
     rules: {

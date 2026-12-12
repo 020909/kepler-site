@@ -1,0 +1,306 @@
+[
+ {
+  "repo": "IPEC-COMMUNITY/fractal20220817_data_lerobot",
+  "downloads": 98624,
+  "episodes": 600,
+  "flagged": 125,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 98,
+   "motion": 27,
+   "gaps": 0,
+   "clipped": 0,
+   "short": 18,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:35:54.428Z"
+ },
+ {
+  "repo": "IPEC-COMMUNITY/bridge_orig_lerobot",
+  "downloads": 95847,
+  "episodes": 600,
+  "flagged": 70,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 39,
+   "motion": 32,
+   "gaps": 0,
+   "clipped": 0,
+   "short": 2,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:12:30.314Z"
+ },
+ {
+  "repo": "jesbu1/bridge_v2_lerobot",
+  "downloads": 34672,
+  "episodes": 600,
+  "flagged": 66,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 42,
+   "motion": 25,
+   "gaps": 0,
+   "clipped": 1,
+   "short": 1,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:14:46.227Z"
+ },
+ {
+  "repo": "IPEC-COMMUNITY/kuka_lerobot",
+  "downloads": 33988,
+  "episodes": 600,
+  "flagged": 210,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 153,
+   "motion": 51,
+   "gaps": 0,
+   "clipped": 6,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:15:37.020Z"
+ },
+ {
+  "repo": "lerobot/pusht",
+  "downloads": 32850,
+  "episodes": 206,
+  "flagged": 14,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 0,
+   "motion": 13,
+   "gaps": 0,
+   "clipped": 1,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:15:57.969Z"
+ },
+ {
+  "repo": "lerobot/libero",
+  "downloads": 26471,
+  "episodes": 1693,
+  "flagged": 134,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 1,
+   "motion": 37,
+   "gaps": 0,
+   "clipped": 97,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:16:41.266Z"
+ },
+ {
+  "repo": "lerobot/high_quality_folding",
+  "downloads": 26000,
+  "episodes": 1200,
+  "flagged": 113,
+  "counts": {
+   "dead-sensor": 42,
+   "idle": 7,
+   "motion": 39,
+   "gaps": 0,
+   "clipped": 0,
+   "short": 29,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:17:30.940Z"
+ },
+ {
+  "repo": "lerobot/svla_so101_pickplace",
+  "downloads": 25780,
+  "episodes": 50,
+  "flagged": 7,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 6,
+   "motion": 0,
+   "gaps": 0,
+   "clipped": 1,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:17:51.746Z"
+ },
+ {
+  "repo": "lerobot/aloha_sim_transfer_cube_human",
+  "downloads": 25265,
+  "episodes": 50,
+  "flagged": 6,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 0,
+   "motion": 0,
+   "gaps": 0,
+   "clipped": 6,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:18:12.902Z"
+ },
+ {
+  "repo": "lerobot/LIBERO-Cosmos3",
+  "downloads": 24062,
+  "episodes": 1693,
+  "flagged": 92,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 1,
+   "motion": 53,
+   "gaps": 0,
+   "clipped": 38,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:18:59.912Z"
+ },
+ {
+  "repo": "lerobot/LIBERO_10-Cosmos3",
+  "downloads": 23964,
+  "episodes": 379,
+  "flagged": 17,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 0,
+   "motion": 13,
+   "gaps": 0,
+   "clipped": 4,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:19:21.562Z"
+ },
+ {
+  "repo": "lerobot/aloha_sim_insertion_human",
+  "downloads": 21244,
+  "episodes": 50,
+  "flagged": 9,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 0,
+   "motion": 5,
+   "gaps": 0,
+   "clipped": 4,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:21:03.509Z"
+ },
+ {
+  "repo": "lerobot/abc_130k_v3_smoke",
+  "downloads": 19234,
+  "episodes": 85,
+  "flagged": 4,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 0,
+   "motion": 4,
+   "gaps": 0,
+   "clipped": 0,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:21:49.348Z"
+ },
+ {
+  "repo": "IPEC-COMMUNITY/fmb_dataset_lerobot",
+  "downloads": 14589,
+  "episodes": 600,
+  "flagged": 186,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 0,
+   "motion": 41,
+   "gaps": 0,
+   "clipped": 0,
+   "short": 148,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:24:13.565Z"
+ },
+ {
+  "repo": "lerobot/xarm_lift_medium",
+  "downloads": 14259,
+  "episodes": 800,
+  "flagged": 10,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 0,
+   "motion": 10,
+   "gaps": 0,
+   "clipped": 0,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:24:35.275Z"
+ },
+ {
+  "repo": "lerobot/aloha_sim_transfer_cube_scripted",
+  "downloads": 12830,
+  "episodes": 50,
+  "flagged": 0,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 0,
+   "motion": 0,
+   "gaps": 0,
+   "clipped": 0,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:24:56.542Z"
+ },
+ {
+  "repo": "Qu3tzal/bridgev2",
+  "downloads": 12655,
+  "episodes": 600,
+  "flagged": 66,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 42,
+   "motion": 25,
+   "gaps": 0,
+   "clipped": 1,
+   "short": 1,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:26:02.599Z"
+ },
+ {
+  "repo": "lerobot/aloha_sim_insertion_scripted",
+  "downloads": 12088,
+  "episodes": 50,
+  "flagged": 0,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 0,
+   "motion": 0,
+   "gaps": 0,
+   "clipped": 0,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:26:24.495Z"
+ },
+ {
+  "repo": "IPEC-COMMUNITY/libero_90_no_noops_lerobot",
+  "downloads": 11898,
+  "episodes": 600,
+  "flagged": 96,
+  "counts": {
+   "dead-sensor": 0,
+   "idle": 0,
+   "motion": 3,
+   "gaps": 0,
+   "clipped": 93,
+   "short": 0,
+   "camera": 0
+  },
+  "checkedAt": "2026-12-12T19:27:53.139Z"
+ }
+]

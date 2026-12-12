@@ -5,6 +5,7 @@ export type NavItem = { href: string; label: string; children?: readonly NavChil
 
 export const NAV: readonly NavItem[] = [
   { href: '/product', label: 'Product' },
+  { href: '/check', label: 'Check data' },
   { href: '/docs', label: 'Docs' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/research', label: 'Research' },

@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 
 const ICONS: Record<NavChild['icon'], typeof CompassIcon> = { why: CompassIcon, how: LayersIcon, careers: BriefcaseIcon, contact: MessageSquareIcon }
 const latest = [...POSTS].sort((a, b) => b.published.localeCompare(a.published))[0]
-const linkClass = 'rounded-full px-3 py-1.5 text-[12.5px] font-medium tracking-[0.06em] uppercase transition-colors duration-[140ms] ease-snap hover:text-ink'
+const linkClass = 'whitespace-nowrap rounded-full px-3 py-1.5 text-[12.5px] font-medium tracking-[0.06em] uppercase transition-colors duration-[140ms] ease-snap hover:text-ink'
 
 /** The centred desktop nav. Company opens a two-column panel; everything else is a plain link. */
 export function DesktopNav({ items, active }: { items: readonly NavItem[]; active: (href: string) => boolean }) {
