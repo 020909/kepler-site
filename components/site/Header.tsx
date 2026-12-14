@@ -8,7 +8,8 @@ import { DesktopNav } from '@/components/site/CompanyMenu'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Logo } from '@/components/site/Logo'
-import { NAV } from '@/lib/site'
+import { GitHubMark, GitHubStarButton } from '@/components/site/GitHubLink'
+import { GITHUB_URL, NAV } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export function Header() {
@@ -45,6 +46,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <GitHubStarButton className="nav-in hidden md:inline-flex" style={{ animationDelay: '200ms' }} />
+          <Button asChild variant="ghost" size="icon-sm" className="md:hidden">
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="Kepler on GitHub">
+              <GitHubMark />
+            </a>
+          </Button>
           <Button asChild size="sm" className="nav-in hidden md:inline-flex" style={{ animationDelay: '240ms' }}>
             <Link href="/apply">Get the beta</Link>
           </Button>

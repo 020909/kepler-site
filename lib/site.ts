@@ -1,4 +1,6 @@
 export const SITE_URL = 'https://kyroslabs.tech'
+export const GITHUB_REPO = '020909/kepler-app'
+export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`
 
 export type NavChild = { href: string; label: string; detail: string; icon: 'why' | 'how' | 'careers' | 'contact' }
 export type NavItem = { href: string; label: string; children?: readonly NavChild[] }
@@ -27,6 +29,7 @@ export const FOOTER = [
     { href: '/apply', label: 'Get the beta' },
     { href: '/pricing', label: 'Pricing' },
     { href: '/changelog', label: 'Changelog' },
+    { href: GITHUB_URL, label: 'Source on GitHub' },
   ] },
   { title: 'Docs', links: [
     { href: '/docs', label: 'Kepler for robotics teams' },

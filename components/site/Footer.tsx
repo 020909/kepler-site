@@ -3,6 +3,8 @@ import { FOOTER } from '@/lib/site'
 import { release } from '@/lib/releases'
 import { UpdatesForm } from '@/components/site/UpdatesForm'
 import { Logo } from '@/components/site/Logo'
+import { GitHubMark } from '@/components/site/GitHubLink'
+import { GITHUB_URL } from '@/lib/site'
 import { HeroRobot } from '@/components/hero/HeroRobot'
 
 export function Footer() {
@@ -37,7 +39,13 @@ export function Footer() {
           <p className="font-mono tabular">
             Kepler {release.version} · macOS {release.minMacOS.replace(/\.0$/, '')}+ · Linux x64
           </p>
-          <p>© 2026 Kyros Labs</p>
+          <div className="flex items-center gap-5">
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition-colors duration-[140ms] ease-snap hover:text-ink">
+              <GitHubMark className="size-3.5" />
+              GitHub
+            </a>
+            <p>© 2026 Kyros Labs</p>
+          </div>
         </div>
       </div>
 
