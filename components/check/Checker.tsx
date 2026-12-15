@@ -185,7 +185,7 @@ function Failure({ message, tooLarge, repo }: { message: string; tooLarge: boole
                   Kepler checks datasets of any size on your own machine and writes a clean copy without the bad episodes. Or ask us, and we will publish this dataset&apos;s report here.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <Button asChild><Link href="/apply">Get the beta <ArrowRightIcon aria-hidden /></Link></Button>
+                  <Button asChild><Link href="/download">Download the beta <ArrowRightIcon aria-hidden /></Link></Button>
                   <Button asChild variant="outline"><Link href="/contact">Ask us to check it</Link></Button>
                 </div>
               </>
