@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "traction": {
+      "schedule": "30 4 * * *",
+      "path": "/api/cron/traction",
+      "requestMethod": "GET"
+    }
+  }
+}
