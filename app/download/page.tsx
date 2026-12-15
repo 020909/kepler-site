@@ -48,8 +48,6 @@ export const metadata: Metadata = {
   title: 'Download',
   description: `Kepler ${release.version} for macOS ${release.minMacOS.replace(/\.0$/, '')} or newer (Apple Silicon and Intel) and Linux x64 (Ubuntu 22.04 or newer). Free during beta. Every file with its SHA-256.`,
   alternates: { canonical: '/download' },
-  // Linked from /apply after an email, and from the beta email; kept out of search results so /apply is the way in.
-  robots: { index: false, follow: false },
 }
 
 export default function DownloadPage() {
@@ -64,7 +62,7 @@ export default function DownloadPage() {
         <Container>
           <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border border-hairline-strong bg-white/[0.03] px-5 py-3.5 text-[14px] text-body">
             <span className="text-ink">Free beta.</span> Unsigned builds that run simulation only.
-            <Link href="/apply" className="text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">Tell us your email so we can ask how it went</Link>
+            No sign-up needed.
           </p>
           <h2 id="macos" className="mt-12 scroll-mt-24 text-[20px] tracking-[-0.01em]">macOS</h2>
           <p className="mt-1.5 text-[14px] text-mute">Pick by chip: Apple menu, About This Mac. Both are unsigned, so macOS asks once.</p>
